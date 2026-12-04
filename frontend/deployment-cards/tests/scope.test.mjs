@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import OscilloscopeApp from '../.test/scope/OscilloscopeApp.mjs';
 import StageDrawer, {
   FEATURE_DESCRIPTIONS,
+  PARAM_DESCRIPTIONS,
   SCENARIO_DESCRIPTIONS,
   SOURCE_DESCRIPTIONS,
   STAGE_DESCRIPTIONS,
@@ -44,6 +45,7 @@ function makePayload(overrides = {}) {
       metro: 'SF',
       metro_name: 'San Francisco Bay Area, CA',
       metros: { SF: 'San Francisco Bay Area, CA', SLC: 'Salt Lake City & Provo, UT' },
+      center: { lat: 37.7749, lon: -122.4194, zoom: 10.5 },
       offline: false,
       clinic_source: 'npi_registry',
       trends_source: 'google_trends_csv',
@@ -52,8 +54,8 @@ function makePayload(overrides = {}) {
       ...overrides.meta,
     },
     clinics: overrides.clinics ?? [
-      { id: 'c1', name: 'Bay Dental & Co', city: 'San Francisco', zip: '94102', specialty: 'Dental', estimated_operatories: 8, shortage_index: 0.65 },
-      { id: 'c2', name: '<script>Urgent</script>', city: 'Oakland', zip: '94607', specialty: 'Urgent Care / Medical', estimated_operatories: 12, shortage_index: 0.85 },
+      { id: 'c1', name: 'Bay Dental & Co', city: 'San Francisco', zip: '94102', specialty: 'Dental', estimated_operatories: 8, shortage_index: 0.65, lat: 37.78, lon: -122.41 },
+      { id: 'c2', name: '<script>Urgent</script>', city: 'Oakland', zip: '94607', specialty: 'Urgent Care / Medical', estimated_operatories: 12, shortage_index: 0.85, lat: 37.80, lon: -122.27 },
     ],
     scenarios: { baseline: scenario, inversion: scenario, q4: scenario, storm: scenario },
   };
@@ -282,4 +284,55 @@ test('guided how-to-read walkthrough renders every stage cleanly with spotlight 
     assert.ok(html.includes(step.title), `Title missing for step ${idx}`);
     assert.doesNotMatch(html, /NaN|Infinity|undefined/);
   }
+});
+
+test('savings 6th stage connects only to gpu bus, explains dollars, and all 5 gpu sliders have descriptions', () => {
+  const savingsEdges = EDGES.filter(e => e.from === 'savings' || e.to === 'savings');
+  assert.equal(savingsEdges.length, 1);
+  assert.equal(savingsEdges[0].from, 'gpu');
+  assert.equal(savingsEdges[0].to, 'savings');
+
+  assert.deepEqual(Object.keys(PARAM_DESCRIPTIONS).sort(), ['alpha', 'gamma', 'w1', 'w2', 'w3']);
+
+  const payload = makePayload();
+  const scenarioData = payload.scenarios.baseline;
+  const allocation = allocateClient(payload.clinics, scenarioData.surge_multiplier, {}, payload.meta.constants);
+  const savingsHtml = renderToStaticMarkup(
+    React.createElement(StageDrawer, {
+      activeStage: 'savings',
+      activeSourceTab: 'trends',
+      onSelectSource: () => {},
+      scenario: 'baseline',
+      onSelectScenario: () => {},
+      payload,
+      scenarioData,
+      allocation,
+      params: { w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 },
+      onChangeParam: () => {},
+      onHover: () => {},
+      onRequestBackend: () => {},
+      onClose: () => {},
+    })
+  );
+  assert.ok(savingsHtml.includes(STAGE_DESCRIPTIONS.savings));
+  assert.match(savingsHtml, /PULSE \/MO/);
+  assert.match(savingsHtml, /STATIC \/MO/);
+  assert.match(savingsHtml, /12-MO DELTA/);
+  assert.doesNotMatch(savingsHtml, /NaN|Infinity|undefined/);
+});
+
+test('wireframe globe peeks on overview and opens tactical clinic map view', () => {
+  const payload = makePayload();
+  const overviewHtml = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload }));
+  assert.match(overviewHtml, /wire-globe-btn/);
+  assert.match(overviewHtml, /SAVINGS · \$/);
+
+  const mapHtml = renderToStaticMarkup(
+    React.createElement(OscilloscopeApp, { payload, initialMapOpen: true })
+  );
+  assert.match(mapHtml, /scope-map-view/);
+  assert.match(mapHtml, /2 FACILITIES/);
+  assert.match(mapHtml, /&lt;script&gt;Urgent&lt;\/script&gt;/);
+  assert.doesNotMatch(mapHtml, /<script>/);
+  assert.doesNotMatch(mapHtml, /NaN|Infinity|undefined/);
 });

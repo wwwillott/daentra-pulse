@@ -1,6 +1,6 @@
 // Oscilloscope neural pipeline graph coordinates, channel palette, and causal path isolation.
 
-export const VIEWBOX = { width: 1360, height: 680 };
+export const VIEWBOX = { width: 1520, height: 680 };
 
 export const CHANNELS = {
   dental: '#3df5a7',
@@ -9,6 +9,7 @@ export const CHANNELS = {
   calendar: '#8ea6ff',
   npi: '#79e8c8',
   surge: '#ff5c77',
+  savings: '#ffd166',
   neutral: '#9ec4b7',
 };
 
@@ -17,7 +18,8 @@ export const STAGE_DEFS = [
   { id: 'features', label: 'FEATURES', x: 360, cameraShiftX: -175 },
   { id: 'neural', label: 'NEURAL', x: 745, cameraShiftX: -520 },
   { id: 'surge', label: 'SURGE', x: 1075, cameraShiftX: -720 },
-  { id: 'gpu', label: 'GPU', x: 1255, cameraShiftX: -760 },
+  { id: 'gpu', label: 'GPU', x: 1235, cameraShiftX: -760 },
+  { id: 'savings', label: 'SAVINGS', x: 1420, cameraShiftX: -900 },
 ];
 
 export const FEATURE_META = [
@@ -73,8 +75,9 @@ export const NODES = [
     kind: 'gru',
   })),
   { id: 'attn', stage: 'neural', x: 890, y: 282, label: 'ATTN·14D', channel: 'medical', kind: 'attention' },
-  { id: 'surge', stage: 'surge', x: 1075, y: 282, label: '72H SURGE', channel: 'surge', kind: 'surge' },
-  { id: 'gpu', stage: 'gpu', x: 1252, y: 332, label: 'GPU BUS', channel: 'npi', kind: 'gpu' },
+  { id: 'surge', stage: 'surge', x: 1068, y: 282, label: '72H SURGE', channel: 'surge', kind: 'surge' },
+  { id: 'gpu', stage: 'gpu', x: 1235, y: 332, label: 'GPU BUS', channel: 'npi', kind: 'gpu' },
+  { id: 'savings', stage: 'savings', x: 1420, y: 332, label: 'SAVINGS · $', channel: 'savings', kind: 'savings' },
 ];
 
 export const NODE_MAP = Object.fromEntries(NODES.map(n => [n.id, n]));
@@ -117,6 +120,7 @@ function buildEdges() {
   edges.push({ id: 'e:attn->surge', from: 'attn', to: 'surge', channel: 'surge', layer: 'attn-surge' });
   edges.push({ id: 'e:surge->gpu', from: 'surge', to: 'gpu', channel: 'surge', layer: 'surge-gpu' });
   edges.push({ id: 'e:src-npi->gpu', from: 'src-npi', to: 'gpu', channel: 'npi', layer: 'capacity-bus' });
+  edges.push({ id: 'e:gpu->savings', from: 'gpu', to: 'savings', channel: 'savings', layer: 'gpu-savings' });
   return edges;
 }
 

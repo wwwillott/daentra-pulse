@@ -45,6 +45,8 @@ export function allocateClient(clinicsInput, surgeMultiplier, params = {}, const
     staticTotal += staticGpus;
     baseSum += base;
     if (priority >= 75) highPriorityCount += 1;
+    const dynamicMonthlyUsd = Math.round(dynamicGpus * hoursPerMonth * rate * 100) / 100;
+    const staticMonthlyUsd = Math.round(staticGpus * hoursPerMonth * rate * 100) / 100;
     return {
       ...clinic,
       estimated_operatories: ops,
@@ -52,6 +54,9 @@ export function allocateClient(clinicsInput, surgeMultiplier, params = {}, const
       priority_score: priority,
       dynamic_gpus: dynamicGpus,
       static_gpus: staticGpus,
+      dynamic_monthly_usd: dynamicMonthlyUsd,
+      static_monthly_usd: staticMonthlyUsd,
+      monthly_savings_usd: Math.round((staticMonthlyUsd - dynamicMonthlyUsd) * 100) / 100,
       action_brief:
         `Review ${Math.trunc(ops)} estimated operatories for passive charting deployment; ` +
         `plan ${dynamicGpus} GPUs for a ${surge.toFixed(2)}x demand scenario. ` +
@@ -62,15 +67,28 @@ export function allocateClient(clinicsInput, surgeMultiplier, params = {}, const
   ranked.sort((a, b) => b.priority_score - a.priority_score);
 
   const hours = (staticTotal - dynamicTotal) * hoursPerMonth;
+  const monthlySavingsUsd = Math.round(hours * rate * 100) / 100;
+  const dynamicMonthlyCostUsd = Math.round(dynamicTotal * hoursPerMonth * rate * 100) / 100;
+  const staticMonthlyCostUsd = Math.round(staticTotal * hoursPerMonth * rate * 100) / 100;
+  const totalOperatories = opsList.reduce((acc, v) => acc + v, 0);
   const predictedLoad = baseSum * surge;
   const metrics = {
     static_gpus_required: staticTotal,
     dynamic_gpus_allocated: dynamicTotal,
     gpu_hours_saved_monthly: hours,
-    monthly_cost_savings_usd: Math.round(hours * rate * 100) / 100,
+    monthly_cost_savings_usd: monthlySavingsUsd,
+    annual_savings_usd: Math.round(monthlySavingsUsd * 12 * 100) / 100,
+    dynamic_monthly_cost_usd: dynamicMonthlyCostUsd,
+    static_monthly_cost_usd: staticMonthlyCostUsd,
+    dynamic_hourly_cost_usd: Math.round(dynamicTotal * rate * 100) / 100,
+    static_hourly_cost_usd: Math.round(staticTotal * rate * 100) / 100,
+    cost_per_operatory_monthly_usd: totalOperatories ? Math.round((dynamicMonthlyCostUsd / totalOperatories) * 100) / 100 : 0,
+    cost_per_clinic_monthly_usd: list.length ? Math.round((dynamicMonthlyCostUsd / list.length) * 100) / 100 : 0,
+    hourly_rate: rate,
+    hours_per_month: hoursPerMonth,
     sla_headroom_pct: predictedLoad ? (100 * (dynamicTotal - predictedLoad)) / predictedLoad : 0,
     high_priority_count: highPriorityCount,
-    total_operatories: opsList.reduce((acc, v) => acc + v, 0),
+    total_operatories: totalOperatories,
     clinic_count: list.length,
   };
 
@@ -89,6 +107,8 @@ export function allocateClient(clinicsInput, surgeMultiplier, params = {}, const
       date: d.toISOString().slice(0, 10),
       static_gpus: staticTotal,
       dynamic_gpus: total,
+      static_daily_usd: Math.round(staticTotal * 24 * rate * 100) / 100,
+      dynamic_daily_usd: Math.round(total * 24 * rate * 100) / 100,
       projected_surge: projected,
     };
   });

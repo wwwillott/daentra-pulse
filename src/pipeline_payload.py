@@ -69,6 +69,8 @@ def _serialize_clinics(clinics: pd.DataFrame, metro: str) -> list[dict]:
             "provider_count": int(max(0.0, _safe_float(row.get("provider_count", 1), 1.0))),
             "estimated_operatories": _safe_float(row.get("estimated_operatories", 1), 1.0),
             "shortage_index": _safe_float(row.get("shortage_index", 0.5), 0.5),
+            "lat": _safe_float(row.get("lat", 0.0), 0.0),
+            "lon": _safe_float(row.get("lon", 0.0), 0.0),
             "data_source": str(row.get("data_source", "unavailable")),
         })
     return records
@@ -152,6 +154,11 @@ def build_oscilloscope_payload(
             "metro": metro,
             "metro_name": TARGET_METROS[metro]["name"],
             "metros": {k: v["name"] for k, v in TARGET_METROS.items()},
+            "center": {
+                "lat": _safe_float(TARGET_METROS[metro].get("center_lat", 37.7749), 37.7749),
+                "lon": _safe_float(TARGET_METROS[metro].get("center_lon", -122.4194), -122.4194),
+                "zoom": _safe_float(TARGET_METROS[metro].get("zoom", 10.5), 10.5),
+            },
             "offline": bool(offline),
             "clinic_source": _source_label(all_clinics, "data_source"),
             "trends_source": _source_label(raw_trends, "data_source"),

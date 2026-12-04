@@ -3,7 +3,7 @@ import TargetCursor from './vendor/TargetCursor';
 import { usePointerEffects } from './App';
 
 export const CURSOR_TARGETS =
-  '.scope-node, .source-icon-btn, button:not(:disabled), summary, input[type="range"]:not(:disabled), select:not(:disabled), a[href]';
+  '.scope-node, .source-icon-btn, .wire-globe-btn, button:not(:disabled), summary, input[type="range"]:not(:disabled), select:not(:disabled), a[href]';
 
 export default function PulseCursor() {
   const eligible = usePointerEffects();

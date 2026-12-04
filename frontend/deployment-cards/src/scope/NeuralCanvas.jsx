@@ -68,6 +68,8 @@ export default function NeuralCanvas({
   const surge = Number(scenarioData?.surge_multiplier ?? 1.0);
   const dynamicGpus = Number(allocation?.metrics?.dynamic_gpus_allocated ?? 0);
   const staticGpus = Number(allocation?.metrics?.static_gpus_required ?? 0);
+  const monthlySavings = Number(allocation?.metrics?.monthly_cost_savings_usd ?? 0);
+  const dynamicMonthlyUsd = Number(allocation?.metrics?.dynamic_monthly_cost_usd ?? 0);
   const clinicCount = Number(allocation?.metrics?.clinic_count ?? 0);
 
   const highlighted = useMemo(() => getHighlightedSet(hoveredId), [hoveredId]);
@@ -88,7 +90,7 @@ export default function NeuralCanvas({
 
   const edgeStrokeWidth = edge => {
     const state = edgeState(edge);
-    if (edge.layer === 'attn-surge' || edge.layer === 'surge-gpu') {
+    if (edge.layer === 'attn-surge' || edge.layer === 'surge-gpu' || edge.layer === 'gpu-savings') {
       return state === 'hot' ? 3.8 : 2.6;
     }
     if (edge.layer === 'capacity-bus') {
@@ -112,6 +114,7 @@ export default function NeuralCanvas({
   const attnNode = NODE_MAP.attn;
   const surgeNode = NODE_MAP.surge;
   const gpuNode = NODE_MAP.gpu;
+  const savingsNode = NODE_MAP.savings;
 
   const isStageActive = stageId => activeStage === stageId;
 
@@ -151,7 +154,7 @@ export default function NeuralCanvas({
           ))}
           <line x1={18} y1={340} x2={VIEWBOX.width - 18} y2={340} className="graticule-axis" />
           {/* Stage guide columns */}
-          {[360, 655, 890, 1075, 1252].map(x => (
+          {[360, 655, 890, 1068, 1235, 1420].map(x => (
             <line key={`col-${x}`} x1={x} y1={28} x2={x} y2={VIEWBOX.height - 28} className="graticule-stage-line" />
           ))}
         </g>
@@ -162,8 +165,9 @@ export default function NeuralCanvas({
             { id: 'sources', x: 108, w: 96, text: 'INPUTS' },
             { id: 'features', x: 360, w: 132, text: 'FEATURES · 10' },
             { id: 'neural', x: 772, w: 152, text: 'GRU · ATTENTION' },
-            { id: 'surge', x: 1075, w: 112, text: '72H SURGE' },
-            { id: 'gpu', x: 1252, w: 96, text: 'GPU BUS' },
+            { id: 'surge', x: 1068, w: 112, text: '72H SURGE' },
+            { id: 'gpu', x: 1235, w: 96, text: 'GPU BUS' },
+            { id: 'savings', x: 1420, w: 110, text: 'SAVINGS · $' },
           ].map(h => (
             <g
               key={h.id}
@@ -479,6 +483,60 @@ export default function NeuralCanvas({
             {`/ ${staticGpus.toLocaleString('en-US')} PEAK`}
           </text>
         </g>
+
+        {/* 6th Stage: Monthly Dollar Economics Node (connected only to GPU Bus) */}
+        <g
+          transform={`translate(${savingsNode.x}, ${savingsNode.y})`}
+          className={`scope-node scope-node--savings${isStageActive('savings') ? ' is-selected' : ''}`}
+          data-state={nodeState(savingsNode)}
+          role="button"
+          tabIndex={0}
+          aria-label={`Monthly economics ${monthlySavings < 0 ? 'over static' : 'savings'} ${Math.abs(Math.round(monthlySavings))} dollars`}
+          onPointerEnter={() => onHover('savings')}
+          onPointerLeave={() => onHover(null)}
+          onFocus={() => onHover('savings')}
+          onBlur={() => onHover(null)}
+          onClick={() => onSelectStage('savings')}
+          onKeyDown={e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelectStage('savings');
+            }
+          }}
+        >
+          <rect
+            x={-54}
+            y={-56}
+            width={108}
+            height={112}
+            rx={10}
+            className="node-core"
+            stroke={monthlySavings < 0 ? CHANNELS.weather : CHANNELS.savings}
+            fill="#0a120e"
+            strokeWidth="2.2"
+            filter={nodeState(savingsNode) === 'hot' ? 'url(#phosphor-hot)' : 'url(#phosphor-glow)'}
+          />
+          <text y={-28} textAnchor="middle" className="node-micro">
+            {monthlySavings < 0 ? 'OVER STATIC' : 'SAVINGS / MO'}
+          </text>
+          <foreignObject x={-50} y={-14} width={100} height={32}>
+            <div
+              className="node-live-counter node-live-counter--savings"
+              style={{ color: monthlySavings < 0 ? CHANNELS.weather : CHANNELS.savings }}
+            >
+              <CountUp
+                to={Math.abs(monthlySavings)}
+                prefix={monthlySavings < 0 ? '-$' : '+$'}
+                format="compact"
+                duration={0.6}
+                trigger="load"
+              />
+            </div>
+          </foreignObject>
+          <text y={34} textAnchor="middle" className="node-sub-num">
+            {`$${Math.round(dynamicMonthlyUsd / 1000).toLocaleString('en-US')}K BURN`}
+          </text>
+        </g>
       </svg>
 
       {/* Left-edge clickable Data Source Icons (HTML + React Bits Magnet for tactile feel & a11y) */}
@@ -543,6 +601,9 @@ export default function NeuralCanvas({
           )}
           {hoveredNode.id === 'surge' && <strong>{`${surge.toFixed(2)}× / 72H`}</strong>}
           {hoveredNode.id === 'gpu' && <strong>{`${dynamicGpus} DYN / ${staticGpus} STK`}</strong>}
+          {hoveredNode.id === 'savings' && (
+            <strong>{`${monthlySavings < 0 ? '-$' : '+$'}${Math.abs(Math.round(monthlySavings)).toLocaleString('en-US')}/MO`}</strong>
+          )}
         </div>
       )}
     </div>

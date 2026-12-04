@@ -53,6 +53,36 @@ export const STAGE_DESCRIPTIONS = {
     'Bounded 72-hour regional demand multiplier (0.75×–2.25×) produced by the Attention-GRU. Values above 1.0× indicate elevated expected appointment volume relative to modeled baseline.',
   gpu:
     'Combines the 72-hour surge multiplier with per-clinic estimated operatories (0.5 GPU/operatory) to compare elastic Pulse GPU planning against 1.85× static peak provisioning.',
+  savings:
+    'Converts planned versus static peak GPU counts into monthly and annual infrastructure economics at $1.15 per GPU-hour across a 730-hour month.',
+};
+
+export const PARAM_DESCRIPTIONS = {
+  alpha: {
+    label: 'α · Elasticity',
+    formula: 'base × (1 + α · max(0, surge − 1))',
+    text: 'Controls how aggressively planned GPU capacity scales per operatory when the 72-hour surge multiplier rises above 1.00×.',
+  },
+  gamma: {
+    label: 'γ · Reserve Buffer',
+    formula: '+ γ GPUs per facility',
+    text: 'Flat reserve GPUs added to every clinic regardless of surge. On cohorts with many small clinics, γ × clinic count can push total dynamic GPUs above static peak.',
+  },
+  w1: {
+    label: 'w1 · Surge Weight',
+    formula: 'w1 × surge_multiplier',
+    text: 'Weight placed on the regional 72-hour demand surge inside each clinic’s normalized 0–100 priority ranking.',
+  },
+  w2: {
+    label: 'w2 · Facility Scale',
+    formula: 'w2 × ln(1 + operatories)',
+    text: 'Weight placed on log-scaled operatory count, prioritizing larger multi-chair practices for mounted camera inference.',
+  },
+  w3: {
+    label: 'w3 · Staffing Pressure',
+    formula: 'w3 × shortage_index',
+    text: 'Weight placed on the clinic’s staffing-shortage proxy (0–1), elevating understaffed practices that benefit most from automated charting.',
+  },
 };
 
 export const FEATURE_DESCRIPTIONS = {
@@ -142,6 +172,7 @@ export default function StageDrawer({
 }) {
   const [clinicQuery, setClinicQuery] = useState('');
   const [expandedClinicId, setExpandedClinicId] = useState(null);
+  const [activeParamKey, setActiveParamKey] = useState(null);
   const [dentalCsv, setDentalCsv] = useState('');
   const [medicalCsv, setMedicalCsv] = useState('');
 
@@ -236,6 +267,8 @@ export default function StageDrawer({
                   ? 'GRU // 32H + ATTN'
                   : activeStage === 'surge'
                   ? 'OUT // 72H SURGE'
+                  : activeStage === 'savings'
+                  ? 'OUT // SAVINGS $'
                   : 'OUT // GPU ALLOCATION'
               }
               animateOn="view"
@@ -744,7 +777,11 @@ export default function StageDrawer({
                 { key: 'w2', label: 'w2 SCALE', min: 0, max: 2.5, step: 0.05 },
                 { key: 'w3', label: 'w3 SHORT', min: 0, max: 2.5, step: 0.05 },
               ].map(p => (
-                <label key={p.key} className="param-slider">
+                <label
+                  key={p.key}
+                  className={`param-slider${activeParamKey === p.key ? ' is-active' : ''}`}
+                  onClick={() => setActiveParamKey(p.key)}
+                >
                   <div className="param-top">
                     <span>{p.label}</span>
                     <strong>{Number(params[p.key]).toFixed(2)}</strong>
@@ -755,11 +792,32 @@ export default function StageDrawer({
                     max={p.max}
                     step={p.step}
                     value={params[p.key]}
+                    onFocus={() => setActiveParamKey(p.key)}
+                    onPointerDown={() => setActiveParamKey(p.key)}
                     onChange={e => onChangeParam(p.key, Number(e.target.value))}
                   />
                 </label>
               ))}
             </div>
+            {activeParamKey && PARAM_DESCRIPTIONS[activeParamKey] && (
+              <div className="param-explainer">
+                <div className="focus-explainer-top">
+                  <div className="focus-title-row">
+                    <strong style={{ color: CHANNELS.dental }}>{PARAM_DESCRIPTIONS[activeParamKey].label}</strong>
+                    <code>{PARAM_DESCRIPTIONS[activeParamKey].formula}</code>
+                  </div>
+                  <button
+                    type="button"
+                    className="focus-reset-btn"
+                    onClick={() => setActiveParamKey(null)}
+                    aria-label="Close parameter explanation"
+                  >
+                    ×
+                  </button>
+                </div>
+                <p className="source-explainer">{PARAM_DESCRIPTIONS[activeParamKey].text}</p>
+              </div>
+            )}
           </div>
 
           <div className="drawer-section" data-guide-state={guideDim}>
@@ -809,6 +867,181 @@ export default function StageDrawer({
               })}
               {!filteredClinics.length && <div className="clinic-empty">No matching clinics.</div>}
             </div>
+          </div>
+        </div>
+      )}
+
+      {activeStage === 'savings' && (
+        <div className="drawer-body">
+          <p className="source-explainer">{STAGE_DESCRIPTIONS.savings}</p>
+
+          <div className="telemetry-strip telemetry-strip--4">
+            <div>
+              <span>PULSE /MO</span>
+              <strong style={{ color: CHANNELS.npi }}>
+                <CountUp
+                  to={Number(metrics.dynamic_monthly_cost_usd ?? 0)}
+                  decimals={0}
+                  duration={0.4}
+                  prefix="$"
+                  separator=","
+                  trigger="load"
+                />
+              </strong>
+            </div>
+            <div>
+              <span>STATIC /MO</span>
+              <strong>
+                <CountUp
+                  to={Number(metrics.static_monthly_cost_usd ?? 0)}
+                  decimals={0}
+                  duration={0.4}
+                  prefix="$"
+                  separator=","
+                  trigger="load"
+                />
+              </strong>
+            </div>
+            <div>
+              <span>{savings < 0 ? 'OVER STATIC' : 'NET SAVINGS'}</span>
+              <strong style={{ color: savings < 0 ? CHANNELS.weather : CHANNELS.savings }}>
+                <CountUp
+                  to={Math.abs(savings)}
+                  decimals={0}
+                  duration={0.4}
+                  prefix={savings < 0 ? '-$' : '+$'}
+                  separator=","
+                  trigger="load"
+                />
+              </strong>
+            </div>
+            <div>
+              <span>12-MO DELTA</span>
+              <strong style={{ color: savings < 0 ? CHANNELS.weather : CHANNELS.savings }}>
+                <CountUp
+                  to={Math.abs(Number(metrics.annual_savings_usd ?? savings * 12))}
+                  decimals={0}
+                  duration={0.4}
+                  prefix={savings < 0 ? '-$' : '+$'}
+                  separator=","
+                  trigger="load"
+                />
+              </strong>
+            </div>
+          </div>
+
+          <OscilloscopeTrace
+            ariaLabel="14-day static versus dynamic daily GPU spend"
+            xLabels={forecast.map(f => f.date)}
+            height={132}
+            minOverride={0}
+            series={[
+              {
+                id: 'static-usd',
+                label: 'STATIC $/DAY',
+                values: forecast.map(f => f.static_daily_usd),
+                color: '#6b857e',
+                dashed: true,
+                digits: 0,
+              },
+              {
+                id: 'dynamic-usd',
+                label: 'PULSE $/DAY',
+                values: forecast.map(f => f.dynamic_daily_usd),
+                color: CHANNELS.savings,
+                fillArea: true,
+                digits: 0,
+              },
+            ]}
+          />
+
+          <div className="econ-grid" aria-label="Unit economics">
+            <div>
+              <span>PULSE BURN /HR</span>
+              <strong>{`$${Number(metrics.dynamic_hourly_cost_usd ?? 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}/hr`}</strong>
+            </div>
+            <div>
+              <span>STATIC BURN /HR</span>
+              <strong>{`$${Number(metrics.static_hourly_cost_usd ?? 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}/hr`}</strong>
+            </div>
+            <div>
+              <span>AVG / CLINIC /MO</span>
+              <strong>{`$${Number(metrics.cost_per_clinic_monthly_usd ?? 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}`}</strong>
+            </div>
+            <div>
+              <span>AVG / OPERATORY /MO</span>
+              <strong>{`$${Number(metrics.cost_per_operatory_monthly_usd ?? 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}`}</strong>
+            </div>
+          </div>
+
+          <div className="param-grid param-grid--2" aria-label="Capacity spend controls">
+            {[
+              { key: 'alpha', label: 'α ELASTIC', min: 0.25, max: 2.5, step: 0.05 },
+              { key: 'gamma', label: 'γ BUFFER', min: 0, max: 5, step: 0.1 },
+            ].map(p => (
+              <label
+                key={`sav-${p.key}`}
+                className={`param-slider${activeParamKey === p.key ? ' is-active' : ''}`}
+                onClick={() => setActiveParamKey(p.key)}
+              >
+                <div className="param-top">
+                  <span>{p.label}</span>
+                  <strong>{Number(params[p.key]).toFixed(2)}</strong>
+                </div>
+                <input
+                  type="range"
+                  min={p.min}
+                  max={p.max}
+                  step={p.step}
+                  value={params[p.key]}
+                  onFocus={() => setActiveParamKey(p.key)}
+                  onPointerDown={() => setActiveParamKey(p.key)}
+                  onChange={e => onChangeParam(p.key, Number(e.target.value))}
+                />
+              </label>
+            ))}
+          </div>
+          {activeParamKey && PARAM_DESCRIPTIONS[activeParamKey] && (
+            <div className="param-explainer">
+              <div className="focus-explainer-top">
+                <div className="focus-title-row">
+                  <strong style={{ color: CHANNELS.savings }}>{PARAM_DESCRIPTIONS[activeParamKey].label}</strong>
+                  <code>{PARAM_DESCRIPTIONS[activeParamKey].formula}</code>
+                </div>
+                <button
+                  type="button"
+                  className="focus-reset-btn"
+                  onClick={() => setActiveParamKey(null)}
+                  aria-label="Close parameter explanation"
+                >
+                  ×
+                </button>
+              </div>
+              <p className="source-explainer">{PARAM_DESCRIPTIONS[activeParamKey].text}</p>
+            </div>
+          )}
+
+          <div className="clinic-list" role="list" aria-label="Per-clinic monthly spend">
+            {clinics.slice(0, 25).map((c, idx) => {
+              const delta = Number(c.monthly_savings_usd ?? 0);
+              return (
+                <div key={`econ-${c.id || idx}`} className="clinic-row-wrap" role="listitem">
+                  <div className="clinic-row clinic-row--econ">
+                    <span className="cr-rank">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="cr-name">{c.name}</span>
+                    <span className="cr-city">{`$${Math.round(c.dynamic_monthly_usd || 0).toLocaleString('en-US')}/mo`}</span>
+                    <span className="cr-score">{`$${Math.round(c.static_monthly_usd || 0).toLocaleString('en-US')}`}</span>
+                    <span
+                      className="cr-gpu"
+                      style={{ color: delta < 0 ? CHANNELS.weather : CHANNELS.savings }}
+                    >
+                      {`${delta < 0 ? '-$' : '+$'}${Math.abs(Math.round(delta)).toLocaleString('en-US')}`}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+            {!clinics.length && <div className="clinic-empty">No clinics in selection.</div>}
           </div>
         </div>
       )}
