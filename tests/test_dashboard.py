@@ -2,6 +2,7 @@
 from pathlib import Path
 import asyncio
 import json
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -138,6 +139,22 @@ class PipelineAndDashboardTests(unittest.TestCase):
 
         self.assertTrue((api.FRONTEND_DIST / "index.html").is_file())
         self.assertIn("Daentra Pulse", (api.FRONTEND_DIST / "index.html").read_text())
+
+    def test_static_export_writes_all_four_finite_payloads(self):
+        from src.export_static import export_static_payloads
+
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = export_static_payloads(Path(tmp))
+            self.assertEqual(len(paths), 4)
+            names = sorted(p.name for p in paths)
+            self.assertEqual(
+                names,
+                ["pipeline-SF-live.json", "pipeline-SF-sim.json", "pipeline-SLC-live.json", "pipeline-SLC-sim.json"],
+            )
+            for p in paths:
+                parsed = json.loads(p.read_text(encoding="utf-8"))
+                self.assertIn(parsed["meta"]["metro"], {"SF", "SLC"})
+                self.assertEqual(set(parsed["scenarios"]), {"baseline", "inversion", "q4", "storm"})
 
 
 class NeuralGraphTests(unittest.TestCase):

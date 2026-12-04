@@ -9,22 +9,39 @@ import { connectStreamlit, isEmbeddedInStreamlit } from './bridge.mjs';
 function StandaloneOscilloscope() {
   const [payload, setPayload] = useState(null);
   const [error, setError] = useState('');
+  const staticModeRef = useRef(false);
+
+  const loadStatic = useCallback(async (metro = 'SF', offline = false) => {
+    const mode = offline ? 'sim' : 'live';
+    const res = await fetch(`./data/pipeline-${metro}-${mode}.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    staticModeRef.current = true;
+    return res.json();
+  }, []);
 
   const load = useCallback(async (metro = 'SF', offline = false, refresh = false) => {
     try {
-      const qs = new URLSearchParams({
-        metro,
-        offline: String(offline),
-        refresh: String(refresh),
-      });
-      const res = await fetch(`/api/pipeline?${qs.toString()}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setPayload(await res.json());
+      if (!staticModeRef.current) {
+        const qs = new URLSearchParams({
+          metro,
+          offline: String(offline),
+          refresh: String(refresh),
+        });
+        const res = await fetch(`/api/pipeline?${qs.toString()}`);
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          setPayload(await res.json());
+          setError('');
+          return;
+        }
+      }
+      const staticPayload = await loadStatic(metro, offline);
+      setPayload(staticPayload);
       setError('');
     } catch (err) {
       setError(String(err?.message || err));
     }
-  }, []);
+  }, [loadStatic]);
 
   useEffect(() => {
     load('SF', false, false);
@@ -34,6 +51,20 @@ function StandaloneOscilloscope() {
     async event => {
       if (!event) return;
       if (event.csvImport) {
+        if (staticModeRef.current) {
+          setPayload(prev =>
+            prev
+              ? {
+                  ...prev,
+                  meta: {
+                    ...prev.meta,
+                    import_feedback: { ok: false, message: 'Static snapshot host — run locally for CSV import' },
+                  },
+                }
+              : prev
+          );
+          return;
+        }
         try {
           const res = await fetch('/api/import-trends', {
             method: 'POST',
@@ -62,6 +93,20 @@ function StandaloneOscilloscope() {
               : prev
           );
         }
+        return;
+      }
+      if (event.refresh && staticModeRef.current) {
+        setPayload(prev =>
+          prev
+            ? {
+                ...prev,
+                meta: {
+                  ...prev.meta,
+                  import_feedback: { ok: false, message: 'Static snapshot host — run locally for live refresh' },
+                },
+              }
+            : prev
+        );
         return;
       }
       const metro = event.metro || payload?.meta?.metro || 'SF';

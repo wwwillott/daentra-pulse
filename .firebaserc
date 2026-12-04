@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "will-ott"
+  },
+  "targets": {
+    "will-ott": {
+      "hosting": {
+        "daentra": [
+          "daentra-pulse"
+        ]
+      }
+    }
+  }
+}
