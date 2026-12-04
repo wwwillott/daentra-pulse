@@ -11,7 +11,8 @@ import StageDrawer, {
   STAGE_DESCRIPTIONS,
 } from '../.test/scope/StageDrawer.mjs';
 import { allocateClient, filterClinicsBySpecialty } from '../src/scope/allocateClient.mjs';
-import { EDGES, getHighlightedSet, NODES } from '../src/scope/topology.mjs';
+import { EDGES, getHighlightedSet, NODE_MAP, NODES } from '../src/scope/topology.mjs';
+import { GUIDE_STEPS } from '../src/scope/guideSteps.mjs';
 
 function makePayload(overrides = {}) {
   const dates = Array.from({ length: 14 }, (_, i) => `2026-11-${String(i + 10).padStart(2, '0')}`);
@@ -238,5 +239,47 @@ test('board headers are clickable and drawer explains every stage and all 10 fea
       })
     );
     assert.ok(html.includes(SCENARIO_DESCRIPTIONS[sc].text), `Expected scenario description for ${sc}`);
+  }
+});
+
+test('guided how-to-read walkthrough renders every stage cleanly with spotlight focus', () => {
+  const payload = makePayload();
+  const overviewHtml = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload }));
+  assert.match(overviewHtml, /HOW TO READ/);
+
+  const scenarioData = payload.scenarios.baseline;
+  const allocation = allocateClient(payload.clinics, scenarioData.surge_multiplier, {}, payload.meta.constants);
+  const surgeDrawerHtml = renderToStaticMarkup(
+    React.createElement(StageDrawer, {
+      activeStage: 'surge',
+      activeSourceTab: 'trends',
+      onSelectSource: () => {},
+      onStartGuide: () => {},
+      scenario: 'baseline',
+      onSelectScenario: () => {},
+      payload,
+      scenarioData,
+      allocation,
+      params: { w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 },
+      onChangeParam: () => {},
+      onHover: () => {},
+      onRequestBackend: () => {},
+      onClose: () => {},
+    })
+  );
+  assert.match(surgeDrawerHtml, /HOW TO READ THESE PERCENTAGES/);
+
+  assert.equal(GUIDE_STEPS.length, 6);
+  for (const [idx, step] of GUIDE_STEPS.entries()) {
+    assert.ok(NODE_MAP[step.highlightId], `Valid highlight node ${step.highlightId}`);
+    const html = renderToStaticMarkup(
+      React.createElement(OscilloscopeApp, { payload, initialGuideStep: idx })
+    );
+    assert.match(html, /data-guide-active="true"/);
+    assert.match(html, new RegExp(`data-guide-focus="${step.focusTarget}"`));
+    assert.match(html, /data-guide-state="focus"/);
+    assert.match(html, /data-guide-state="dim"/);
+    assert.ok(html.includes(step.title), `Title missing for step ${idx}`);
+    assert.doesNotMatch(html, /NaN|Infinity|undefined/);
   }
 });

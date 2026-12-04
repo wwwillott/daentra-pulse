@@ -126,6 +126,8 @@ export default function StageDrawer({
   onSelectFeature,
   activeNeuralTarget = null,
   onSelectNeural,
+  guideFocusTarget = null,
+  onStartGuide,
   scenario,
   onSelectScenario,
   payload,
@@ -212,9 +214,15 @@ export default function StageDrawer({
   const focusedFeatureMeta = activeFeatureId ? FEATURE_META.find(f => f.id === activeFeatureId) : null;
   const focusedFeatureVal = focusedFeatureMeta ? Number(scenarioData?.latest_features?.[focusedFeatureMeta.index] ?? 0) : 0;
   const focusedFeatureImp = focusedFeatureMeta ? Number(scenarioData?.input_importance?.[focusedFeatureMeta.index] ?? 0) * 100 : 0;
+  const guideState = target => (guideFocusTarget ? (guideFocusTarget === target ? 'focus' : 'dim') : undefined);
+  const guideDim = guideFocusTarget ? 'dim' : undefined;
 
   return (
-    <aside className="stage-drawer" aria-label={`${activeStage} inspector`}>
+    <aside
+      className="stage-drawer"
+      aria-label={`${activeStage} inspector`}
+      data-guide-focus={guideFocusTarget || undefined}
+    >
       <div className="drawer-head">
         <div className="drawer-title-group">
           <span className="drawer-channel-tag">
@@ -243,8 +251,8 @@ export default function StageDrawer({
 
       {activeStage === 'sources' && (
         <div className="drawer-body">
-          <p className="stage-sub-explainer">{STAGE_DESCRIPTIONS.sources}</p>
-          <div className="sub-tabs" role="tablist" aria-label="Data source channels">
+          <p className="stage-sub-explainer" data-guide-state={guideDim}>{STAGE_DESCRIPTIONS.sources}</p>
+          <div className="sub-tabs" role="tablist" aria-label="Data source channels" data-guide-state={guideDim}>
             {[
               { id: 'trends', label: 'TRENDS', color: CHANNELS.dental },
               { id: 'calendar', label: 'CYCLE', color: CHANNELS.calendar },
@@ -268,7 +276,7 @@ export default function StageDrawer({
           </div>
 
           {SOURCE_DESCRIPTIONS[activeSourceTab] && (
-            <p className="source-explainer">{SOURCE_DESCRIPTIONS[activeSourceTab]}</p>
+            <p className="source-explainer" data-guide-state={guideDim}>{SOURCE_DESCRIPTIONS[activeSourceTab]}</p>
           )}
 
           {activeSourceTab === 'npi' && (
@@ -313,21 +321,23 @@ export default function StageDrawer({
 
           {activeSourceTab === 'trends' && (
             <div className="drawer-section">
-              <OscilloscopeTrace
-                ariaLabel="Dental and medical search interest"
-                xLabels={signals.dates || []}
-                minOverride={0}
-                maxOverride={100}
-                series={[
-                  { id: 'dental', label: 'CH1 DENTAL', values: signals.dental_interest || [], color: CHANNELS.dental },
-                  { id: 'medical', label: 'CH2 MEDICAL', values: signals.medical_interest || [], color: CHANNELS.medical },
-                ]}
-              />
-              <div className="telemetry-strip">
+              <div data-guide-state={guideState('trends-trace')}>
+                <OscilloscopeTrace
+                  ariaLabel="Dental and medical search interest"
+                  xLabels={signals.dates || []}
+                  minOverride={0}
+                  maxOverride={100}
+                  series={[
+                    { id: 'dental', label: 'CH1 DENTAL', values: signals.dental_interest || [], color: CHANNELS.dental },
+                    { id: 'medical', label: 'CH2 MEDICAL', values: signals.medical_interest || [], color: CHANNELS.medical },
+                  ]}
+                />
+              </div>
+              <div className="telemetry-strip" data-guide-state={guideDim}>
                 <div><span>FEED</span><strong>{meta.trends_source}</strong></div>
                 <div><span>WINDOW</span><strong>{`${signals.dates?.length || 0}D`}</strong></div>
               </div>
-              <details className="csv-disclosure">
+              <details className="csv-disclosure" data-guide-state={guideDim}>
                 <summary>GOOGLE TRENDS CSV IMPORT</summary>
                 <div className="csv-body">
                   <div className="csv-links">
@@ -368,27 +378,29 @@ export default function StageDrawer({
 
           {activeSourceTab === 'weather' && (
             <div className="drawer-section">
-              <OscilloscopeTrace
-                ariaLabel="Weather shock index waveform"
-                xLabels={signals.dates || []}
-                minOverride={0}
-                maxOverride={1}
-                series={[
-                  {
-                    id: 'wx',
-                    label: 'CH3 WX SHOCK',
-                    values: signals.weather_shock_index || [],
-                    color: CHANNELS.weather,
-                    fillArea: true,
-                    digits: 2,
-                  },
-                ]}
-              />
-              <div className="telemetry-strip">
-                <div><span>NWS FEED</span><strong>{meta.weather_source}</strong></div>
-                <div><span>LATEST</span><strong>{Number(signals.weather_shock_index?.at(-1) ?? 0).toFixed(2)}</strong></div>
+              <div className="drawer-section" data-guide-state={guideState('weather-trace')}>
+                <OscilloscopeTrace
+                  ariaLabel="Weather shock index waveform"
+                  xLabels={signals.dates || []}
+                  minOverride={0}
+                  maxOverride={1}
+                  series={[
+                    {
+                      id: 'wx',
+                      label: 'CH3 WX SHOCK',
+                      values: signals.weather_shock_index || [],
+                      color: CHANNELS.weather,
+                      fillArea: true,
+                      digits: 2,
+                    },
+                  ]}
+                />
+                <div className="telemetry-strip">
+                  <div><span>NWS FEED</span><strong>{meta.weather_source}</strong></div>
+                  <div><span>LATEST</span><strong>{Number(signals.weather_shock_index?.at(-1) ?? 0).toFixed(2)}</strong></div>
+                </div>
               </div>
-              <div className="action-row">
+              <div className="action-row" data-guide-state={guideDim}>
                 {SCENARIO_BUTTONS.map(sc => (
                   <button
                     key={sc.id}
@@ -401,7 +413,7 @@ export default function StageDrawer({
                 ))}
               </div>
               {SCENARIO_DESCRIPTIONS[scenario] && (
-                <div className="scenario-detail">
+                <div className="scenario-detail" data-guide-state={guideDim}>
                   <strong>{SCENARIO_DESCRIPTIONS[scenario].title}</strong>
                   <p className="source-explainer">{SCENARIO_DESCRIPTIONS[scenario].text}</p>
                 </div>
@@ -434,7 +446,7 @@ export default function StageDrawer({
       {activeStage === 'features' && (
         <div className="drawer-body">
           {focusedFeature ? (
-            <div className="focus-explainer">
+            <div className="focus-explainer" data-guide-state={guideState('feature-focus')}>
               <div className="focus-explainer-top">
                 <div className="focus-title-row">
                   <strong style={{ color: CHANNELS[focusedFeatureMeta?.channel || 'dental'] }}>{focusedFeature.code}</strong>
@@ -455,20 +467,22 @@ export default function StageDrawer({
               </div>
             </div>
           ) : (
-            <p className="source-explainer">{STAGE_DESCRIPTIONS.features}</p>
+            <p className="source-explainer" data-guide-state={guideDim}>{STAGE_DESCRIPTIONS.features}</p>
           )}
 
-          <OscilloscopeTrace
-            ariaLabel="FFT signal decomposition"
-            xLabels={signals.dates || []}
-            series={[
-              { id: 'raw', label: 'RAW', values: signals.raw_interest || [], color: CHANNELS.dental },
-              { id: 'base', label: 'FFT BASE', values: signals.fft_expected_baseline || [], color: CHANNELS.medical, dashed: true },
-              { id: 'res', label: 'RESIDUAL', values: signals.fft_residual || [], color: CHANNELS.surge, fillArea: true, width: 1.4 },
-            ]}
-          />
+          <div data-guide-state={guideDim}>
+            <OscilloscopeTrace
+              ariaLabel="FFT signal decomposition"
+              xLabels={signals.dates || []}
+              series={[
+                { id: 'raw', label: 'RAW', values: signals.raw_interest || [], color: CHANNELS.dental },
+                { id: 'base', label: 'FFT BASE', values: signals.fft_expected_baseline || [], color: CHANNELS.medical, dashed: true },
+                { id: 'res', label: 'RESIDUAL', values: signals.fft_residual || [], color: CHANNELS.surge, fillArea: true, width: 1.4 },
+              ]}
+            />
+          </div>
 
-          <div className="tensor-block">
+          <div className="tensor-block" data-guide-state={guideDim}>
             <div className="tensor-head">
               <span>14D × 10 STANDARDIZED TENSOR</span>
               <span>CLICK FEATURE TO INSPECT</span>
@@ -595,190 +609,206 @@ export default function StageDrawer({
 
       {activeStage === 'surge' && (
         <div className="drawer-body">
-          <ElectricBorder
-            color={surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental}
-            speed={0.85}
-            chaos={0.3}
-            thickness={1.2}
-            glow={0.55}
-            borderRadius={10}
-            active={!reducedMotion}
-            className="surge-electric-frame"
-          >
-            <div className="surge-hero-readout">
-              <div>
-                <span className="surge-tag">72H DEMAND MULTIPLIER</span>
-                <div className="surge-value" style={{ color: surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental }}>
-                  <CountUp to={surge} decimals={2} duration={0.5} suffix="×" trigger="load" />
-                </div>
-              </div>
-              <span className="surge-state-pill">
-                <DecryptedText
-                  text={surge >= 1.45 ? 'HIGH SURGE' : surge >= 1.2 ? 'ELEVATED' : 'NOMINAL'}
-                  animateOn="view"
-                  speed={32}
-                />
-              </span>
-            </div>
-          </ElectricBorder>
-
-          <p className="source-explainer">{STAGE_DESCRIPTIONS.surge}</p>
-
-          <div className="scenario-compare">
-            {SCENARIO_BUTTONS.map(sc => {
-              const scVal = Number(payload?.scenarios?.[sc.id]?.surge_multiplier ?? 1.0);
-              const widthPct = Math.min(100, Math.max(10, ((scVal - 0.75) / 1.5) * 100));
-              const active = scenario === sc.id;
-              return (
-                <button
-                  key={sc.id}
-                  type="button"
-                  className={`scenario-compare-row${active ? ' is-active' : ''}`}
-                  onClick={() => onSelectScenario(sc.id)}
-                >
-                  <span className="sc-code">{sc.label}</span>
-                  <div className="bar-track">
-                    <div
-                      className="bar-fill"
-                      style={{
-                        width: `${widthPct}%`,
-                        background: scVal >= 1.4 ? CHANNELS.surge : CHANNELS.dental,
-                      }}
-                    />
+          <div data-guide-state={guideState('surge-readout')}>
+            <ElectricBorder
+              color={surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental}
+              speed={0.85}
+              chaos={0.3}
+              thickness={1.2}
+              glow={0.55}
+              borderRadius={10}
+              active={!reducedMotion}
+              className="surge-electric-frame"
+            >
+              <div className="surge-hero-readout">
+                <div>
+                  <span className="surge-tag">72H DEMAND MULTIPLIER</span>
+                  <div className="surge-value" style={{ color: surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental }}>
+                    <CountUp to={surge} decimals={2} duration={0.5} suffix="×" trigger="load" />
                   </div>
-                  <span className="sc-val">{`${scVal.toFixed(2)}×`}</span>
-                </button>
-              );
-            })}
+                </div>
+                <span className="surge-state-pill">
+                  <DecryptedText
+                    text={surge >= 1.45 ? 'HIGH SURGE' : surge >= 1.2 ? 'ELEVATED' : 'NOMINAL'}
+                    animateOn="view"
+                    speed={32}
+                  />
+                </span>
+              </div>
+            </ElectricBorder>
           </div>
 
-          {SCENARIO_DESCRIPTIONS[scenario] && (
-            <div className="scenario-detail">
-              <strong>{SCENARIO_DESCRIPTIONS[scenario].title}</strong>
-              <p className="source-explainer">{SCENARIO_DESCRIPTIONS[scenario].text}</p>
+          <p className="source-explainer" data-guide-state={guideDim}>{STAGE_DESCRIPTIONS.surge}</p>
+
+          <div className="drawer-section" data-guide-state={guideState('scenario-compare')}>
+            <div className="scenario-compare">
+              {SCENARIO_BUTTONS.map(sc => {
+                const scVal = Number(payload?.scenarios?.[sc.id]?.surge_multiplier ?? 1.0);
+                const widthPct = Math.min(100, Math.max(10, ((scVal - 0.75) / 1.5) * 100));
+                const active = scenario === sc.id;
+                return (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    className={`scenario-compare-row${active ? ' is-active' : ''}`}
+                    onClick={() => onSelectScenario(sc.id)}
+                  >
+                    <span className="sc-code">{sc.label}</span>
+                    <div className="bar-track">
+                      <div
+                        className="bar-fill"
+                        style={{
+                          width: `${widthPct}%`,
+                          background: scVal >= 1.4 ? CHANNELS.surge : CHANNELS.dental,
+                        }}
+                      />
+                    </div>
+                    <span className="sc-val">{`${scVal.toFixed(2)}×`}</span>
+                  </button>
+                );
+              })}
             </div>
+
+            {SCENARIO_DESCRIPTIONS[scenario] && (
+              <div className="scenario-detail">
+                <strong>{SCENARIO_DESCRIPTIONS[scenario].title}</strong>
+                <p className="source-explainer">{SCENARIO_DESCRIPTIONS[scenario].text}</p>
+              </div>
+            )}
+          </div>
+
+          {!guideFocusTarget && onStartGuide && (
+            <button type="button" className="guide-launch-btn" onClick={onStartGuide}>
+              HOW TO READ THESE PERCENTAGES
+            </button>
           )}
 
-          <OscilloscopeTrace
-            ariaLabel="14-day surge relaxation curve"
-            xLabels={forecast.map(f => f.date)}
-            minOverride={0.75}
-            maxOverride={2.25}
-            series={[
-              {
-                id: 'proj',
-                label: '14D RELAXATION',
-                values: forecast.map(f => f.projected_surge),
-                color: surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental,
-                fillArea: true,
-                digits: 2,
-                unit: '×',
-              },
-            ]}
-          />
+          <div data-guide-state={guideDim}>
+            <OscilloscopeTrace
+              ariaLabel="14-day surge relaxation curve"
+              xLabels={forecast.map(f => f.date)}
+              minOverride={0.75}
+              maxOverride={2.25}
+              series={[
+                {
+                  id: 'proj',
+                  label: '14D RELAXATION',
+                  values: forecast.map(f => f.projected_surge),
+                  color: surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental,
+                  fillArea: true,
+                  digits: 2,
+                  unit: '×',
+                },
+              ]}
+            />
+          </div>
         </div>
       )}
 
       {activeStage === 'gpu' && (
         <div className="drawer-body drawer-body--gpu">
-          <p className="source-explainer">{STAGE_DESCRIPTIONS.gpu}</p>
-          <div className="telemetry-strip telemetry-strip--4">
-            <div>
-              <span>DYNAMIC</span>
-              <strong style={{ color: CHANNELS.npi }}>
-                <CountUp to={Number(metrics.dynamic_gpus_allocated ?? 0)} decimals={0} duration={0.4} separator="," trigger="load" />
-              </strong>
+          <p className="source-explainer" data-guide-state={guideDim}>{STAGE_DESCRIPTIONS.gpu}</p>
+          <div className="drawer-section" data-guide-state={guideState('gpu-telemetry')}>
+            <div className="telemetry-strip telemetry-strip--4">
+              <div>
+                <span>DYNAMIC</span>
+                <strong style={{ color: CHANNELS.npi }}>
+                  <CountUp to={Number(metrics.dynamic_gpus_allocated ?? 0)} decimals={0} duration={0.4} separator="," trigger="load" />
+                </strong>
+              </div>
+              <div>
+                <span>STATIC PEAK</span>
+                <strong>
+                  <CountUp to={Number(metrics.static_gpus_required ?? 0)} decimals={0} duration={0.4} separator="," trigger="load" />
+                </strong>
+              </div>
+              <div>
+                <span>{savings < 0 ? 'EXTRA/MO' : 'SAVED/MO'}</span>
+                <strong style={{ color: savings < 0 ? CHANNELS.weather : CHANNELS.dental }}>
+                  <CountUp to={Math.abs(savings)} decimals={0} duration={0.4} prefix="$" separator="," trigger="load" />
+                </strong>
+              </div>
+              <div>
+                <span>HEADROOM</span>
+                <strong style={{ color: headroom < 0 ? CHANNELS.surge : CHANNELS.medical }}>
+                  {`${headroom.toFixed(1)}%`}
+                </strong>
+              </div>
             </div>
-            <div>
-              <span>STATIC PEAK</span>
-              <strong>
-                <CountUp to={Number(metrics.static_gpus_required ?? 0)} decimals={0} duration={0.4} separator="," trigger="load" />
-              </strong>
-            </div>
-            <div>
-              <span>{savings < 0 ? 'EXTRA/MO' : 'SAVED/MO'}</span>
-              <strong style={{ color: savings < 0 ? CHANNELS.weather : CHANNELS.dental }}>
-                <CountUp to={Math.abs(savings)} decimals={0} duration={0.4} prefix="$" separator="," trigger="load" />
-              </strong>
-            </div>
-            <div>
-              <span>HEADROOM</span>
-              <strong style={{ color: headroom < 0 ? CHANNELS.surge : CHANNELS.medical }}>
-                {`${headroom.toFixed(1)}%`}
-              </strong>
+
+            <div className="param-grid" aria-label="Allocation parameters">
+              {[
+                { key: 'alpha', label: 'α ELASTIC', min: 0.25, max: 2.5, step: 0.05 },
+                { key: 'gamma', label: 'γ BUFFER', min: 0, max: 5, step: 0.1 },
+                { key: 'w1', label: 'w1 SURGE', min: 0, max: 2.5, step: 0.05 },
+                { key: 'w2', label: 'w2 SCALE', min: 0, max: 2.5, step: 0.05 },
+                { key: 'w3', label: 'w3 SHORT', min: 0, max: 2.5, step: 0.05 },
+              ].map(p => (
+                <label key={p.key} className="param-slider">
+                  <div className="param-top">
+                    <span>{p.label}</span>
+                    <strong>{Number(params[p.key]).toFixed(2)}</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={p.min}
+                    max={p.max}
+                    step={p.step}
+                    value={params[p.key]}
+                    onChange={e => onChangeParam(p.key, Number(e.target.value))}
+                  />
+                </label>
+              ))}
             </div>
           </div>
 
-          <OscilloscopeTrace
-            ariaLabel="14-day static versus dynamic GPU allocation"
-            xLabels={forecast.map(f => f.date)}
-            height={122}
-            minOverride={0}
-            series={[
-              { id: 'static', label: 'STATIC', values: forecast.map(f => f.static_gpus), color: '#6b857e', dashed: true, digits: 0 },
-              { id: 'dynamic', label: 'PULSE', values: forecast.map(f => f.dynamic_gpus), color: CHANNELS.dental, fillArea: true, digits: 0 },
-            ]}
-          />
-
-          <div className="param-grid" aria-label="Allocation parameters">
-            {[
-              { key: 'alpha', label: 'α ELASTIC', min: 0.25, max: 2.5, step: 0.05 },
-              { key: 'gamma', label: 'γ BUFFER', min: 0, max: 5, step: 0.1 },
-              { key: 'w1', label: 'w1 SURGE', min: 0, max: 2.5, step: 0.05 },
-              { key: 'w2', label: 'w2 SCALE', min: 0, max: 2.5, step: 0.05 },
-              { key: 'w3', label: 'w3 SHORT', min: 0, max: 2.5, step: 0.05 },
-            ].map(p => (
-              <label key={p.key} className="param-slider">
-                <div className="param-top">
-                  <span>{p.label}</span>
-                  <strong>{Number(params[p.key]).toFixed(2)}</strong>
-                </div>
-                <input
-                  type="range"
-                  min={p.min}
-                  max={p.max}
-                  step={p.step}
-                  value={params[p.key]}
-                  onChange={e => onChangeParam(p.key, Number(e.target.value))}
-                />
-              </label>
-            ))}
-          </div>
-
-          <div className="clinic-tools">
-            <input
-              type="search"
-              placeholder="Filter clinic / city / ZIP"
-              value={clinicQuery}
-              onChange={e => setClinicQuery(e.target.value)}
-              aria-label="Filter clinics"
+          <div className="drawer-section" data-guide-state={guideDim}>
+            <OscilloscopeTrace
+              ariaLabel="14-day static versus dynamic GPU allocation"
+              xLabels={forecast.map(f => f.date)}
+              height={122}
+              minOverride={0}
+              series={[
+                { id: 'static', label: 'STATIC', values: forecast.map(f => f.static_gpus), color: '#6b857e', dashed: true, digits: 0 },
+                { id: 'dynamic', label: 'PULSE', values: forecast.map(f => f.dynamic_gpus), color: CHANNELS.dental, fillArea: true, digits: 0 },
+              ]}
             />
-            <button type="button" className="scope-btn" onClick={exportCsv} disabled={!filteredClinics.length}>
-              EXPORT CSV
-            </button>
-          </div>
 
-          <div className="clinic-list" role="list" aria-label="Ranked clinic allocations">
-            {filteredClinics.slice(0, 35).map((c, idx) => {
-              const isOpen = expandedClinicId === c.id;
-              return (
-                <div key={c.id || idx} className="clinic-row-wrap" role="listitem">
-                  <button
-                    type="button"
-                    className={`clinic-row${isOpen ? ' is-open' : ''}`}
-                    onClick={() => setExpandedClinicId(isOpen ? null : c.id)}
-                  >
-                    <span className="cr-rank">{String(idx + 1).padStart(2, '0')}</span>
-                    <span className="cr-name">{c.name}</span>
-                    <span className="cr-city">{c.city}</span>
-                    <span className="cr-score">{Number(c.priority_score).toFixed(1)}</span>
-                    <span className="cr-gpu">{`${c.dynamic_gpus} GPU`}</span>
-                  </button>
-                  {isOpen && <div className="clinic-brief">{c.action_brief}</div>}
-                </div>
-              );
-            })}
-            {!filteredClinics.length && <div className="clinic-empty">No matching clinics.</div>}
+            <div className="clinic-tools">
+              <input
+                type="search"
+                placeholder="Filter clinic / city / ZIP"
+                value={clinicQuery}
+                onChange={e => setClinicQuery(e.target.value)}
+                aria-label="Filter clinics"
+              />
+              <button type="button" className="scope-btn" onClick={exportCsv} disabled={!filteredClinics.length}>
+                EXPORT CSV
+              </button>
+            </div>
+
+            <div className="clinic-list" role="list" aria-label="Ranked clinic allocations">
+              {filteredClinics.slice(0, 35).map((c, idx) => {
+                const isOpen = expandedClinicId === c.id;
+                return (
+                  <div key={c.id || idx} className="clinic-row-wrap" role="listitem">
+                    <button
+                      type="button"
+                      className={`clinic-row${isOpen ? ' is-open' : ''}`}
+                      onClick={() => setExpandedClinicId(isOpen ? null : c.id)}
+                    >
+                      <span className="cr-rank">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="cr-name">{c.name}</span>
+                      <span className="cr-city">{c.city}</span>
+                      <span className="cr-score">{Number(c.priority_score).toFixed(1)}</span>
+                      <span className="cr-gpu">{`${c.dynamic_gpus} GPU`}</span>
+                    </button>
+                    {isOpen && <div className="clinic-brief">{c.action_brief}</div>}
+                  </div>
+                );
+              })}
+              {!filteredClinics.length && <div className="clinic-empty">No matching clinics.</div>}
+            </div>
           </div>
         </div>
       )}

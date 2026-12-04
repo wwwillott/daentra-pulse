@@ -1327,6 +1327,199 @@ html, body, #root {
   color: var(--scope-dental);
 }
 
+.rail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-guide-btn {
+  appearance: none;
+  border: 1px solid rgba(61, 245, 167, 0.32);
+  background: rgba(61, 245, 167, 0.08);
+  color: var(--scope-dental);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--scope-ease), border-color 160ms var(--scope-ease);
+}
+
+.rail-guide-btn:hover,
+.rail-guide-btn.is-active {
+  border-color: var(--scope-dental);
+  background: rgba(61, 245, 167, 0.18);
+}
+
+.guide-launch-btn {
+  appearance: none;
+  width: 100%;
+  border: 1px solid rgba(61, 245, 167, 0.35);
+  background: rgba(61, 245, 167, 0.08);
+  color: var(--scope-dental);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 180ms var(--scope-ease), background-color 180ms var(--scope-ease);
+}
+
+.guide-launch-btn:hover {
+  border-color: var(--scope-dental);
+  background: rgba(61, 245, 167, 0.16);
+}
+
+/* Guided walkthrough spotlight dimming & HUD */
+.scope-shell[data-guide-active="true"] .scope-topbar {
+  opacity: 0.25;
+  transition: opacity 280ms var(--scope-ease);
+}
+
+.scope-shell[data-guide-active="true"] .scope-topbar:hover {
+  opacity: 1;
+}
+
+[data-guide-state="dim"] {
+  opacity: 0.16;
+  filter: brightness(0.55);
+  transition: opacity 280ms var(--scope-ease), filter 280ms var(--scope-ease);
+}
+
+[data-guide-state="focus"] {
+  opacity: 1;
+  filter: none;
+  outline: 1px solid rgba(61, 245, 167, 0.65);
+  outline-offset: 6px;
+  border-radius: 8px;
+  background: rgba(61, 245, 167, 0.03);
+  transition: opacity 280ms var(--scope-ease), outline-color 280ms var(--scope-ease);
+}
+
+.guide-hud {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 16px;
+  border: 1px solid rgba(61, 245, 167, 0.48);
+  border-radius: 10px;
+  background: rgba(4, 11, 10, 0.94);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: guide-hud-in 240ms var(--scope-ease);
+}
+
+@keyframes guide-hud-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.guide-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.guide-step-counter {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--scope-dental);
+}
+
+.guide-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.guide-dot {
+  appearance: none;
+  border: 0;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(125, 160, 148, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 180ms ease, width 180ms ease;
+}
+
+.guide-dot.is-active {
+  width: 28px;
+  background: var(--scope-dental);
+}
+
+.guide-exit-btn {
+  appearance: none;
+  border: 1px solid var(--scope-border);
+  background: transparent;
+  color: var(--scope-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.guide-exit-btn:hover {
+  border-color: var(--scope-dental);
+  color: var(--scope-dental);
+}
+
+.guide-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--scope-text);
+}
+
+.guide-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #cbe3da;
+  max-width: 68ch;
+}
+
+.guide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.guide-kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--scope-muted);
+}
+
+.guide-end-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible {
@@ -1383,6 +1576,10 @@ summary:focus-visible {
   }
   .stage-drawer {
     flex: 1 0 auto;
+  }
+  .guide-hud {
+    position: static;
+    margin-top: 10px;
   }
   .param-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

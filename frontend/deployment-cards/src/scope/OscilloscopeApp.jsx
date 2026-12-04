@@ -3,6 +3,7 @@ import ClickSpark from '../vendor/ClickSpark';
 import { allocateClient, filterClinicsBySpecialty } from './allocateClient.mjs';
 import NeuralCanvas from './NeuralCanvas';
 import StageDrawer from './StageDrawer';
+import { GUIDE_STEPS } from './guideSteps.mjs';
 import { CHANNELS, STAGE_DEFS } from './topology.mjs';
 import './scope.css';
 
@@ -20,17 +21,37 @@ const SPECIALTIES = [
   { id: 'Urgent Care / Medical', label: 'MED' },
 ];
 
-export default function OscilloscopeApp({ payload, onBackendEvent }) {
+export default function OscilloscopeApp({ payload, onBackendEvent, initialGuideStep = null }) {
   const [scenario, setScenario] = useState('baseline');
   const [specialty, setSpecialty] = useState('All');
-  const [activeStage, setActiveStage] = useState(null);
-  const [activeSourceTab, setActiveSourceTab] = useState('trends');
-  const [activeFeatureId, setActiveFeatureId] = useState(null);
-  const [activeNeuralTarget, setActiveNeuralTarget] = useState(null);
+  const [guideStep, setGuideStep] = useState(() =>
+    Number.isInteger(initialGuideStep) && initialGuideStep >= 0 && initialGuideStep < GUIDE_STEPS.length
+      ? initialGuideStep
+      : null
+  );
+  const initialGuide = guideStep !== null ? GUIDE_STEPS[guideStep] : null;
+  const [activeStage, setActiveStage] = useState(initialGuide ? initialGuide.stage : null);
+  const [activeSourceTab, setActiveSourceTab] = useState(initialGuide ? initialGuide.sourceTab : 'trends');
+  const [activeFeatureId, setActiveFeatureId] = useState(initialGuide ? initialGuide.featureId : null);
+  const [activeNeuralTarget, setActiveNeuralTarget] = useState(initialGuide ? initialGuide.neuralTarget : null);
   const [hoveredId, setHoveredId] = useState(null);
   const [params, setParams] = useState({ w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 });
   const [reducedMotion, setReducedMotion] = useState(false);
   const eventSeqRef = useRef(0);
+
+  const goToGuideStep = useCallback(index => {
+    const clamped = Math.max(0, Math.min(GUIDE_STEPS.length - 1, index));
+    const step = GUIDE_STEPS[clamped];
+    setGuideStep(clamped);
+    setActiveStage(step.stage);
+    setActiveSourceTab(step.sourceTab || 'trends');
+    setActiveFeatureId(step.featureId || null);
+    setActiveNeuralTarget(step.neuralTarget || null);
+  }, []);
+
+  const closeGuide = useCallback(() => {
+    setGuideStep(null);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
@@ -46,13 +67,22 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
     const onKeyDown = event => {
       if (event.target?.tagName === 'INPUT') return;
       if (event.key === 'Escape') {
-        setActiveStage(null);
+        if (guideStep !== null) {
+          closeGuide();
+        } else {
+          setActiveStage(null);
+        }
         return;
       }
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        const delta = event.key === 'ArrowRight' ? 1 : -1;
+        if (guideStep !== null) {
+          event.preventDefault();
+          goToGuideStep(guideStep + delta);
+          return;
+        }
         const order = STAGE_DEFS.map(s => s.id);
         const curIdx = activeStage ? order.indexOf(activeStage) : -1;
-        const delta = event.key === 'ArrowRight' ? 1 : -1;
         const nextIdx =
           curIdx === -1
             ? delta > 0
@@ -64,7 +94,7 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeStage]);
+  }, [activeStage, guideStep, goToGuideStep, closeGuide]);
 
   const meta = payload?.meta || {};
   const scenarioData = payload?.scenarios?.[scenario] || payload?.scenarios?.baseline || {};
@@ -95,6 +125,7 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
   );
 
   const handleSelectStage = stageId => {
+    setGuideStep(null);
     setActiveStage(prev => {
       if (prev === stageId) {
         if (stageId === 'features' && activeFeatureId !== null) {
@@ -114,6 +145,7 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
   };
 
   const handleSelectSource = sourceTab => {
+    setGuideStep(null);
     setActiveSourceTab(sourceTab);
     setActiveFeatureId(null);
     setActiveNeuralTarget(null);
@@ -121,16 +153,20 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
   };
 
   const handleSelectFeature = featureId => {
+    setGuideStep(null);
     setActiveFeatureId(featureId);
     setActiveNeuralTarget(null);
     setActiveStage('features');
   };
 
   const handleSelectNeural = targetId => {
+    setGuideStep(null);
     setActiveNeuralTarget(targetId);
     setActiveFeatureId(null);
     setActiveStage('neural');
   };
+
+  const currentGuide = guideStep !== null ? GUIDE_STEPS[guideStep] : null;
 
   const handleChangeParam = (key, value) => {
     setParams(prev => ({ ...prev, [key]: value }));
@@ -153,7 +189,11 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
       disabled={reducedMotion}
       className="scope-spark-host"
     >
-      <div className={`scope-shell${isExpanded ? ' is-expanded' : ''}`} data-reduced={reducedMotion}>
+      <div
+        className={`scope-shell${isExpanded ? ' is-expanded' : ''}`}
+        data-reduced={reducedMotion}
+        data-guide-active={currentGuide ? 'true' : undefined}
+      >
         <header className="scope-topbar">
           <div className="topbar-brand">
             <span className="brand-dot" aria-hidden="true" />
@@ -216,7 +256,7 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
                 activeSourceTab={activeSourceTab}
                 activeFeatureId={activeFeatureId}
                 activeNeuralTarget={activeNeuralTarget}
-                hoveredId={hoveredId}
+                hoveredId={currentGuide ? currentGuide.highlightId : hoveredId}
                 onHover={setHoveredId}
                 onSelectStage={handleSelectStage}
                 onSelectSource={handleSelectSource}
@@ -225,6 +265,63 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
                 reducedMotion={reducedMotion}
               />
             </div>
+
+            {currentGuide && (
+              <div className="guide-hud" role="dialog" aria-label="How to read these percentages">
+                <div className="guide-hud-head">
+                  <span className="guide-step-counter">
+                    {`${String(guideStep + 1).padStart(2, '0')} / ${String(GUIDE_STEPS.length).padStart(2, '0')}`}
+                  </span>
+                  <div className="guide-dots" role="tablist" aria-label="Walkthrough steps">
+                    {GUIDE_STEPS.map((s, idx) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === guideStep}
+                        aria-label={`Step ${idx + 1}: ${s.title}`}
+                        className={`guide-dot${idx === guideStep ? ' is-active' : ''}`}
+                        onClick={() => goToGuideStep(idx)}
+                      />
+                    ))}
+                  </div>
+                  <button type="button" className="guide-exit-btn" onClick={closeGuide}>
+                    EXIT · ESC
+                  </button>
+                </div>
+                <strong className="guide-title">{currentGuide.title}</strong>
+                <p className="guide-text">{currentGuide.text}</p>
+                <div className="guide-controls">
+                  <button
+                    type="button"
+                    className="scope-btn"
+                    disabled={guideStep === 0}
+                    onClick={() => goToGuideStep(guideStep - 1)}
+                  >
+                    ← PREV
+                  </button>
+                  <span className="guide-kbd-hint">← → KEYS</span>
+                  {guideStep < GUIDE_STEPS.length - 1 ? (
+                    <button
+                      type="button"
+                      className="scope-btn is-active"
+                      onClick={() => goToGuideStep(guideStep + 1)}
+                    >
+                      NEXT →
+                    </button>
+                  ) : (
+                    <div className="guide-end-actions">
+                      <button type="button" className="scope-btn" onClick={() => goToGuideStep(0)}>
+                        REPLAY
+                      </button>
+                      <button type="button" className="scope-btn is-active" onClick={closeGuide}>
+                        DONE
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </section>
 
           {isExpanded && (
@@ -236,6 +333,8 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
               onSelectFeature={setActiveFeatureId}
               activeNeuralTarget={activeNeuralTarget}
               onSelectNeural={setActiveNeuralTarget}
+              guideFocusTarget={currentGuide ? currentGuide.focusTarget : null}
+              onStartGuide={() => goToGuideStep(0)}
               scenario={scenario}
               onSelectScenario={setScenario}
               payload={payload}
@@ -245,7 +344,10 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
               onChangeParam={handleChangeParam}
               onHover={setHoveredId}
               onRequestBackend={emitBackend}
-              onClose={() => setActiveStage(null)}
+              onClose={() => {
+                closeGuide();
+                setActiveStage(null);
+              }}
               reducedMotion={reducedMotion}
             />
           )}
@@ -268,11 +370,21 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
           </div>
 
           <div className="rail-actions">
+            <button
+              type="button"
+              className={`rail-guide-btn${currentGuide ? ' is-active' : ''}`}
+              onClick={() => (currentGuide ? closeGuide() : goToGuideStep(0))}
+            >
+              HOW TO READ
+            </button>
             {isExpanded && (
               <button
                 type="button"
                 className="rail-overview-btn"
-                onClick={() => setActiveStage(null)}
+                onClick={() => {
+                  closeGuide();
+                  setActiveStage(null);
+                }}
               >
                 OVERVIEW
               </button>
