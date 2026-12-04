@@ -321,16 +321,29 @@ test('savings 6th stage connects only to gpu bus, explains dollars, and all 5 gp
   assert.doesNotMatch(savingsHtml, /NaN|Infinity|undefined/);
 });
 
-test('wireframe globe peeks on overview and opens tactical clinic map view', () => {
+test('crystalized 3D globe renders only on gpu tab and opens deck.gl clinic map view', () => {
   const payload = makePayload();
   const overviewHtml = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload }));
-  assert.match(overviewHtml, /wire-globe-btn/);
+  assert.doesNotMatch(overviewHtml, /wire-globe-btn/);
   assert.match(overviewHtml, /SAVINGS · \$/);
+
+  const savingsHtml = renderToStaticMarkup(
+    React.createElement(OscilloscopeApp, { payload, initialStage: 'savings' })
+  );
+  assert.doesNotMatch(savingsHtml, /wire-globe-btn/);
+
+  const gpuHtml = renderToStaticMarkup(
+    React.createElement(OscilloscopeApp, { payload, initialStage: 'gpu' })
+  );
+  assert.match(gpuHtml, /wire-globe-btn/);
+  assert.match(gpuHtml, /crystalized-ball/);
+  assert.match(gpuHtml, /wire-globe-latlon/);
 
   const mapHtml = renderToStaticMarkup(
     React.createElement(OscilloscopeApp, { payload, initialMapOpen: true })
   );
   assert.match(mapHtml, /scope-map-view/);
+  assert.match(mapHtml, /map-deck-canvas/);
   assert.match(mapHtml, /2 FACILITIES/);
   assert.match(mapHtml, /&lt;script&gt;Urgent&lt;\/script&gt;/);
   assert.doesNotMatch(mapHtml, /<script>/);

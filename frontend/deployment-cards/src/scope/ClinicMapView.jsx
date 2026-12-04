@@ -1,20 +1,14 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CHANNELS } from './topology.mjs';
 
-const TILE_SIZE = 256;
-
-function projectMercator(lat, lon) {
-  const clampedLat = Math.max(-85.05112878, Math.min(85.05112878, Number(lat) || 0));
-  const rad = (clampedLat * Math.PI) / 180;
-  const x = ((Number(lon) || 0) + 180) / 360;
-  const y = (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2;
-  return { x, y };
-}
+const CARTO_DARK_STYLE = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
+const INITIAL_PITCH = 48;
+const INITIAL_BEARING = -14;
 
 function tierColor(score) {
-  if (score >= 75) return CHANNELS.surge;
-  if (score >= 45) return CHANNELS.weather;
-  return CHANNELS.dental;
+  if (score >= 75) return '#ee9199';
+  if (score >= 45) return '#e9bd7a';
+  return '#79dcc5';
 }
 
 export default function ClinicMapView({
@@ -25,121 +19,217 @@ export default function ClinicMapView({
   onClose,
 }) {
   const defaultCenter = meta.center || { lat: 37.7749, lon: -122.4194, zoom: 10.5 };
-  const [center, setCenter] = useState(() => ({ lat: defaultCenter.lat, lon: defaultCenter.lon }));
-  const [zoom, setZoom] = useState(() => defaultCenter.zoom || 10.5);
+  const mapContainerRef = useRef(null);
+  const mapRef = useRef(null);
+  const overlayRef = useRef(null);
+  const lastMetroRef = useRef(`${meta.metro}:${defaultCenter.lat}:${defaultCenter.lon}`);
+  const layerCtorRef = useRef(null);
+  const buildDeckLayersRef = useRef(null);
+
   const [pitch3d, setPitch3d] = useState(true);
   const [selectedId, setSelectedId] = useState(null);
-  const [hoveredClinic, setHoveredClinic] = useState(null);
-  const dragRef = useRef(null);
+  const [hoverInfo, setHoverInfo] = useState(null);
+  const [mapError, setMapError] = useState('');
 
-  // Sync camera if metro switches while map is open
-  const metroKey = `${meta.metro}:${defaultCenter.lat}:${defaultCenter.lon}`;
-  const lastMetroRef = useRef(metroKey);
-  if (lastMetroRef.current !== metroKey) {
-    lastMetroRef.current = metroKey;
-    setCenter({ lat: defaultCenter.lat, lon: defaultCenter.lon });
-    setZoom(defaultCenter.zoom || 10.5);
-    setSelectedId(null);
-    setHoveredClinic(null);
-  }
+  const geoClinics = useMemo(
+    () =>
+      clinics
+        .map(c => ({
+          ...c,
+          lat: Number(c.lat),
+          lon: Number(c.lon),
+          estimated_operatories: Math.max(1, Number(c.estimated_operatories) || 1),
+          priority_score: Number(c.priority_score) || 0,
+        }))
+        .filter(c => Number.isFinite(c.lat) && Number.isFinite(c.lon) && (c.lat !== 0 || c.lon !== 0)),
+    [clinics]
+  );
 
-  const width = 1200;
-  const height = 660;
-  const scale = TILE_SIZE * 2 ** zoom;
-  const centerWorld = projectMercator(center.lat, center.lon);
-  const centerPxX = centerWorld.x * scale;
-  const centerPxY = centerWorld.y * scale;
+  const buildDeckLayers = useCallback(
+    ctors => {
+      if (!ctors) return [];
+      const { HeatmapLayer, ColumnLayer } = ctors;
+      return [
+        new HeatmapLayer({
+          id: 'daentra-demand-heatmap',
+          data: geoClinics,
+          getPosition: d => [d.lon, d.lat],
+          getWeight: d => Math.max(0.05, d.estimated_operatories * Math.max(0.5, surge)),
+          radiusPixels: 42,
+          intensity: 0.65,
+          threshold: 0.06,
+          colorRange: [
+            [25, 87, 93, 0],
+            [82, 159, 142, 80],
+            [233, 189, 122, 130],
+            [238, 145, 153, 180],
+          ],
+        }),
+        new ColumnLayer({
+          id: 'daentra-priority-columns',
+          data: geoClinics,
+          getPosition: d => [d.lon, d.lat],
+          getElevation: d => Math.max(120, d.estimated_operatories * 100),
+          elevationScale: pitch3d ? 1 : 0.02,
+          radius: 90,
+          extruded: true,
+          coverage: 0.78,
+          pickable: true,
+          autoHighlight: true,
+          highlightColor: [61, 245, 167, 255],
+          getFillColor: d =>
+            d.priority_score >= 75
+              ? [238, 145, 153, 235]
+              : d.priority_score >= 45
+                ? [233, 189, 122, 220]
+                : [121, 220, 197, 195],
+          material: {
+            ambient: 0.25,
+            diffuse: 0.65,
+            shininess: 32,
+            specularColor: [60, 70, 80],
+          },
+          onHover: info => {
+            setHoverInfo(info?.object ? { clinic: info.object, x: info.x, y: info.y } : null);
+          },
+          onClick: info => {
+            if (info?.object) setSelectedId(info.object.id);
+          },
+        }),
+      ];
+    },
+    [geoClinics, pitch3d, surge]
+  );
 
-  const tiles = useMemo(() => {
-    const zInt = Math.max(2, Math.min(16, Math.round(zoom)));
-    const tileScale = TILE_SIZE * 2 ** zInt;
-    const scaleFactor = scale / tileScale;
-    const cx = centerWorld.x * tileScale;
-    const cy = centerWorld.y * tileScale;
-    const halfW = width / (2 * scaleFactor);
-    const halfH = height / (2 * scaleFactor);
-    const minTx = Math.floor((cx - halfW) / TILE_SIZE);
-    const maxTx = Math.floor((cx + halfW) / TILE_SIZE);
-    const minTy = Math.max(0, Math.floor((cy - halfH) / TILE_SIZE));
-    const maxTy = Math.min(2 ** zInt - 1, Math.floor((cy + halfH) / TILE_SIZE));
-    const maxIdx = 2 ** zInt;
-    const list = [];
-    for (let tx = minTx; tx <= maxTx; tx += 1) {
-      for (let ty = minTy; ty <= maxTy; ty += 1) {
-        const wrapX = ((tx % maxIdx) + maxIdx) % maxIdx;
-        const left = width / 2 + (tx * TILE_SIZE - cx) * scaleFactor;
-        const top = height / 2 + (ty * TILE_SIZE - cy) * scaleFactor;
-        const size = TILE_SIZE * scaleFactor;
-        list.push({
-          key: `${zInt}-${tx}-${ty}`,
-          url: `https://a.basemaps.cartocdn.com/dark_nolabels/${zInt}/${wrapX}/${ty}@2x.png`,
-          x: left,
-          y: top,
-          size,
+  buildDeckLayersRef.current = buildDeckLayers;
+
+  // Initialize MapLibre + Deck.gl overlay in browser only
+  useEffect(() => {
+    const container = mapContainerRef.current;
+    if (!container) return undefined;
+
+    let cancelled = false;
+    let map = null;
+    let overlay = null;
+
+    (async () => {
+      try {
+        const [maplibreMod, { MapboxOverlay }, { ColumnLayer }, { HeatmapLayer }] =
+          await Promise.all([
+            import('maplibre-gl'),
+            import('@deck.gl/mapbox'),
+            import('@deck.gl/layers'),
+            import('@deck.gl/aggregation-layers'),
+          ]);
+
+        if (cancelled || !mapContainerRef.current) return;
+
+        const maplibregl = maplibreMod.default || maplibreMod;
+        maplibregl.setWorkerUrl?.('./maplibre-gl-worker.js');
+        layerCtorRef.current = { ColumnLayer, HeatmapLayer };
+        map = new maplibregl.Map({
+          container: mapContainerRef.current,
+          style: CARTO_DARK_STYLE,
+          center: [defaultCenter.lon, defaultCenter.lat],
+          zoom: defaultCenter.zoom ?? 10.5,
+          pitch: INITIAL_PITCH,
+          bearing: INITIAL_BEARING,
+          antialias: true,
+          attributionControl: { compact: true },
         });
+
+        overlay = new MapboxOverlay({
+          interleaved: false,
+          layers: buildDeckLayersRef.current(layerCtorRef.current),
+        });
+
+        map.addControl(overlay);
+        mapRef.current = map;
+        overlayRef.current = overlay;
+      } catch (err) {
+        if (!cancelled) {
+          setMapError(err?.message || 'WebGL map unavailable in this browser.');
+        }
       }
+    })();
+
+    return () => {
+      cancelled = true;
+      overlayRef.current = null;
+      mapRef.current = null;
+      if (map && overlay) {
+        try {
+          map.removeControl(overlay);
+        } catch {
+          // ignore teardown errors
+        }
+      }
+      if (map) {
+        try {
+          map.remove();
+        } catch {
+          // ignore teardown errors
+        }
+      }
+    };
+    // Run once on mount; data/camera updates are pushed via refs below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Push layer updates when clinics, surge, or pitch mode changes
+  useEffect(() => {
+    if (overlayRef.current && layerCtorRef.current) {
+      overlayRef.current.setProps({
+        layers: buildDeckLayers(layerCtorRef.current),
+      });
     }
-    return list;
-  }, [centerWorld.x, centerWorld.y, scale, zoom]);
+  }, [buildDeckLayers]);
 
-  const points = useMemo(() => {
-    const pitchFactor = pitch3d ? 0.72 : 1.0;
-    return clinics
-      .filter(c => Number.isFinite(Number(c.lat)) && Number.isFinite(Number(c.lon)) && (Number(c.lat) !== 0 || Number(c.lon) !== 0))
-      .map(c => {
-        const w = projectMercator(c.lat, c.lon);
-        const sx = width / 2 + (w.x * scale - centerPxX);
-        const sy = height / 2 + (w.y * scale - centerPxY) * pitchFactor;
-        const ops = Math.max(1, Number(c.estimated_operatories) || 1);
-        const score = Number(c.priority_score) || 0;
-        const colHeight = pitch3d ? Math.min(82, 8 + ops * 3.4) : 0;
-        const heatRadius = Math.min(58, 16 + Math.sqrt(ops * Math.max(0.75, surge)) * 7);
-        return {
-          clinic: c,
-          x: sx,
-          y: sy,
-          ops,
-          score,
-          color: tierColor(score),
-          colHeight,
-          heatRadius,
-        };
-      })
-      .filter(p => p.x >= -80 && p.x <= width + 80 && p.y >= -80 && p.y <= height + 100)
-      .sort((a, b) => a.y - b.y);
-  }, [clinics, scale, centerPxX, centerPxY, pitch3d, surge]);
+  // Fly camera when metro changes while map is open
+  useEffect(() => {
+    const metroKey = `${meta.metro}:${defaultCenter.lat}:${defaultCenter.lon}`;
+    if (lastMetroRef.current !== metroKey) {
+      lastMetroRef.current = metroKey;
+      setSelectedId(null);
+      setHoverInfo(null);
+      mapRef.current?.flyTo({
+        center: [defaultCenter.lon, defaultCenter.lat],
+        zoom: defaultCenter.zoom ?? 10.5,
+        pitch: pitch3d ? INITIAL_PITCH : 0,
+        bearing: pitch3d ? INITIAL_BEARING : 0,
+        duration: 700,
+      });
+    }
+  }, [meta.metro, defaultCenter.lat, defaultCenter.lon, defaultCenter.zoom, pitch3d]);
 
-  const activeClinic =
-    hoveredClinic ||
-    (selectedId ? clinics.find(c => c.id === selectedId) : null) ||
-    clinics[0] ||
-    null;
-
-  const handlePointerDown = event => {
-    if (event.target?.closest?.('button')) return;
-    dragRef.current = { x: event.clientX, y: event.clientY, lat: center.lat, lon: center.lon };
-  };
-
-  const handlePointerMove = event => {
-    if (!dragRef.current) return;
-    const dx = event.clientX - dragRef.current.x;
-    const dy = event.clientY - dragRef.current.y;
-    const degPerPxLon = 360 / scale;
-    const degPerPxLat = degPerPxLon * Math.cos((dragRef.current.lat * Math.PI) / 180);
-    setCenter({
-      lon: dragRef.current.lon - dx * degPerPxLon,
-      lat: Math.max(-80, Math.min(80, dragRef.current.lat + dy * degPerPxLat)),
+  const togglePitch = () => {
+    setPitch3d(prev => {
+      const next = !prev;
+      mapRef.current?.easeTo({
+        pitch: next ? INITIAL_PITCH : 0,
+        bearing: next ? INITIAL_BEARING : 0,
+        duration: 550,
+      });
+      return next;
     });
   };
 
-  const handlePointerUp = () => {
-    dragRef.current = null;
+  const resetView = () => {
+    mapRef.current?.flyTo({
+      center: [defaultCenter.lon, defaultCenter.lat],
+      zoom: defaultCenter.zoom ?? 10.5,
+      pitch: pitch3d ? INITIAL_PITCH : 0,
+      bearing: pitch3d ? INITIAL_BEARING : 0,
+      duration: 650,
+    });
   };
 
-  const resetView = () => {
-    setCenter({ lat: defaultCenter.lat, lon: defaultCenter.lon });
-    setZoom(defaultCenter.zoom || 10.5);
-  };
+  const activeClinic =
+    hoverInfo?.clinic ||
+    (selectedId ? geoClinics.find(c => c.id === selectedId) : null) ||
+    geoClinics[0] ||
+    clinics[0] ||
+    null;
 
   return (
     <section className="scope-map-view" aria-label="Market demand and capacity map">
@@ -148,17 +238,33 @@ export default function ClinicMapView({
           <button type="button" className="scope-btn" onClick={onClose}>
             ← NETWORK · ESC
           </button>
-          <span className="map-metro-tag">{`${meta.metro_name || meta.metro || 'SF'} · ${scenario.toUpperCase()} (${surge.toFixed(2)}×)`}</span>
+          <span className="map-metro-tag">
+            {`${meta.metro_name || meta.metro || 'SF'} · ${scenario.toUpperCase()} (${surge.toFixed(2)}×)`}
+          </span>
         </div>
 
         <div className="map-controls">
-          <button type="button" className={`scope-btn${pitch3d ? ' is-active' : ''}`} onClick={() => setPitch3d(v => !v)}>
-            {pitch3d ? '2.5D' : '2D'}
+          <button
+            type="button"
+            className={`scope-btn${pitch3d ? ' is-active' : ''}`}
+            onClick={togglePitch}
+          >
+            {pitch3d ? '3D' : '2D'}
           </button>
-          <button type="button" className="scope-btn" onClick={() => setZoom(z => Math.min(15, z + 0.6))} aria-label="Zoom in">
+          <button
+            type="button"
+            className="scope-btn"
+            onClick={() => mapRef.current?.zoomIn({ duration: 240 })}
+            aria-label="Zoom in"
+          >
             +
           </button>
-          <button type="button" className="scope-btn" onClick={() => setZoom(z => Math.max(7, z - 0.6))} aria-label="Zoom out">
+          <button
+            type="button"
+            className="scope-btn"
+            onClick={() => mapRef.current?.zoomOut({ duration: 240 })}
+            aria-label="Zoom out"
+          >
             −
           </button>
           <button type="button" className="scope-btn" onClick={resetView}>
@@ -167,115 +273,35 @@ export default function ClinicMapView({
         </div>
       </div>
 
-      <div
-        className="map-stage"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={handlePointerUp}
-      >
-        <svg viewBox={`0 0 ${width} ${height}`} className="map-svg" role="img" aria-label="Clinic priority and demand heatmap">
-          <defs>
-            <radialGradient id="heat-mint" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor={CHANNELS.dental} stopOpacity="0.28" />
-              <stop offset="100%" stopColor={CHANNELS.dental} stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="heat-amber" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor={CHANNELS.weather} stopOpacity="0.32" />
-              <stop offset="100%" stopColor={CHANNELS.weather} stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="heat-surge" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor={CHANNELS.surge} stopOpacity="0.38" />
-              <stop offset="100%" stopColor={CHANNELS.surge} stopOpacity="0" />
-            </radialGradient>
-          </defs>
+      <div className="map-stage">
+        <div ref={mapContainerRef} className="map-deck-canvas" role="region" aria-label="Deck.gl clinic priority map" />
 
-          {/* Phosphor graticule base (visible even offline) */}
-          <g className="scope-graticule" aria-hidden="true">
-            {Array.from({ length: 11 }, (_, i) => (
-              <line key={`mv-${i}`} x1={i * 120} y1={0} x2={i * 120} y2={height} />
-            ))}
-            {Array.from({ length: 7 }, (_, i) => (
-              <line key={`mh-${i}`} x1={0} y1={i * 110} x2={width} y2={i * 110} />
-            ))}
-          </g>
-
-          {/* Optional dark map tiles */}
-          <g opacity="0.45" className="map-tiles">
-            {tiles.map(t => (
-              <image
-                key={t.key}
-                href={t.url}
-                x={t.x}
-                y={t.y}
-                width={t.size + 0.5}
-                height={t.size + 0.5}
-                preserveAspectRatio="none"
-              />
-            ))}
-          </g>
-
-          {/* Demand heatmap clouds */}
-          <g className="map-heatmap">
-            {points.map(p => (
-              <circle
-                key={`hm-${p.clinic.id}`}
-                cx={p.x}
-                cy={p.y}
-                r={p.heatRadius}
-                fill={p.score >= 75 ? 'url(#heat-surge)' : p.score >= 45 ? 'url(#heat-amber)' : 'url(#heat-mint)'}
-              />
-            ))}
-          </g>
-
-          {/* Extruded clinic priority columns */}
-          <g className="map-columns">
-            {points.map(p => {
-              const isSelected = activeClinic?.id === p.clinic.id;
-              return (
-                <g
-                  key={`col-${p.clinic.id}`}
-                  className={`map-col-node${isSelected ? ' is-selected' : ''}`}
-                  onPointerEnter={() => setHoveredClinic(p.clinic)}
-                  onPointerLeave={() => setHoveredClinic(null)}
-                  onClick={() => setSelectedId(p.clinic.id)}
-                >
-                  {pitch3d && (
-                    <line
-                      x1={p.x}
-                      y1={p.y}
-                      x2={p.x}
-                      y2={p.y - p.colHeight}
-                      stroke={p.color}
-                      strokeWidth={isSelected ? 5.5 : 3.2}
-                      strokeLinecap="round"
-                      opacity={isSelected ? 1 : 0.78}
-                    />
-                  )}
-                  <circle
-                    cx={p.x}
-                    cy={p.y - p.colHeight}
-                    r={isSelected ? 5.5 : 3.4}
-                    fill={p.color}
-                    stroke="#050a09"
-                    strokeWidth="1.2"
-                  />
-                </g>
-              );
-            })}
-          </g>
-        </svg>
-
-        {!points.length && (
+        {mapError && <div className="map-empty-state">{mapError}</div>}
+        {!mapError && !geoClinics.length && (
           <div className="map-empty-state">No geocoded clinics in this selection.</div>
         )}
 
+        {hoverInfo?.clinic && (
+          <div
+            className="map-hover-tooltip"
+            style={{
+              left: Math.max(12, Math.min((hoverInfo.x || 0) + 14, 920)),
+              top: Math.max(12, (hoverInfo.y || 0) - 18),
+            }}
+          >
+            <strong>{hoverInfo.clinic.name}</strong>
+            <span>{`Priority ${Number(hoverInfo.clinic.priority_score || 0).toFixed(2)} / 100`}</span>
+            <span>{`${Math.round(hoverInfo.clinic.estimated_operatories || 0)} estimated operatories`}</span>
+            <span>{`${hoverInfo.clinic.dynamic_gpus ?? 0} planned GPUs`}</span>
+          </div>
+        )}
+
         <div className="map-legend">
-          <span><i style={{ background: CHANNELS.dental }} />{'<45'}</span>
-          <span><i style={{ background: CHANNELS.weather }} />45–74</span>
-          <span><i style={{ background: CHANNELS.surge }} />75–100</span>
-          <span>HEIGHT = OPERATORIES</span>
-          <span>{`${points.length} FACILITIES`}</span>
+          <span><i style={{ background: '#79dcc5' }} />{'PRIORITY <45'}</span>
+          <span><i style={{ background: '#e9bd7a' }} />45–74</span>
+          <span><i style={{ background: '#ee9199' }} />75–100</span>
+          <span>HEIGHT = OPS</span>
+          <span>{`${geoClinics.length} FACILITIES`}</span>
         </div>
       </div>
 
@@ -290,7 +316,7 @@ export default function ClinicMapView({
             <div>
               <span>PRIORITY</span>
               <strong style={{ color: tierColor(Number(activeClinic.priority_score)) }}>
-                {`${Number(activeClinic.priority_score).toFixed(1)}`}
+                {`${Number(activeClinic.priority_score || 0).toFixed(1)}`}
               </strong>
             </div>
             <div>

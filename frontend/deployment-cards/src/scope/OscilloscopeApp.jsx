@@ -27,6 +27,7 @@ const SPECIALTIES = [
 export default function OscilloscopeApp({
   payload,
   onBackendEvent,
+  initialStage = null,
   initialGuideStep = null,
   initialMapOpen = false,
 }) {
@@ -39,7 +40,7 @@ export default function OscilloscopeApp({
       : null
   );
   const initialGuide = guideStep !== null ? GUIDE_STEPS[guideStep] : null;
-  const [activeStage, setActiveStage] = useState(initialGuide ? initialGuide.stage : null);
+  const [activeStage, setActiveStage] = useState(initialStage || (initialGuide ? initialGuide.stage : null));
   const [activeSourceTab, setActiveSourceTab] = useState(initialGuide ? initialGuide.sourceTab : 'trends');
   const [activeFeatureId, setActiveFeatureId] = useState(initialGuide ? initialGuide.featureId : null);
   const [activeNeuralTarget, setActiveNeuralTarget] = useState(initialGuide ? initialGuide.neuralTarget : null);
@@ -374,12 +375,14 @@ export default function OscilloscopeApp({
                 />
               )}
 
-              <WireGlobeButton
-                onClick={() => {
-                  closeGuide();
-                  setMapOpen(true);
-                }}
-              />
+              {activeStage === 'gpu' && (
+                <WireGlobeButton
+                  onClick={() => {
+                    closeGuide();
+                    setMapOpen(true);
+                  }}
+                />
+              )}
             </>
           )}
         </main>
