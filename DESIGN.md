@@ -1,45 +1,53 @@
 ---
 name: Daentra Pulse
-description: Charcoal glass and mint controls for capacity planning.
+description: Phosphor-on-obsidian CRT oscilloscope neural pipeline and capacity inspector.
 colors:
-  primary: "#79dcc5"
-  ground: "#0b1015"
-  glass: "rgba(18, 27, 35, .78)"
-  border: "rgba(172, 194, 207, .13)"
-  text: "#edf3f5"
-  muted: "#a2b2bd"
-  input-surface: "#141f28"
-  button-surface: "#17232c"
-  chart-blue: "#a5b9eb"
-  chart-amber: "#e9bd7a"
-  chart-red: "#ee9199"
+  ground: "#050a09"
+  surface: "#081110"
+  surface-elevated: "#0c1715"
+  primary: "#3df5a7"
+  dental: "#3df5a7"
+  medical: "#4dd8ff"
+  weather: "#ffb84d"
+  calendar: "#8ea6ff"
+  npi: "#79e8c8"
+  surge: "#ff5c77"
+  text: "#e3f4ee"
+  muted: "#7da094"
+  border: "rgba(114, 214, 178, 0.16)"
+  selection: "rgba(61, 245, 167, 0.25)"
+  selection-text: "#f4fcf9"
 typography:
-  body:
-    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  display:
+    fontFamily: '"Chakra Petch", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  mono:
+    fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
 rounded:
-  control: "8px"
-  metric: "12px"
-  panel: "14px"
+  control: "6px"
+  node: "10px"
 components:
+  topbar:
+    backgroundColor: "rgba(5, 10, 9, 0.92)"
+    height: "44px"
+  source-icon:
+    backgroundColor: "rgba(7, 17, 15, 0.92)"
+    rounded: "{rounded.node}"
   button:
-    backgroundColor: "{colors.button-surface}"
+    backgroundColor: "{colors.surface-elevated}"
     rounded: "{rounded.control}"
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "#10231e"
-  input:
-    backgroundColor: "{colors.input-surface}"
-  section-card:
-    backgroundColor: "{colors.glass}"
-    rounded: "{rounded.panel}"
+    textColor: "#04130d"
 ---
 
 # Daentra Pulse
 
 ## Overview
 
-Charcoal glass, mint controls, and compact operational charts. [Full design record](.impeccable/design-full.md)
+Phosphor-on-obsidian oscilloscope visualization of the Attention-GRU demand forecasting pipeline (`#050a09` ground, `#3df5a7` dental phosphor, `#4dd8ff` medical cyan, `#ffb84d` weather amber, `#8ea6ff` calendar indigo, `#79e8c8` NPI capacity bus, `#ff5c77` surge peak). Self-hosted `Chakra Petch` and `JetBrains Mono` handle instrument labels and tabular readouts.
 
-## Components
+## Interaction & Components
 
-Use native controls with mint keyboard focus. Deployment cards use SpotlightCard lighting and expandable briefs. TargetCursor brackets actionable controls in the tutorial and deployment cards. Touch, keyboard use, and reduced motion retain native behavior.
+- **Full-Viewport Neural Pipeline Canvas (`NeuralCanvas`):** Left-edge clickable data-source icons (`TRENDS`, `CYCLE`, `WEATHER`, `NPI CAM`), 10 feature nodes, 8 GRU hidden clusters, 14-day temporal attention collector, 72-hour surge dial, and GPU allocation bus. Hovering any node or thread illuminates its upstream/downstream causal pathway while dimming unrelated threads.
+- **Horizontal Camera Slide (`OscilloscopeApp` + `StageDrawer`):** Selecting any source icon or pipeline stage smoothly slides the canvas left and unfolds inline oscilloscope waveform traces, tensor heatmaps, GRU activations, or GPU capacity sliders (`α`, `γ`, `w1`, `w2`, `w3`) and ranked clinic rows without sidebar menus or card grids.
+- **React Bits Primitives:** `TargetCursor`, `ClickSpark`, `Magnet`, `ElectricBorder`, `CountUp`, and `DecryptedText` (with `prefers-reduced-motion` respected throughout).

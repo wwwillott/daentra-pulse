@@ -1,17 +1,22 @@
-"""Stateless REST entry points for the local demonstration engine."""
+"""Stateless REST entry points and oscilloscope SPA host for Daentra Pulse."""
 from enum import Enum
+from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI
-from pydantic import BaseModel, Field, ConfigDict
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 
 from src.allocator import allocate
 from src.features import apply_scenario, build_features
 from src.ingest_clinics import load_clinics
-from src.ingest_trends import load_trends
+from src.ingest_trends import import_google_csv, load_trends
 from src.model import predict
+from src.pipeline_payload import build_oscilloscope_payload
 
 app = FastAPI(title="Daentra Pulse", version="1.0.0", description="Demonstration forecasts trained on semi-synthetic targets.")
+
+FRONTEND_DIST = Path(__file__).resolve().parents[1] / "frontend/deployment-cards/dist"
 
 
 class Metro(str, Enum):
@@ -32,6 +37,13 @@ class AllocationRequest(PredictionRequest):
     w3: float = Field(default=1, ge=0, le=10, allow_inf_nan=False)
     alpha_scale: float = Field(default=1, ge=0, le=5, allow_inf_nan=False)
     gamma_buffer: float = Field(default=1, ge=0, le=20, allow_inf_nan=False)
+
+
+class TrendsImportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    metro: Metro = Metro.SF
+    dental_csv: str = Field(min_length=1, max_length=2_000_000)
+    medical_csv: str = Field(min_length=1, max_length=2_000_000)
 
 
 def run_prediction(request: PredictionRequest) -> dict:
@@ -70,3 +82,26 @@ def allocation(request: AllocationRequest):
                       **request.model_dump(include={"w1", "w2", "w3", "alpha_scale", "gamma_buffer"}))
     result["prediction"] = prediction_result
     return result
+
+
+@app.get("/api/pipeline")
+def api_pipeline(metro: Metro = Metro.SF, offline: bool = False, refresh: bool = False):
+    return build_oscilloscope_payload(metro=metro.value, offline=offline, refresh=refresh)
+
+
+@app.post("/api/import-trends")
+def api_import_trends(request: TrendsImportRequest):
+    try:
+        import_google_csv(request.metro.value, request.dental_csv, request.medical_csv)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return build_oscilloscope_payload(
+        metro=request.metro.value,
+        offline=False,
+        refresh=False,
+        import_feedback={"ok": True, "message": f"{request.metro.value} CSV imported"},
+    )
+
+
+if FRONTEND_DIST.exists():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIST), html=True), name="oscilloscope_ui")

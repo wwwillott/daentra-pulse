@@ -1,5 +1,4 @@
-// The small read-only subset of Streamlit's components-v1 message protocol.
-// No component values are sent back: opening a brief never reruns Python.
+// Streamlit components-v1 message protocol + standalone host detection.
 export function connectStreamlit(win, onRender, measure) {
   let lastHeight = 0;
   let parentOrigin = '*';
@@ -10,13 +9,21 @@ export function connectStreamlit(win, onRender, measure) {
     lastHeight = height;
     send('streamlit:setFrameHeight', { height });
   };
+  const setValue = value => send('streamlit:setComponentValue', { value });
   const receive = event => {
     if (event.source !== win.parent || event.data?.type !== 'streamlit:render') return;
-    // Lock subsequent notifications to the parent that rendered the component.
     parentOrigin = event.origin && event.origin !== 'null' ? event.origin : '*';
     onRender(event.data.args ?? {});
   };
   win.addEventListener('message', receive);
   send('streamlit:componentReady', { apiVersion: 1 });
-  return { resize, dispose: () => win.removeEventListener('message', receive) };
+  return { resize, setValue, dispose: () => win.removeEventListener('message', receive) };
+}
+
+export function isEmbeddedInStreamlit(win) {
+  try {
+    return Boolean(win && win.parent && win.parent !== win);
+  } catch {
+    return true;
+  }
 }

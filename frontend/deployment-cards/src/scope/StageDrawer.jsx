@@ -1,0 +1,601 @@
+import { useMemo, useState } from 'react';
+import ElectricBorder from '../vendor/ElectricBorder';
+import CountUp from '../vendor/CountUp';
+import DecryptedText from '../vendor/DecryptedText';
+import OscilloscopeTrace from './OscilloscopeTrace';
+import { CHANNELS, FEATURE_META } from './topology.mjs';
+
+const SCENARIO_BUTTONS = [
+  { id: 'baseline', label: 'BASE' },
+  { id: 'inversion', label: 'INV' },
+  { id: 'q4', label: 'Q4' },
+  { id: 'storm', label: 'STORM' },
+];
+
+export default function StageDrawer({
+  activeStage,
+  activeSourceTab,
+  onSelectSource,
+  scenario,
+  onSelectScenario,
+  payload,
+  scenarioData,
+  allocation,
+  params,
+  onChangeParam,
+  onHover,
+  onRequestBackend,
+  onClose,
+  reducedMotion = false,
+}) {
+  const [clinicQuery, setClinicQuery] = useState('');
+  const [expandedClinicId, setExpandedClinicId] = useState(null);
+  const [dentalCsv, setDentalCsv] = useState('');
+  const [medicalCsv, setMedicalCsv] = useState('');
+
+  const meta = payload?.meta || {};
+  const signals = scenarioData?.signals || {};
+  const clinics = allocation?.clinics || [];
+  const metrics = allocation?.metrics || {};
+  const forecast = allocation?.forecast || [];
+
+  const cityBars = useMemo(() => {
+    const counts = new Map();
+    for (const c of payload?.clinics || []) {
+      const city = c.city || 'Other';
+      counts.set(city, (counts.get(city) || 0) + (Number(c.estimated_operatories) || 0));
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6);
+  }, [payload?.clinics]);
+
+  const maxCityOps = Math.max(1, ...cityBars.map(([, v]) => v));
+
+  const filteredClinics = useMemo(() => {
+    const q = clinicQuery.trim().toLowerCase();
+    if (!q) return clinics;
+    return clinics.filter(c =>
+      `${c.name} ${c.city} ${c.zip} ${c.specialty}`.toLowerCase().includes(q)
+    );
+  }, [clinics, clinicQuery]);
+
+  const exportCsv = () => {
+    const cols = ['name', 'city', 'zip', 'specialty', 'priority_score', 'estimated_operatories', 'static_gpus', 'dynamic_gpus', 'action_brief'];
+    const esc = val => `"${String(val ?? '').replaceAll('"', '""')}"`;
+    const csv = [
+      cols.join(','),
+      ...filteredClinics.map(row => cols.map(c => esc(row[c])).join(',')),
+    ].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `daentra-pulse-${meta.metro || 'SF'}-${scenario}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const readCsvFile = (event, setter) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    file.text().then(text => setter(text));
+  };
+
+  const submitCsvImport = () => {
+    if (!dentalCsv || !medicalCsv) return;
+    onRequestBackend({ csvImport: { metro: meta.metro || 'SF', dental: dentalCsv, medical: medicalCsv } });
+  };
+
+  if (!activeStage) return null;
+
+  const surge = Number(scenarioData?.surge_multiplier ?? 1.0);
+  const savings = Number(metrics.monthly_cost_savings_usd ?? 0);
+  const headroom = Number(metrics.sla_headroom_pct ?? 0);
+  const maxAttention = Math.max(...(scenarioData?.attention_weights || [1]), 0.001);
+  const hiddenActs = scenarioData?.hidden_activations || [];
+  const maxHidden = Math.max(...hiddenActs.map(v => Math.abs(v)), 0.01);
+
+  return (
+    <aside className="stage-drawer" aria-label={`${activeStage} inspector`}>
+      <div className="drawer-head">
+        <div className="drawer-title-group">
+          <span className="drawer-channel-tag">
+            <DecryptedText
+              text={
+                activeStage === 'sources'
+                  ? `SRC // ${activeSourceTab.toUpperCase()}`
+                  : activeStage === 'features'
+                  ? 'DSP // FFT & TENSOR'
+                  : activeStage === 'neural'
+                  ? 'GRU // 32H + ATTN'
+                  : activeStage === 'surge'
+                  ? 'OUT // 72H SURGE'
+                  : 'OUT // GPU ALLOCATION'
+              }
+              animateOn="view"
+              speed={28}
+              sequential={true}
+            />
+          </span>
+        </div>
+        <button type="button" className="drawer-close" onClick={onClose} aria-label="Return to full pipeline">
+          ESC
+        </button>
+      </div>
+
+      {activeStage === 'sources' && (
+        <div className="drawer-body">
+          <div className="sub-tabs" role="tablist" aria-label="Data source channels">
+            {[
+              { id: 'trends', label: 'TRENDS', color: CHANNELS.dental },
+              { id: 'calendar', label: 'CYCLE', color: CHANNELS.calendar },
+              { id: 'weather', label: 'WEATHER', color: CHANNELS.weather },
+              { id: 'npi', label: 'NPI CAM', color: CHANNELS.npi },
+            ].map(tab => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={activeSourceTab === tab.id}
+                className={`sub-tab${activeSourceTab === tab.id ? ' is-active' : ''}`}
+                style={{ '--tab-color': tab.color }}
+                onPointerEnter={() => onHover(`src-${tab.id}`)}
+                onPointerLeave={() => onHover(null)}
+                onClick={() => onSelectSource(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {activeSourceTab === 'npi' && (
+            <div className="drawer-section">
+              <div className="telemetry-strip">
+                <div><span>CLINICS</span><strong>{payload?.clinics?.length ?? 0}</strong></div>
+                <div><span>OPERATORIES</span><strong>{Math.round(metrics.total_operatories ?? 0)}</strong></div>
+                <div><span>SOURCE</span><strong>{meta.offline ? 'SIM' : meta.clinic_source}</strong></div>
+              </div>
+
+              <div className="bar-list" aria-label="Operatories by city">
+                {cityBars.map(([city, ops]) => (
+                  <div key={city} className="bar-row">
+                    <span className="bar-label">{city}</span>
+                    <div className="bar-track">
+                      <div className="bar-fill" style={{ width: `${(ops / maxCityOps) * 100}%`, background: CHANNELS.npi }} />
+                    </div>
+                    <span className="bar-val">{Math.round(ops)}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="action-row">
+                <button
+                  type="button"
+                  className={`scope-btn${meta.offline ? ' is-active' : ''}`}
+                  onClick={() => onRequestBackend({ offline: !meta.offline })}
+                >
+                  {meta.offline ? 'MODE: SYNTHETIC' : 'MODE: SNAPSHOT'}
+                </button>
+                <button
+                  type="button"
+                  className="scope-btn"
+                  disabled={meta.offline}
+                  onClick={() => onRequestBackend({ refresh: true })}
+                >
+                  REFRESH
+                </button>
+              </div>
+            </div>
+          )}
+
+          {activeSourceTab === 'trends' && (
+            <div className="drawer-section">
+              <OscilloscopeTrace
+                ariaLabel="Dental and medical search interest"
+                xLabels={signals.dates || []}
+                minOverride={0}
+                maxOverride={100}
+                series={[
+                  { id: 'dental', label: 'CH1 DENTAL', values: signals.dental_interest || [], color: CHANNELS.dental },
+                  { id: 'medical', label: 'CH2 MEDICAL', values: signals.medical_interest || [], color: CHANNELS.medical },
+                ]}
+              />
+              <div className="telemetry-strip">
+                <div><span>FEED</span><strong>{meta.trends_source}</strong></div>
+                <div><span>WINDOW</span><strong>{`${signals.dates?.length || 0}D`}</strong></div>
+              </div>
+              <details className="csv-disclosure">
+                <summary>GOOGLE TRENDS CSV IMPORT</summary>
+                <div className="csv-body">
+                  <div className="csv-links">
+                    {meta.trends_links?.dental && (
+                      <a href={meta.trends_links.dental} target="_blank" rel="noreferrer">DENTAL QUERY</a>
+                    )}
+                    {meta.trends_links?.medical && (
+                      <a href={meta.trends_links.medical} target="_blank" rel="noreferrer">MEDICAL QUERY</a>
+                    )}
+                  </div>
+                  <div className="csv-pickers">
+                    <label>
+                      <span>DENTAL CSV</span>
+                      <input type="file" accept=".csv" disabled={meta.offline} onChange={e => readCsvFile(e, setDentalCsv)} />
+                    </label>
+                    <label>
+                      <span>MEDICAL CSV</span>
+                      <input type="file" accept=".csv" disabled={meta.offline} onChange={e => readCsvFile(e, setMedicalCsv)} />
+                    </label>
+                  </div>
+                  <button
+                    type="button"
+                    className="scope-btn"
+                    disabled={meta.offline || !dentalCsv || !medicalCsv}
+                    onClick={submitCsvImport}
+                  >
+                    LOAD EXPORTS
+                  </button>
+                  {meta.import_feedback?.message && (
+                    <span className={`import-msg${meta.import_feedback.ok ? ' is-ok' : ' is-err'}`}>
+                      {meta.import_feedback.message}
+                    </span>
+                  )}
+                </div>
+              </details>
+            </div>
+          )}
+
+          {activeSourceTab === 'weather' && (
+            <div className="drawer-section">
+              <OscilloscopeTrace
+                ariaLabel="Weather shock index waveform"
+                xLabels={signals.dates || []}
+                minOverride={0}
+                maxOverride={1}
+                series={[
+                  {
+                    id: 'wx',
+                    label: 'CH3 WX SHOCK',
+                    values: signals.weather_shock_index || [],
+                    color: CHANNELS.weather,
+                    fillArea: true,
+                    digits: 2,
+                  },
+                ]}
+              />
+              <div className="telemetry-strip">
+                <div><span>NWS FEED</span><strong>{meta.weather_source}</strong></div>
+                <div><span>LATEST</span><strong>{Number(signals.weather_shock_index?.at(-1) ?? 0).toFixed(2)}</strong></div>
+              </div>
+              <div className="action-row">
+                {SCENARIO_BUTTONS.map(sc => (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    className={`scope-btn${scenario === sc.id ? ' is-active' : ''}`}
+                    onClick={() => onSelectScenario(sc.id)}
+                  >
+                    {sc.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeSourceTab === 'calendar' && (
+            <div className="drawer-section">
+              <OscilloscopeTrace
+                ariaLabel="7-day harmonic calendar encoding"
+                xLabels={(signals.dates || []).slice(-28)}
+                zeroLine={true}
+                minOverride={-1.05}
+                maxOverride={1.05}
+                series={[
+                  { id: 'sin', label: 'SIN·7D', values: (signals.dow_sin || []).slice(-28), color: CHANNELS.calendar, digits: 2 },
+                  { id: 'cos', label: 'COS·7D', values: (signals.dow_cos || []).slice(-28), color: CHANNELS.medical, dashed: true, digits: 2 },
+                ]}
+              />
+              <div className="telemetry-strip">
+                <div><span>Q4 RUSH GATE</span><strong>{Number(signals.is_q4_deductible_rush?.at(-1) ?? 0) >= 0.5 ? 'ACTIVE' : 'OFF'}</strong></div>
+                <div><span>HARMONIC</span><strong>7D CYCLE</strong></div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeStage === 'features' && (
+        <div className="drawer-body">
+          <OscilloscopeTrace
+            ariaLabel="FFT signal decomposition"
+            xLabels={signals.dates || []}
+            series={[
+              { id: 'raw', label: 'RAW', values: signals.raw_interest || [], color: CHANNELS.dental },
+              { id: 'base', label: 'FFT BASE', values: signals.fft_expected_baseline || [], color: CHANNELS.medical, dashed: true },
+              { id: 'res', label: 'RESIDUAL', values: signals.fft_residual || [], color: CHANNELS.surge, fillArea: true, width: 1.4 },
+            ]}
+          />
+
+          <div className="tensor-block">
+            <div className="tensor-head">
+              <span>14D × 10 STANDARDIZED TENSOR</span>
+              <span>HOVER TO TRACE THREAD</span>
+            </div>
+            <div className="tensor-col-labels">
+              {FEATURE_META.map(f => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className="tensor-col-btn"
+                  style={{ color: CHANNELS[f.channel] }}
+                  onPointerEnter={() => onHover(f.id)}
+                  onPointerLeave={() => onHover(null)}
+                >
+                  {f.code.split('·')[0]}
+                </button>
+              ))}
+            </div>
+            <div className="tensor-grid" role="grid" aria-label="14 by 10 feature tensor">
+              {(scenarioData?.tensor_scaled || []).map((row, rIdx) => (
+                <div key={`tr-${rIdx}`} className="tensor-row">
+                  {row.map((val, cIdx) => {
+                    const mag = Math.min(1, Math.abs(val) / 2.6);
+                    const color = val >= 0 ? CHANNELS.dental : CHANNELS.medical;
+                    return (
+                      <span
+                        key={`tc-${rIdx}-${cIdx}`}
+                        className="tensor-cell"
+                        style={{ backgroundColor: color, opacity: 0.14 + mag * 0.84 }}
+                        onPointerEnter={() => onHover(`feat-${cIdx}`)}
+                        onPointerLeave={() => onHover(null)}
+                        title={`${FEATURE_META[cIdx]?.code}: ${Number(val).toFixed(2)}`}
+                      />
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeStage === 'neural' && (
+        <div className="drawer-body">
+          <div className="tensor-block">
+            <div className="tensor-head">
+              <span>32 GRU HIDDEN UNITS → 8 CLUSTERS</span>
+              <span>BIPOLAR ACTIVATION</span>
+            </div>
+            <div className="gru-bars">
+              {hiddenActs.map((val, idx) => {
+                const groupIdx = Math.floor(idx / 4);
+                const pct = Math.min(100, (Math.abs(val) / maxHidden) * 100);
+                return (
+                  <div
+                    key={`hu-${idx}`}
+                    className="gru-bar-col"
+                    onPointerEnter={() => onHover(`gru-${groupIdx}`)}
+                    onPointerLeave={() => onHover(null)}
+                    title={`H${groupIdx + 1}.${(idx % 4) + 1}: ${Number(val).toFixed(3)}`}
+                  >
+                    <div
+                      className="gru-bar-fill"
+                      style={{
+                        height: `${Math.max(8, pct)}%`,
+                        background: val >= 0 ? CHANNELS.dental : CHANNELS.medical,
+                      }}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="tensor-block" onPointerEnter={() => onHover('attn')} onPointerLeave={() => onHover(null)}>
+            <div className="tensor-head">
+              <span>14-DAY TEMPORAL ATTENTION</span>
+              <span>{`PEAK ${(maxAttention * 100).toFixed(1)}%`}</span>
+            </div>
+            <div className="attn-bars">
+              {(scenarioData?.attention_weights || []).map((w, idx) => {
+                const isPeak = w === maxAttention;
+                const dateStr = scenarioData?.dates?.[idx] || `T-${13 - idx}`;
+                return (
+                  <div key={`ab-${idx}`} className="attn-col" title={`${dateStr}: ${(w * 100).toFixed(1)}%`}>
+                    <div
+                      className="attn-fill"
+                      style={{
+                        height: `${Math.max(8, (w / maxAttention) * 100)}%`,
+                        background: isPeak ? CHANNELS.weather : CHANNELS.medical,
+                      }}
+                    />
+                    <span className="attn-day">{dateStr.slice(5)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeStage === 'surge' && (
+        <div className="drawer-body">
+          <ElectricBorder
+            color={surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental}
+            speed={0.85}
+            chaos={0.3}
+            thickness={1.2}
+            glow={0.55}
+            borderRadius={10}
+            active={!reducedMotion}
+            className="surge-electric-frame"
+          >
+            <div className="surge-hero-readout">
+              <div>
+                <span className="surge-tag">72H DEMAND MULTIPLIER</span>
+                <div className="surge-value" style={{ color: surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental }}>
+                  <CountUp to={surge} decimals={2} duration={0.5} suffix="×" trigger="load" />
+                </div>
+              </div>
+              <span className="surge-state-pill">
+                <DecryptedText
+                  text={surge >= 1.45 ? 'HIGH SURGE' : surge >= 1.2 ? 'ELEVATED' : 'NOMINAL'}
+                  animateOn="view"
+                  speed={32}
+                />
+              </span>
+            </div>
+          </ElectricBorder>
+
+          <div className="scenario-compare">
+            {SCENARIO_BUTTONS.map(sc => {
+              const scVal = Number(payload?.scenarios?.[sc.id]?.surge_multiplier ?? 1.0);
+              const widthPct = Math.min(100, Math.max(10, ((scVal - 0.75) / 1.5) * 100));
+              const active = scenario === sc.id;
+              return (
+                <button
+                  key={sc.id}
+                  type="button"
+                  className={`scenario-compare-row${active ? ' is-active' : ''}`}
+                  onClick={() => onSelectScenario(sc.id)}
+                >
+                  <span className="sc-code">{sc.label}</span>
+                  <div className="bar-track">
+                    <div
+                      className="bar-fill"
+                      style={{
+                        width: `${widthPct}%`,
+                        background: scVal >= 1.4 ? CHANNELS.surge : CHANNELS.dental,
+                      }}
+                    />
+                  </div>
+                  <span className="sc-val">{`${scVal.toFixed(2)}×`}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <OscilloscopeTrace
+            ariaLabel="14-day surge relaxation curve"
+            xLabels={forecast.map(f => f.date)}
+            minOverride={0.75}
+            maxOverride={2.25}
+            series={[
+              {
+                id: 'proj',
+                label: '14D RELAXATION',
+                values: forecast.map(f => f.projected_surge),
+                color: surge >= 1.4 ? CHANNELS.surge : CHANNELS.dental,
+                fillArea: true,
+                digits: 2,
+                unit: '×',
+              },
+            ]}
+          />
+        </div>
+      )}
+
+      {activeStage === 'gpu' && (
+        <div className="drawer-body drawer-body--gpu">
+          <div className="telemetry-strip telemetry-strip--4">
+            <div>
+              <span>DYNAMIC</span>
+              <strong style={{ color: CHANNELS.npi }}>
+                <CountUp to={Number(metrics.dynamic_gpus_allocated ?? 0)} decimals={0} duration={0.4} separator="," trigger="load" />
+              </strong>
+            </div>
+            <div>
+              <span>STATIC PEAK</span>
+              <strong>
+                <CountUp to={Number(metrics.static_gpus_required ?? 0)} decimals={0} duration={0.4} separator="," trigger="load" />
+              </strong>
+            </div>
+            <div>
+              <span>{savings < 0 ? 'EXTRA/MO' : 'SAVED/MO'}</span>
+              <strong style={{ color: savings < 0 ? CHANNELS.weather : CHANNELS.dental }}>
+                <CountUp to={Math.abs(savings)} decimals={0} duration={0.4} prefix="$" separator="," trigger="load" />
+              </strong>
+            </div>
+            <div>
+              <span>HEADROOM</span>
+              <strong style={{ color: headroom < 0 ? CHANNELS.surge : CHANNELS.medical }}>
+                {`${headroom.toFixed(1)}%`}
+              </strong>
+            </div>
+          </div>
+
+          <OscilloscopeTrace
+            ariaLabel="14-day static versus dynamic GPU allocation"
+            xLabels={forecast.map(f => f.date)}
+            height={122}
+            minOverride={0}
+            series={[
+              { id: 'static', label: 'STATIC', values: forecast.map(f => f.static_gpus), color: '#6b857e', dashed: true, digits: 0 },
+              { id: 'dynamic', label: 'PULSE', values: forecast.map(f => f.dynamic_gpus), color: CHANNELS.dental, fillArea: true, digits: 0 },
+            ]}
+          />
+
+          <div className="param-grid" aria-label="Allocation parameters">
+            {[
+              { key: 'alpha', label: 'α ELASTIC', min: 0.25, max: 2.5, step: 0.05 },
+              { key: 'gamma', label: 'γ BUFFER', min: 0, max: 5, step: 0.1 },
+              { key: 'w1', label: 'w1 SURGE', min: 0, max: 2.5, step: 0.05 },
+              { key: 'w2', label: 'w2 SCALE', min: 0, max: 2.5, step: 0.05 },
+              { key: 'w3', label: 'w3 SHORT', min: 0, max: 2.5, step: 0.05 },
+            ].map(p => (
+              <label key={p.key} className="param-slider">
+                <div className="param-top">
+                  <span>{p.label}</span>
+                  <strong>{Number(params[p.key]).toFixed(2)}</strong>
+                </div>
+                <input
+                  type="range"
+                  min={p.min}
+                  max={p.max}
+                  step={p.step}
+                  value={params[p.key]}
+                  onChange={e => onChangeParam(p.key, Number(e.target.value))}
+                />
+              </label>
+            ))}
+          </div>
+
+          <div className="clinic-tools">
+            <input
+              type="search"
+              placeholder="Filter clinic / city / ZIP"
+              value={clinicQuery}
+              onChange={e => setClinicQuery(e.target.value)}
+              aria-label="Filter clinics"
+            />
+            <button type="button" className="scope-btn" onClick={exportCsv} disabled={!filteredClinics.length}>
+              EXPORT CSV
+            </button>
+          </div>
+
+          <div className="clinic-list" role="list" aria-label="Ranked clinic allocations">
+            {filteredClinics.slice(0, 35).map((c, idx) => {
+              const isOpen = expandedClinicId === c.id;
+              return (
+                <div key={c.id || idx} className="clinic-row-wrap" role="listitem">
+                  <button
+                    type="button"
+                    className={`clinic-row${isOpen ? ' is-open' : ''}`}
+                    onClick={() => setExpandedClinicId(isOpen ? null : c.id)}
+                  >
+                    <span className="cr-rank">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="cr-name">{c.name}</span>
+                    <span className="cr-city">{c.city}</span>
+                    <span className="cr-score">{Number(c.priority_score).toFixed(1)}</span>
+                    <span className="cr-gpu">{`${c.dynamic_gpus} GPU`}</span>
+                  </button>
+                  {isOpen && <div className="clinic-brief">{c.action_brief}</div>}
+                </div>
+              );
+            })}
+            {!filteredClinics.length && <div className="clinic-empty">No matching clinics.</div>}
+          </div>
+        </div>
+      )}
+    </aside>
+  );
+}

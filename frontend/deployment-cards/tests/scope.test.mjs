@@ -1,0 +1,133 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import OscilloscopeApp from '../.test/scope/OscilloscopeApp.mjs';
+import { allocateClient, filterClinicsBySpecialty } from '../src/scope/allocateClient.mjs';
+import { EDGES, getHighlightedSet, NODES } from '../src/scope/topology.mjs';
+
+function makePayload(overrides = {}) {
+  const dates = Array.from({ length: 14 }, (_, i) => `2026-11-${String(i + 10).padStart(2, '0')}`);
+  const scenario = {
+    surge_multiplier: 1.42,
+    attention_weights: Array.from({ length: 14 }, () => 1 / 14),
+    input_importance: Array.from({ length: 10 }, (_, i) => (i + 1) / 55),
+    hidden_activations: Array.from({ length: 32 }, (_, i) => (i % 2 ? 0.25 : -0.18)),
+    hidden_groups: Array.from({ length: 8 }, (_, i) => (i % 2 ? 0.2 : -0.15)),
+    dates,
+    latest_features: Array.from({ length: 10 }, (_, i) => i * 0.12),
+    tensor_scaled: Array.from({ length: 14 }, () => Array.from({ length: 10 }, () => 0.35)),
+    signals: {
+      dates,
+      dental_interest: dates.map((_, i) => 50 + i),
+      medical_interest: dates.map((_, i) => 48 + i * 0.5),
+      raw_interest: dates.map((_, i) => 49 + i * 0.75),
+      fft_expected_baseline: dates.map(() => 48),
+      fft_residual: dates.map((_, i) => i * 0.75),
+      weather_shock_index: dates.map((_, i) => (i > 10 ? 0.4 : 0.0)),
+      dow_sin: dates.map((_, i) => Math.sin((2 * Math.PI * i) / 7)),
+      dow_cos: dates.map((_, i) => Math.cos((2 * Math.PI * i) / 7)),
+      is_q4_deductible_rush: dates.map(() => 1.0),
+    },
+    fft_spectrum: [{ period_days: 7.0, power: 12.5 }],
+  };
+  return {
+    meta: {
+      metro: 'SF',
+      metro_name: 'San Francisco Bay Area, CA',
+      metros: { SF: 'San Francisco Bay Area, CA', SLC: 'Salt Lake City & Provo, UT' },
+      offline: false,
+      clinic_source: 'npi_registry',
+      trends_source: 'google_trends_csv',
+      weather_source: 'nws_cached',
+      constants: { gpu_per_operatory: 0.5, rate: 1.15, static_multiplier: 1.85, hours: 730 },
+      ...overrides.meta,
+    },
+    clinics: overrides.clinics ?? [
+      { id: 'c1', name: 'Bay Dental & Co', city: 'San Francisco', zip: '94102', specialty: 'Dental', estimated_operatories: 8, shortage_index: 0.65 },
+      { id: 'c2', name: '<script>Urgent</script>', city: 'Oakland', zip: '94607', specialty: 'Urgent Care / Medical', estimated_operatories: 12, shortage_index: 0.85 },
+    ],
+    scenarios: { baseline: scenario, inversion: scenario, q4: scenario, storm: scenario },
+  };
+}
+
+test('hovering a source or feature isolates its causal threads and dims unrelated nodes', () => {
+  assert.equal(getHighlightedSet(null), null);
+
+  const npiSet = getHighlightedSet('src-npi');
+  assert.ok(npiSet.nodes.has('src-npi'));
+  assert.ok(npiSet.nodes.has('gpu'));
+  assert.ok(npiSet.edges.has('e:src-npi->gpu'));
+  assert.equal(npiSet.nodes.has('feat-0'), false);
+  assert.equal(npiSet.nodes.has('attn'), false);
+
+  const weatherSet = getHighlightedSet('src-weather');
+  assert.ok(weatherSet.nodes.has('src-weather'));
+  assert.ok(weatherSet.nodes.has('feat-9'));
+  assert.ok(weatherSet.nodes.has('attn'));
+  assert.ok(weatherSet.nodes.has('surge'));
+  assert.ok(weatherSet.nodes.has('gpu'));
+  assert.equal(weatherSet.nodes.has('src-trends'), false);
+  assert.equal(weatherSet.nodes.has('feat-0'), false);
+  assert.ok(weatherSet.edges.size < EDGES.length);
+  assert.ok(weatherSet.nodes.size < NODES.length);
+
+  const edgeSet = getHighlightedSet('e:src-weather->feat-9');
+  assert.ok(edgeSet.edges.has('e:src-weather->feat-9'));
+  assert.ok(edgeSet.nodes.has('surge'));
+  assert.equal(edgeSet.nodes.has('feat-0'), false);
+});
+
+test('client allocator matches Python tutorial allocation fixtures across boundary cases', async () => {
+  const cases = JSON.parse(await readFile('../../tests/fixtures/tutorial_allocations.json', 'utf8'));
+  const constants = { gpu_per_operatory: 0.5, rate: 1.15, static_multiplier: 1.85, hours: 730 };
+  for (const sample of cases) {
+    const { example, expected } = sample;
+    const single = [{ estimated_operatories: example.operatories, shortage_index: example.shortage }];
+    const withRef = [
+      ...single,
+      { estimated_operatories: example.max_operatories, shortage_index: 0.0 },
+    ];
+    const ranked = allocateClient(withRef, example.surge, example, constants).clinics;
+    const row = ranked.find(
+      c => c.shortage_index === example.shortage && c.estimated_operatories === example.operatories
+    );
+    const singleAlloc = allocateClient(single, example.surge, example, constants);
+    assert.ok(Math.abs(row.priority_score - expected.score) < 1e-8, `${sample.name}: score`);
+    assert.equal(singleAlloc.metrics.dynamic_gpus_allocated, expected.dynamic, `${sample.name}: dynamic`);
+    assert.equal(singleAlloc.metrics.static_gpus_required, expected.static, `${sample.name}: static`);
+    assert.ok(Math.abs(singleAlloc.metrics.monthly_cost_savings_usd - expected.savings) < 1e-6, `${sample.name}: savings`);
+    assert.ok(Math.abs(singleAlloc.metrics.sla_headroom_pct - expected.headroom) < 1e-6, `${sample.name}: headroom`);
+  }
+});
+
+test('specialty filter handles both canonical and legacy taxonomy labels', () => {
+  const rows = [
+    { name: 'A', specialty: 'Dental' },
+    { name: 'B', specialty: 'General Dentistry' },
+    { name: 'C', specialty: 'Urgent Care / Medical' },
+    { name: 'D', specialty: 'primary care' },
+  ];
+  assert.equal(filterClinicsBySpecialty(rows, 'All').length, 4);
+  assert.equal(filterClinicsBySpecialty(rows, 'Dental').length, 2);
+  assert.equal(filterClinicsBySpecialty(rows, 'Urgent Care / Medical').length, 2);
+});
+
+test('oscilloscope main overview renders minimal text, escapes data, and has no NaN/Infinity', () => {
+  const payload = makePayload();
+  const html = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload }));
+  assert.doesNotMatch(html, /NaN|Infinity|undefined/);
+  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /DAENTRA/);
+  assert.match(html, /TRENDS/);
+  assert.match(html, /NPI CAM/);
+  assert.match(html, /72H/);
+  assert.match(html, /GPU PLAN/);
+  const plainText = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const wordCount = plainText.split(' ').filter(Boolean).length;
+  assert.ok(wordCount < 110, `Expected minimal text on overview, got ${wordCount} words`);
+
+  const emptyHtml = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload: makePayload({ clinics: [] }) }));
+  assert.doesNotMatch(emptyHtml, /NaN|Infinity|undefined/);
+});

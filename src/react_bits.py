@@ -68,3 +68,10 @@ def render_tutorial(data, lessons):
         return False
     _cards(mode="tutorial", data=data, lessons=lessons, key="pulse_tutorial", default=None)
     return True
+
+
+def render_oscilloscope(payload, key="pulse_oscilloscope"):
+    """Render the full-viewport oscilloscope neural pipeline component."""
+    if _cards is None or not (BUILD_DIR / "index.html").exists():
+        return None
+    return _cards(mode="oscilloscope", payload=payload, key=key, default=None)
