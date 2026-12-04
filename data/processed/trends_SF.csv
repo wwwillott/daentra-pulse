@@ -1,5 +1,4 @@
 date,dental_interest,medical_interest,weather_shock_index,data_source,weather_source
-2026-09-05,0.0,24.4,0.0,google_trends_csv,nws_cached
 2026-09-06,0.0,0.0,0.0,google_trends_csv,nws_cached
 2026-09-07,0.0,5.8,0.0,google_trends_csv,nws_cached
 2026-09-08,0.0,18.4,0.0,google_trends_csv,nws_cached
@@ -88,4 +87,5 @@ date,dental_interest,medical_interest,weather_shock_index,data_source,weather_so
 2026-11-30,2.4,21.8,0.0,google_trends_csv,nws_cached
 2026-12-01,2.0,22.6,0.0,google_trends_csv,nws_cached
 2026-12-02,2.6,23.4,0.0,google_trends_csv,nws_cached
-2026-12-03,1.4,23.4,0.75,google_trends_csv,nws_cached
+2026-12-03,1.4,23.4,0.0,google_trends_csv,nws_cached
+2026-12-04,0.0,17.8,0.75,google_trends_csv,nws_cached

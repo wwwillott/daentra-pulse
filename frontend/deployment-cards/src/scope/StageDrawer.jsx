@@ -12,6 +12,17 @@ const SCENARIO_BUTTONS = [
   { id: 'storm', label: 'STORM' },
 ];
 
+export const SOURCE_DESCRIPTIONS = {
+  trends:
+    'Regional 90-day search interest for dental emergency and urgent-care medical terms. Rolling 7-day/30-day velocity, 3-day acceleration, and FFT residuals feed the neural network to flag abnormal demand momentum.',
+  calendar:
+    'Cyclical 7-day sine/cosine harmonics paired with a year-end Q4 deductible flag. Captures recurring weekday booking patterns and November–December benefit-expiration surges.',
+  weather:
+    'National Weather Service alert severity scaled from 0 to 1 with a 2-day lag. Models weather disruptions, winter inversions, and post-storm appointment rescheduling waves.',
+  npi:
+    'CMS NPI Registry dental and urgent-care practices grouped by address to estimate operatories and staffing pressure. Feeds the capacity bus directly into per-clinic GPU allocation for mounted camera charting.',
+};
+
 export default function StageDrawer({
   activeStage,
   activeSourceTab,
@@ -148,6 +159,10 @@ export default function StageDrawer({
               </button>
             ))}
           </div>
+
+          {SOURCE_DESCRIPTIONS[activeSourceTab] && (
+            <p className="source-explainer">{SOURCE_DESCRIPTIONS[activeSourceTab]}</p>
+          )}
 
           {activeSourceTab === 'npi' && (
             <div className="drawer-section">

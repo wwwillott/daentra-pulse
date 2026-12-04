@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import OscilloscopeApp from '../.test/scope/OscilloscopeApp.mjs';
+import StageDrawer, { SOURCE_DESCRIPTIONS } from '../.test/scope/StageDrawer.mjs';
 import { allocateClient, filterClinicsBySpecialty } from '../src/scope/allocateClient.mjs';
 import { EDGES, getHighlightedSet, NODES } from '../src/scope/topology.mjs';
 
@@ -130,4 +131,30 @@ test('oscilloscope main overview renders minimal text, escapes data, and has no 
 
   const emptyHtml = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload: makePayload({ clinics: [] }) }));
   assert.doesNotMatch(emptyHtml, /NaN|Infinity|undefined/);
+});
+
+test('source drawer displays a text explanation for each data source', () => {
+  const payload = makePayload();
+  const scenarioData = payload.scenarios.baseline;
+  const allocation = allocateClient(payload.clinics, scenarioData.surge_multiplier, {}, payload.meta.constants);
+  for (const tab of ['trends', 'calendar', 'weather', 'npi']) {
+    const html = renderToStaticMarkup(
+      React.createElement(StageDrawer, {
+        activeStage: 'sources',
+        activeSourceTab: tab,
+        onSelectSource: () => {},
+        scenario: 'baseline',
+        onSelectScenario: () => {},
+        payload,
+        scenarioData,
+        allocation,
+        params: { w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 },
+        onChangeParam: () => {},
+        onHover: () => {},
+        onRequestBackend: () => {},
+        onClose: () => {},
+      })
+    );
+    assert.ok(html.includes(SOURCE_DESCRIPTIONS[tab]), `Expected description for ${tab}`);
+  }
 });
