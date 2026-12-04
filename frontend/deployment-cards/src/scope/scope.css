@@ -119,8 +119,17 @@ html, body, #root {
   position: relative;
 }
 
+.scope-ambient-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.36;
+}
+
 /* Top 44px minimal instrument bar */
 .scope-topbar {
+  position: relative;
   height: 44px;
   flex: 0 0 44px;
   display: flex;
@@ -239,6 +248,7 @@ html, body, #root {
   display: flex;
   align-items: stretch;
   position: relative;
+  z-index: 2;
   overflow: hidden;
 }
 
@@ -278,6 +288,16 @@ html, body, #root {
   position: relative;
   width: 100%;
   height: 100%;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(5, 11, 10, 0.90) 0%,
+    rgba(5, 10, 9, 0.84) 72%,
+    rgba(5, 10, 9, 0.72) 100%
+  );
+  border: 1px solid rgba(114, 214, 178, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 0 48px rgba(4, 9, 8, 0.72);
+  backdrop-filter: blur(2px);
 }
 
 .scope-svg {
@@ -557,6 +577,7 @@ html, body, #root {
   display: flex;
   flex-direction: column;
   background: rgba(7, 15, 14, 0.94);
+  backdrop-filter: blur(6px);
   overflow-y: auto;
   padding: 16px 20px 20px;
   animation: drawer-slide-in 260ms var(--scope-ease);
@@ -1319,6 +1340,7 @@ html, body, #root {
 
 /* Bottom 36px stage navigation rail */
 .scope-rail {
+  position: relative;
   height: 36px;
   flex: 0 0 36px;
   display: flex;
@@ -1601,7 +1623,7 @@ html, body, #root {
   overflow: visible;
   cursor: pointer;
   z-index: 9;
-  opacity: 0.72;
+  opacity: 0.90;
   color: var(--scope-npi);
   transform-origin: center center;
   transition:
@@ -1623,6 +1645,13 @@ html, body, #root {
   inset: 0;
   border-radius: 50%;
   pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(4, 14, 12, 0.88) 0%,
+    rgba(4, 12, 10, 0.80) 62%,
+    rgba(4, 10, 9, 0.38) 78%,
+    transparent 88%
+  );
 }
 
 .wire-globe-latlon {

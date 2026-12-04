@@ -68,14 +68,14 @@ function drawHemisphereCurves(ctx, cx, cy, radius, curves, frontPass, hovered) {
     if (frontPass) {
       ctx.strokeStyle = curve.major
         ? hovered
-          ? 'rgba(61, 245, 167, 0.96)'
-          : 'rgba(61, 245, 167, 0.72)'
+          ? 'rgba(61, 245, 167, 0.98)'
+          : 'rgba(61, 245, 167, 0.84)'
         : hovered
-          ? 'rgba(121, 232, 200, 0.78)'
-          : 'rgba(121, 232, 200, 0.48)';
+          ? 'rgba(121, 232, 200, 0.88)'
+          : 'rgba(121, 232, 200, 0.62)';
       ctx.lineWidth = curve.major ? 1.25 : 0.9;
     } else {
-      ctx.strokeStyle = hovered ? 'rgba(121, 232, 200, 0.24)' : 'rgba(121, 232, 200, 0.14)';
+      ctx.strokeStyle = hovered ? 'rgba(121, 232, 200, 0.30)' : 'rgba(121, 232, 200, 0.20)';
       ctx.lineWidth = 0.75;
     }
     ctx.stroke();
@@ -195,7 +195,7 @@ export default function WireGlobeButton({ onClick }) {
       // Outer wireframe meridian rim and polar axis ticks
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = hoveredRef.current ? 'rgba(61, 245, 167, 0.85)' : 'rgba(121, 232, 200, 0.45)';
+      ctx.strokeStyle = hoveredRef.current ? 'rgba(61, 245, 167, 0.94)' : 'rgba(121, 232, 200, 0.64)';
       ctx.lineWidth = 1.1;
       ctx.stroke();
 

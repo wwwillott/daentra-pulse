@@ -325,6 +325,7 @@ test('crystalized 3D globe renders only on gpu tab and opens deck.gl clinic map 
   const payload = makePayload();
   const overviewHtml = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload }));
   assert.doesNotMatch(overviewHtml, /wire-globe-btn/);
+  assert.match(overviewHtml, /ghost-fibers-container/);
   assert.match(overviewHtml, /SAVINGS · \$/);
 
   const savingsHtml = renderToStaticMarkup(

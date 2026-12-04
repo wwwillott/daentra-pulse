@@ -5,6 +5,7 @@ import NeuralCanvas from './NeuralCanvas';
 import StageDrawer from './StageDrawer';
 import WireGlobeButton from './WireGlobeButton';
 import ClinicMapView from './ClinicMapView';
+import GhostFibers from '../vendor/GhostFibers.jsx';
 import { GUIDE_STEPS } from './guideSteps.mjs';
 import { CHANNELS, STAGE_DEFS } from './topology.mjs';
 import './scope.css';
@@ -207,6 +208,31 @@ export default function OscilloscopeApp({
         data-reduced={reducedMotion}
         data-guide-active={currentGuide ? 'true' : undefined}
       >
+        <div className="scope-ambient-bg" aria-hidden="true">
+          <GhostFibers
+            glowColor="#22c58b"
+            lineColor="#79f2c2"
+            secondaryColor="#116649"
+            gradient="depth"
+            speed={0.32}
+            rollSpeed={0.08}
+            layers={2}
+            threads={58}
+            brightness={0.68}
+            glow={0.58}
+            particles={0.38}
+            sparkle={0.28}
+            vignette={0.45}
+            grain={0.04}
+            mouseInteraction
+            hoverEffect="focus"
+            mouseStrength={0.45}
+            pulseOnClick={false}
+            intro={false}
+            paused={reducedMotion || mapOpen}
+          />
+        </div>
+
         <header className="scope-topbar">
           <div className="topbar-brand">
             <span className="brand-dot" aria-hidden="true" />
