@@ -1,0 +1,1010 @@
+metro,name,specialty,street_1,city,state,zip,lat,lon,provider_count,estimated_operatories,shortage_index,data_source,clinic_id
+SF,Dental — Berkeley,Dental,1080 JONES ST APT 411,Berkeley,CA,94710,37.863499,-122.29977,1,2,0.761,npi_registry,SF-f6c4ce598fa062ce
+SF,Dental — Berkeley,Dental,1100 EASTSHORE HWY,Berkeley,CA,94710,37.869259,-122.29903,1,2,0.761,npi_registry,SF-203d5b04d4ae4970
+SF,Dental — Berkeley,Dental,115 BERKELEY SQ,Berkeley,CA,94704,37.873092,-122.249927,1,2,0.734,npi_registry,SF-6d796f6c32805a4f
+SF,Dental — Berkeley,Dental,115 BERKELEY SQARE,Berkeley,CA,94704,37.858685,-122.25549,1,2,0.734,npi_registry,SF-ac6fabf442b4ee15
+SF,Dental — Berkeley,Dental,1206 THE ALAMEDA,Berkeley,CA,94709,37.876122,-122.259981,2,3,0.767,npi_registry,SF-687f91d9e4dfd8e8
+SF,Dental — Berkeley,Dental,1305 CARRISON ST APT B,Berkeley,CA,94702,37.868763,-122.279912,1,2,0.778,npi_registry,SF-da62d70c06a8b0b6
+SF,Dental — Berkeley,Dental,1313 GILMAN ST,Berkeley,CA,94706,37.891727,-122.292934,2,3,0.769,npi_registry,SF-6336e639011428c8
+SF,Dental — Berkeley,Dental,1313 GILMAN ST # A,Berkeley,CA,94706,37.888051,-122.300377,1,2,0.769,npi_registry,SF-c54117ad3a680b19
+SF,Marjan Rusta Dds Inc,Dental,1313 GILMAN ST STE A,Berkeley,CA,94706,37.896511,-122.293987,2,3,0.769,npi_registry,SF-d237a808183f8f29
+SF,Dental — Berkeley,Dental,1504 ALCATRAZ AVE,Berkeley,CA,94703,37.85665,-122.271494,1,2,0.738,npi_registry,SF-9cccec13fa465de0
+SF,Ian Iwane Dds,Dental,1536 BLAKE ST,Berkeley,CA,94703,37.86856,-122.271908,1,2,0.738,npi_registry,SF-492f2bac9aeb8a4a
+SF,Dental — Berkeley,Dental,1603 MCGEE AVE,Berkeley,CA,94703,37.858787,-122.269427,1,2,0.738,npi_registry,SF-4bf18d19fa422ab0
+SF,Dental — Berkeley,Dental,1653 SOLANO AVE,Berkeley,CA,94707,37.890167,-122.275186,4,6,0.742,npi_registry,SF-ba9452edc947d438
+SF,Dental — Berkeley,Dental,1760 SOLANO AVE,Berkeley,CA,94707,37.898485,-122.268222,1,2,0.742,npi_registry,SF-aef5ec0635e10c58
+SF,Dental — Berkeley,Dental,1760 SOLANO AVE STE 309,Berkeley,CA,94707,37.890197,-122.270485,2,3,0.742,npi_registry,SF-9694440533fc57d7
+SF,Dental — Berkeley,Dental,1803 MARTIN LUTHER KING JR WAY,Berkeley,CA,94709,37.870563,-122.273296,1,2,0.767,npi_registry,SF-2385a024663ec0e5
+SF,Dental — Berkeley,Dental,1811 UNIVERSITY AVE,Berkeley,CA,94703,37.864815,-122.279596,1,2,0.738,npi_registry,SF-c5782813818a9e36
+SF,Dental — Berkeley,Dental,1860 ALCATRAZ,Berkeley,CA,94703,37.865547,-122.267197,1,2,0.738,npi_registry,SF-599fb2b4185bb5fa
+SF,Lifelong Medical Care,Dental,1860 ALCATRAZ AVE,Berkeley,CA,94703,37.862468,-122.277647,9,14,0.738,npi_registry,SF-dd7cfee37fc7e943
+SF,Dental — Berkeley,Dental,1860 ALCATRAZ AVENUE,Berkeley,CA,94703,37.862651,-122.271092,2,3,0.738,npi_registry,SF-8cf7fbcd73060150
+SF,Zizmor Medical Corporation,Urgent Care / Medical,1935A ADDISON ST STE 200,Berkeley,CA,94704,37.860557,-122.255746,1,3,0.734,npi_registry,SF-cf15d2a281e8e8e7
+SF,"Mack Jacob, Dds",Dental,2012 PRINCE ST,Berkeley,CA,94703,37.856511,-122.272341,2,3,0.738,npi_registry,SF-bf08076be2d9acbf
+SF,Dental — Berkeley,Dental,2020 HEARST AVE,Berkeley,CA,94709,37.883106,-122.266891,3,5,0.767,npi_registry,SF-15174f4551c56687
+SF,Dental — Berkeley,Dental,2121 PARKER ST,Berkeley,CA,94704,37.873988,-122.2567,1,2,0.734,npi_registry,SF-aff2f5a924fe5825
+SF,Dental — Berkeley,Dental,2136 UNIVERSITY AVE,Berkeley,CA,94704,37.860722,-122.25185,1,2,0.734,npi_registry,SF-d8ee75ed2ed0546a
+SF,Life By Design Marriage And Family Therapy Inc,Dental,2140 SHATTUCK AVE,Berkeley,CA,94704,37.866503,-122.255981,2,3,0.734,npi_registry,SF-3688d8825ff3ac1d
+SF,Uc Berkeley University Health Services,Urgent Care / Medical,2222 BANCROFT WAY,Berkeley,CA,94720,37.877649,-122.251414,3,7,0.774,npi_registry,SF-507f4057247b20d0
+SF,Dental — Berkeley,Dental,2229 REGENT ST.,Berkeley,CA,94705,37.863236,-122.249354,1,2,0.622,npi_registry,SF-9be73fbc6c39c239
+SF,Dental — Berkeley,Dental,2234 CHANNING WAY,Berkeley,CA,94704,37.860158,-122.249758,1,2,0.734,npi_registry,SF-62fb5ad2fef6e795
+SF,Dental — Berkeley,Dental,2240 CHANNING WAY,Berkeley,CA,94704,37.864054,-122.251103,1,2,0.734,npi_registry,SF-a7745d0cc869178f
+SF,Dental — Berkeley,Dental,2300 DURANT AVE,Berkeley,CA,94704,37.87336,-122.264827,4,6,0.734,npi_registry,SF-2068f4f50bf58251
+SF,"Berkeley Hills Dental Care, Inc.",Dental,2320 WOOLSEY ST,Berkeley,CA,94705,37.864326,-122.247043,1,2,0.622,npi_registry,SF-f7ef356cb9aa1db7
+SF,"David S. Nikfarjam Dds, Inc.",Dental,2320 WOOLSEY ST STE 312,Berkeley,CA,94705,37.862627,-122.2553,3,5,0.622,npi_registry,SF-1f355a780fdbca6a
+SF,Lifelong Medical Care,Dental,2344 6TH ST,Berkeley,CA,94710,37.871989,-122.294343,2,3,0.761,npi_registry,SF-71b90d8084752c35
+SF,Dental — Berkeley,Dental,2414 ASHBY AVE,Berkeley,CA,94705,37.861927,-122.253337,2,3,0.622,npi_registry,SF-91b07594f333eadb
+SF,Dental — Berkeley,Dental,2426 WEBSTER ST,Berkeley,CA,94705,37.857442,-122.256019,1,2,0.622,npi_registry,SF-1763ca84f78a2e57
+SF,Dental — Berkeley,Dental,2430 WEBSTER STREET,Berkeley,CA,94705,37.863168,-122.257387,1,2,0.622,npi_registry,SF-3ef7360f0c67f983
+SF,Dental — Berkeley,Dental,2435 WEBSTER ST STE 100,Berkeley,CA,94705,37.855948,-122.245571,1,2,0.622,npi_registry,SF-72847060ce4b91a6
+SF,Dental — Berkeley,Dental,2435 WEBSTER ST STE 200,Berkeley,CA,94705,37.851892,-122.249421,1,2,0.622,npi_registry,SF-4184e1d1f4735b2a
+SF,Dental — Berkeley,Dental,2459 ASHBY AVE,Berkeley,CA,94705,37.860479,-122.246757,1,2,0.622,npi_registry,SF-191dcf46afc3b5b6
+SF,Chan Chiropractic Inc,Urgent Care / Medical,2459 ASHBY AVE STE B,Berkeley,CA,94705,37.856479,-122.256373,1,3,0.622,npi_registry,SF-b0b4da466fe0bfe0
+SF,Dental — Berkeley,Dental,2459A ASHBY AVE,Berkeley,CA,94705,37.853033,-122.247422,1,2,0.622,npi_registry,SF-7a247c5c14a0bd4f
+SF,Guerisoli Dental Group Inc.,Dental,2507 ASHBY AVE,Berkeley,CA,94705,37.864126,-122.252299,2,3,0.622,npi_registry,SF-804439cd79faaa1c
+SF,"Aleracare Medical Group Of California, A Medical Corporation",Urgent Care / Medical,2510 WEBSTER ST,Berkeley,CA,94705,37.855555,-122.252037,1,3,0.622,npi_registry,SF-715783339b83943d
+SF,Dental — Berkeley,Dental,2519 ASHBY AVE,Berkeley,CA,94705,37.852276,-122.244888,2,3,0.622,npi_registry,SF-285cb6c6b1a0437a
+SF,Dental — Berkeley,Dental,2522 DANA ST,Berkeley,CA,94704,37.870125,-122.261666,3,5,0.734,npi_registry,SF-aa6a403faf9b2c2f
+SF,Dental — Berkeley,Dental,2522 DANA ST STE 101,Berkeley,CA,94704,37.864563,-122.264421,3,5,0.734,npi_registry,SF-f99b861354947622
+SF,Denise Alexander Dds,Dental,2522 DANA ST SUITE 101,Berkeley,CA,94704,37.864795,-122.25304,1,2,0.734,npi_registry,SF-e9cbd97a8b15c401
+SF,Hosein Bavafa,Dental,2620 ASHBY AVE,Berkeley,CA,94705,37.850931,-122.252928,2,3,0.622,npi_registry,SF-af300bc591474cc7
+SF,Dental — Berkeley,Dental,2636 TELEGRAPH AVE,Berkeley,CA,94704,37.871282,-122.251631,1,2,0.734,npi_registry,SF-ab2687b1467e9653
+SF,Dental — Berkeley,Dental,2640 TELEGRAPH AVE STE 101,Berkeley,CA,94704,37.873708,-122.260473,1,2,0.734,npi_registry,SF-891b1dd55c7a1fe6
+SF,"Penelope S.Yip D.D.S., Inc.",Dental,2821 TELEGRAPH AVE,Berkeley,CA,94705,37.85177,-122.243769,1,2,0.622,npi_registry,SF-f4bd6d4c37231ea2
+SF,"U.S. Healthworks Medical Group, Pc",Urgent Care / Medical,2850 SEVENTH ST,Berkeley,CA,94710,37.867246,-122.293866,1,3,0.761,npi_registry,SF-43d1fb2b1e982bb6
+SF,"American Current Care Of California, A Medical Corporation",Urgent Care / Medical,2850 SEVENTH ST STE 100,Berkeley,CA,94710,37.87378,-122.302452,1,3,0.761,npi_registry,SF-dae3bd3145534c9a
+SF,Dental — Berkeley,Dental,2850 TELEGRAPH AVE,Berkeley,CA,94705,37.858679,-122.256984,1,2,0.622,npi_registry,SF-eaaad47dfd9e6504
+SF,Dental — Berkeley,Dental,2855 TELEGRAPH AVE,Berkeley,CA,94705,37.850341,-122.251846,1,2,0.622,npi_registry,SF-e105786407fc5eb5
+SF,Dental — Berkeley,Dental,2914 DOMINGO AVE,Berkeley,CA,94705,37.864763,-122.245804,3,5,0.622,npi_registry,SF-cd48db10fa0e59d6
+SF,Dental — Berkeley,Dental,2915 TELEGRAPH AVE,Berkeley,CA,94705,37.857611,-122.249188,1,2,0.622,npi_registry,SF-63560d6a251924c1
+SF,Dental — Berkeley,Dental,2915 TELEGRAPH AVE STE 303,Berkeley,CA,94705,37.862795,-122.252978,1,2,0.622,npi_registry,SF-3ed6ec02dd07719f
+SF,Dental — Berkeley,Dental,2915 TELEGRAPH AVENUE,Berkeley,CA,94705,37.851807,-122.256503,1,2,0.622,npi_registry,SF-35c43538f98970bc
+SF,Carbon Health Medical Group Of California Pc,Urgent Care / Medical,2920 TELEGRAPH AVE,Berkeley,CA,94705,37.85729,-122.249627,2,4,0.622,npi_registry,SF-3dc6c1f2c7babced
+SF,Carbon Health Urgent Care Of California Pc,Urgent Care / Medical,2920 TELEGRAPH AVE # 100,Berkeley,CA,94705,37.850769,-122.247599,1,3,0.622,npi_registry,SF-102379371017fb03
+SF,Carbon Health Primary Care Of California Pc,Urgent Care / Medical,2920 TELEGRAPH AVE STE 100,Berkeley,CA,94705,37.852692,-122.244655,1,3,0.622,npi_registry,SF-6af1ddeed0a84ed5
+SF,Dental — Berkeley,Dental,2930 MARTIN LUTHER KING JR WAY,Berkeley,CA,94703,37.865134,-122.27395,1,2,0.738,npi_registry,SF-7900a3def0345377
+SF,Dental — Berkeley,Dental,2975 TELEGRAPH AVE,Berkeley,CA,94705,37.859729,-122.257785,1,2,0.622,npi_registry,SF-2c86d7b990b8eab5
+SF,Dental — Berkeley,Dental,2999 REGENT ST,Berkeley,CA,94705,37.861753,-122.247892,5,8,0.622,npi_registry,SF-f3e45bdbc8a191a0
+SF,Anthony Dailley Dds,Dental,2999 REGENT ST STE 302,Berkeley,CA,94705,37.851517,-122.255512,2,3,0.622,npi_registry,SF-71639e43cb1fca91
+SF,Dental — Berkeley,Dental,2999 REGENT ST STE 406,Berkeley,CA,94705,37.849246,-122.249165,1,2,0.622,npi_registry,SF-e600ff012962b2bc
+SF,Dental — Berkeley,Dental,2999 REGENT ST STE 501,Berkeley,CA,94705,37.853746,-122.249482,1,2,0.622,npi_registry,SF-8b120a790a9afaac
+SF,Dental — Berkeley,Dental,2999 REGENT ST STE 525,Berkeley,CA,94705,37.861914,-122.251181,1,2,0.622,npi_registry,SF-c8330931f6aed160
+SF,Anshuja Chowdhary Dds Pc,Dental,2999 REGENT ST STE 714,Berkeley,CA,94705,37.862848,-122.251841,3,5,0.622,npi_registry,SF-5f0a1bd36d6fd9f0
+SF,Dental — Berkeley,Dental,3000 COLBY ST,Berkeley,CA,94705,37.860101,-122.243763,2,3,0.622,npi_registry,SF-b03724600b5864ba
+SF,Dental — Berkeley,Dental,3000 COLBY ST STE 300,Berkeley,CA,94705,37.860966,-122.248015,1,2,0.622,npi_registry,SF-fb620f2a3f07ad5a
+SF,Dental — Berkeley,Dental,3000 COLBY ST STE 302,Berkeley,CA,94705,37.854531,-122.254653,1,2,0.622,npi_registry,SF-993a1e2e8a39645c
+SF,Dental — Berkeley,Dental,3010 COLBY ST,Berkeley,CA,94705,37.855244,-122.254586,2,3,0.622,npi_registry,SF-a56f9906d5b09108
+SF,"Daniela M Truta, Dds, Inc.",Dental,3010 COLBY ST STE 217,Berkeley,CA,94705,37.849264,-122.250319,1,2,0.622,npi_registry,SF-cc154916fad19b12
+SF,Dental — Berkeley,Dental,3017 TELEGRAPH AVE,Berkeley,CA,94705,37.854293,-122.25581,1,2,0.622,npi_registry,SF-b05bcce6ca59cb79
+SF,Dental — Berkeley,Dental,3017 TELEGRAPH AVE 300,Berkeley,CA,94705,37.857831,-122.245076,1,2,0.622,npi_registry,SF-69974c1bb0328691
+SF,S Hokmabadi Dds Inc,Dental,3017 TELEGRAPH AVE STE 300,Berkeley,CA,94705,37.852786,-122.25739,1,2,0.622,npi_registry,SF-4727c8aed8c180fc
+SF,Lin & Jeng Dds Inc,Dental,3017 TELEGRAPH AVE STE 310,Berkeley,CA,94705,37.864361,-122.251413,2,3,0.622,npi_registry,SF-969e9706ae4ff10f
+SF,Dental — Berkeley,Dental,3021 TELEGRAPH AVE. SUITE D,Berkeley,CA,94705,37.857749,-122.248819,1,2,0.622,npi_registry,SF-751adc0d9575fdb
+SF,Sangha Kamat Dental,Dental,3030 ASHBY AVE STE 101,Berkeley,CA,94705,37.858874,-122.250478,4,6,0.622,npi_registry,SF-76b67dfff155e623
+SF,"Steven Chan Allan Hsu Dds, Inc",Dental,3031 TELEGRAPH AVE,Berkeley,CA,94705,37.849781,-122.243748,5,8,0.622,npi_registry,SF-686009775669eb1d
+SF,Dental — Berkeley,Dental,3031 TELEGRAPH AVE STE 136A,Berkeley,CA,94705,37.851939,-122.245101,1,2,0.622,npi_registry,SF-a48e1cfc41b0dea9
+SF,Dental — Berkeley,Dental,3031 TELEGRAPH AVENUE,Berkeley,CA,94705,37.849424,-122.245198,1,2,0.622,npi_registry,SF-90defc616162fb21
+SF,Dental — Berkeley,Dental,3045 TELEGRAPH AVE,Berkeley,CA,94705,37.850151,-122.251431,1,2,0.622,npi_registry,SF-ed5dedcddfbaa65
+SF,Dental — Berkeley,Dental,3045 TELEGRAPH AVE STE 1,Berkeley,CA,94705,37.86365,-122.245617,1,2,0.622,npi_registry,SF-aebe0884c445fa0e
+SF,Lifelong Medical Care,Dental,3075 ADELINE ST STE 280,Berkeley,CA,94703,37.860687,-122.266987,1,2,0.738,npi_registry,SF-fad981acd7f3ae5c
+SF,S H Hokmabadi Inc,Dental,3085 TELEGRAPH AVE,Berkeley,CA,94705,37.863717,-122.24568,1,2,0.622,npi_registry,SF-fe01e0a224da1230
+SF,"Susan Caliri Dds, Inc.",Dental,851 DWIGHT WAY,Berkeley,CA,94710,37.863649,-122.302568,2,3,0.761,npi_registry,SF-22f228ae46e687d1
+SF,Dental — Berkeley,Dental,856 CONTRA COSTA AVE,Berkeley,CA,94707,37.887915,-122.279501,1,2,0.742,npi_registry,SF-5d547c737156f77
+SF,Dental — Berkeley,Dental,900 COLUSA AVE,Berkeley,CA,94707,37.898281,-122.268803,1,2,0.742,npi_registry,SF-27b39ca5e0dfa28f
+SF,Dental — Berkeley,Dental,900 COLUSA AVE STE 205-A,Berkeley,CA,94707,37.89802,-122.269334,1,2,0.742,npi_registry,SF-7ef946ddaeb4aa54
+SF,Dental — Berkeley,Dental,909 UNIVERSITY AVE.,Berkeley,CA,94710,37.867347,-122.299716,1,2,0.761,npi_registry,SF-f876884d51fb345
+SF,Dental — Berkeley,Dental,914 THE ALAMEDA,Berkeley,CA,94707,37.895635,-122.268151,5,8,0.742,npi_registry,SF-93cef6b038f6c665
+SF,Dental — Berkeley,Dental,917 THE ALAMEDA,Berkeley,CA,94707,37.898269,-122.276312,1,2,0.742,npi_registry,SF-3fe0e5abc52adcad
+SF,Scott Levine,Dental,918 THE ALAMEDA,Berkeley,CA,94707,37.886465,-122.279462,2,3,0.742,npi_registry,SF-daf3af2db43c5790
+SF,Dental — Daly City,Dental,123 SKYLINE DR,Daly City,CA,94015,37.678259,-122.476119,1,2,0.58,npi_registry,SF-3083fa259fc9e9cf
+SF,Frank G Yeh Dds Incorporated,Dental,1440 SOUTHGATE AVE,Daly City,CA,94015,37.676387,-122.480687,1,2,0.58,npi_registry,SF-f2ab21326c0cc669
+SF,Dental — Daly City,Dental,1440 SOUTHGATE AVE.,Daly City,CA,94015,37.678123,-122.479708,1,2,0.58,npi_registry,SF-f9bb12befb7032b5
+SF,Dental — Daly City,Dental,1500 SOUTHGATE AVE STE 210,Daly City,CA,94015,37.671439,-122.470038,2,3,0.58,npi_registry,SF-8823909d14fd68ae
+SF,Washington Dental Care,Dental,1618 SULLIVAN AVE,Daly City,CA,94015,37.682779,-122.484548,1,2,0.58,npi_registry,SF-831c59b76f993ea9
+SF,Mm Park Dental Inc,Dental,1618 SULLIVAN AVE STE 202,Daly City,CA,94015,37.676066,-122.480879,1,2,0.58,npi_registry,SF-e58e8a22311d7d63
+SF,Dental — Daly City,Dental,180 SKYLINE PLZ,Daly City,CA,94015,37.682672,-122.483223,1,2,0.58,npi_registry,SF-9fe583414195e7fe
+SF,Medical Center For Diabetes & Metabolic Care Inc.,Urgent Care / Medical,1850 SULLIVAN AVE STE 510,Daly City,CA,94015,37.678112,-122.482094,1,3,0.58,npi_registry,SF-332cb0576e4efc24
+SF,"Eleanor S Tucker, Dds",Dental,187 SOUTHGATE AVE,Daly City,CA,94015,37.672054,-122.471965,1,2,0.58,npi_registry,SF-2dd73908d95be71f
+SF,Dental — Daly City,Dental,195 PARK PLAZA DR APT 2,Daly City,CA,94015,37.676226,-122.473235,1,2,0.58,npi_registry,SF-9e3292e1c004d975
+SF,Dental — Daly City,Dental,2055 GELLERT BLVD,Daly City,CA,94015,37.684778,-122.478561,1,2,0.58,npi_registry,SF-69c0479ac6be17ad
+SF,Ml Yeo Dental Corporation,Dental,2055 GELLERT BLVD STE 4,Daly City,CA,94015,37.684071,-122.478237,2,3,0.58,npi_registry,SF-71517967413a823a
+SF,Dental — Daly City,Dental,211 EASTMOOR AVE,Daly City,CA,94015,37.670742,-122.478736,4,6,0.58,npi_registry,SF-5f9f2063fe3a39e
+SF,William Cox Dental Corporation,Dental,2171 JUNIPERO SERRA BLVD,Daly City,CA,94014,37.68275,-122.434641,3,5,0.702,npi_registry,SF-41b5ee6673029ee
+SF,Dental — Daly City,Dental,2171 JUNIPERO SERRA BLVD STE 660,Daly City,CA,94014,37.689487,-122.433248,1,2,0.702,npi_registry,SF-d4f87ca3aadc5940
+SF,Dental — Daly City,Dental,220 FIRST AVE,Daly City,CA,94014,37.686788,-122.442258,1,2,0.702,npi_registry,SF-18b74348ad1e9456
+SF,Dental — Daly City,Dental,23 HEATH CT,Daly City,CA,94015,37.6799,-122.477801,1,2,0.58,npi_registry,SF-14ff2ef38eb1dd2c
+SF,Dental — Daly City,Dental,235 WESTLAKE CTR,Daly City,CA,94015,37.685746,-122.470705,1,2,0.58,npi_registry,SF-6cac01606706f7d8
+SF,Renato C Calip Dmd,Dental,2386 JUNIPERO SERRA BLVD,Daly City,CA,94015,37.67901,-122.479777,3,5,0.58,npi_registry,SF-af98bc20c40211a1
+SF,Dental — Daly City,Dental,252 EASTMOOR AVE,Daly City,CA,94015,37.684174,-122.477778,1,2,0.58,npi_registry,SF-4e675172e2ec41ed
+SF,County Of San Mateo,Urgent Care / Medical,2780 JUNIPERO SERRA BLVD,Daly City,CA,94015,37.674872,-122.485035,1,3,0.58,npi_registry,SF-3b59c1c644a3e5dd
+SF,Dental — Daly City,Dental,29 E MOLTKE ST,Daly City,CA,94014,37.691652,-122.430976,1,2,0.702,npi_registry,SF-b26abc53415f8db8
+SF,Dental — Daly City,Dental,320 WASHINGTON ST,Daly City,CA,94015,37.672695,-122.474494,1,2,0.58,npi_registry,SF-facc23e292031a6b
+SF,Dental — Daly City,Dental,320 WASHINGTON ST APT 105,Daly City,CA,94015,37.679034,-122.475989,2,3,0.58,npi_registry,SF-bda7e032453ae464
+SF,Dental — Daly City,Dental,333 GELLERT BLVD,Daly City,CA,94015,37.680777,-122.484082,5,8,0.58,npi_registry,SF-e78a0274aeca412f
+SF,Dental — Daly City,Dental,341 GELLERT BLVD STE B,Daly City,CA,94015,37.68093,-122.472562,1,2,0.58,npi_registry,SF-a1592573bc31f95f
+SF,Dental — Daly City,Dental,341 WESTLAKE CENTER,Daly City,CA,94015,37.681915,-122.477387,1,2,0.58,npi_registry,SF-64cdb6cc88e3bd83
+SF,Dental — Daly City,Dental,341 WESTLAKE CTR,Daly City,CA,94015,37.673948,-122.475723,6,10,0.58,npi_registry,SF-88219621214c87a
+SF,Dental — Daly City,Dental,341 WESTLAKE CTR STE 203,Daly City,CA,94015,37.672094,-122.47195,2,3,0.58,npi_registry,SF-2f6cc2928efc3ee2
+SF,Dental — Daly City,Dental,341 WESTLAKE CTR STE 205,Daly City,CA,94015,37.678819,-122.48257,2,3,0.58,npi_registry,SF-c4d400eb2709440e
+SF,Dental — Daly City,Dental,341 WESTLAKE CTR STE 330,Daly City,CA,94015,37.671546,-122.485722,2,3,0.58,npi_registry,SF-d3e4617fff3aef97
+SF,Audrey Jung-Sun Yoon Dds Ms Dental Corp,Dental,343 GELLERT BLVD,Daly City,CA,94015,37.680702,-122.476725,5,8,0.58,npi_registry,SF-e76140b4fb7240bf
+SF,Dental — Daly City,Dental,343 GELLERT BLVD STE A,Daly City,CA,94015,37.68046,-122.47224,1,2,0.58,npi_registry,SF-10d9a3e05b91df5
+SF,Dental — Daly City,Dental,343 GELLERT BLVD STE C,Daly City,CA,94015,37.685975,-122.479378,1,2,0.58,npi_registry,SF-fda077feb86f5190
+SF,Dental — Daly City,Dental,343 GELLERT BLVD STE G,Daly City,CA,94015,37.685831,-122.472569,1,2,0.58,npi_registry,SF-4ea7af7bf29edca3
+SF,Dental — Daly City,Dental,345 GELLERT BLVD STE S,Daly City,CA,94015,37.672569,-122.477004,1,2,0.58,npi_registry,SF-12e730dde577d8a7
+SF,Dr Eden Jaochico Dental Services Inc,Dental,345 GELLERT BLVD.,Daly City,CA,94015,37.680329,-122.475036,1,2,0.58,npi_registry,SF-13099e921138f943
+SF,Dental — Daly City,Dental,347 GELLERT BLVD,Daly City,CA,94015,37.672012,-122.47368,1,2,0.58,npi_registry,SF-6bd66fea54a5b299
+SF,Dental — Daly City,Dental,347 GELLERT BLVD STE K,Daly City,CA,94015,37.679028,-122.484828,1,2,0.58,npi_registry,SF-5445cc93c69d12
+SF,Dental — Daly City,Dental,355 GELLERT BLVD,Daly City,CA,94015,37.683446,-122.476921,2,3,0.58,npi_registry,SF-24e39a19a68a40ab
+SF,Dental — Daly City,Dental,355 GELLERT BLVD STE 152,Daly City,CA,94015,37.686195,-122.481541,1,2,0.58,npi_registry,SF-d4621b9d6427bf87
+SF,Dental — Daly City,Dental,36 SAN PEDRO RD,Daly City,CA,94014,37.681436,-122.436051,1,2,0.702,npi_registry,SF-4507268dc9ab275b
+SF,San Mateo County Medical Center,Urgent Care / Medical,380 90TH ST,Daly City,CA,94015,37.674454,-122.474071,2,4,0.58,npi_registry,SF-eecfe4503e161a8
+SF,Dental — Daly City,Dental,406 WESTLAKE CTR,Daly City,CA,94015,37.683834,-122.475393,1,2,0.58,npi_registry,SF-721506e5ad38a1d9
+SF,Dental — Daly City,Dental,41 ST FRANCIS SQ,Daly City,CA,94015,37.671726,-122.477143,1,2,0.58,npi_registry,SF-8a980f2d86936da1
+SF,Dental — Daly City,Dental,4166 CALLLAN BLVD,Daly City,CA,94015,37.68554,-122.477014,1,2,0.58,npi_registry,SF-3e59afd678c00803
+SF,Dental — Daly City,Dental,419 GELLERT BLVD,Daly City,CA,94015,37.681902,-122.471453,1,2,0.58,npi_registry,SF-96cbfb01f3e0cb96
+SF,Dental — Daly City,Dental,455 HICKEY BLVD,Daly City,CA,94015,37.67424,-122.482837,2,3,0.58,npi_registry,SF-4c6d0258a4dadb71
+SF,Dental — Daly City,Dental,550 WASHINGTON ST STE 106,Daly City,CA,94015,37.675686,-122.473031,1,2,0.58,npi_registry,SF-143bff0092f22306
+SF,Titus Tang Dds Inc,Dental,59B SERRAMONTE CTR,Daly City,CA,94015,37.677124,-122.472694,2,3,0.58,npi_registry,SF-ce0e3635c7d73cae
+SF,Hilltop Dental Care,Dental,6273 MISSION ST,Daly City,CA,94014,37.69531,-122.440142,3,5,0.702,npi_registry,SF-26daf86bd33b61c1
+SF,Dental — Daly City,Dental,6273 MISSION ST #200,Daly City,CA,94014,37.685274,-122.431595,1,2,0.702,npi_registry,SF-e019217ab77b9aa0
+SF,Hilltop Dental Care Dental Office Of Dr. Noel S Miranda,Dental,6273 MISSION ST STE 101,Daly City,CA,94014,37.679756,-122.443567,1,2,0.702,npi_registry,SF-d3d5930d63fb803a
+SF,Tucker Dental Group,Dental,6296 MISSION ST,Daly City,CA,94014,37.686948,-122.437705,2,3,0.702,npi_registry,SF-7c96be10091490c1
+SF,Dental — Daly City,Dental,6395 MISSION ST,Daly City,CA,94014,37.682841,-122.443772,2,3,0.702,npi_registry,SF-64ded8a31199c133
+SF,Raymond Jone Dds Professional Corporation,Dental,6433 MISSION ST,Daly City,CA,94014,37.688483,-122.435723,2,3,0.702,npi_registry,SF-c289631f716e121
+SF,Dental — Daly City,Dental,66 SAN PEDRO RD,Daly City,CA,94014,37.690722,-122.441214,1,2,0.702,npi_registry,SF-6b5e50d31a5b8eb9
+SF,Saba Dental Group Inc.,Dental,66 SAN PEDRO RD STE B,Daly City,CA,94014,37.682645,-122.433238,4,6,0.702,npi_registry,SF-379823519959d018
+SF,Dental — Daly City,Dental,6740 MISSION ST,Daly City,CA,94014,37.686779,-122.446111,1,2,0.702,npi_registry,SF-e696ccef847b896
+SF,"Rey P. Joves Dmd, Inc.",Dental,6879 MISSION ST,Daly City,CA,94014,37.688404,-122.439174,2,3,0.702,npi_registry,SF-758d4dc1ce30ba34
+SF,Dental — Daly City,Dental,7119 MISSION ST,Daly City,CA,94014,37.695389,-122.444275,1,2,0.702,npi_registry,SF-86984db622fee63
+SF,Tolosa Sison Prof. Dental. Corp.,Dental,7119 MISSION ST.,Daly City,CA,94014,37.6813,-122.437538,1,2,0.702,npi_registry,SF-2dca313c07a3bdea
+SF,Dental — Daly City,Dental,7311 MISSION ST,Daly City,CA,94014,37.688575,-122.436299,2,3,0.702,npi_registry,SF-12ef3da41947c38e
+SF,H & C Morales Dental Corp,Dental,7316 MISSION ST,Daly City,CA,94014,37.688758,-122.445321,4,6,0.702,npi_registry,SF-d261385e706b7b70
+SF,Dental — Daly City,Dental,7455 EL CAMINO REAL,Daly City,CA,94014,37.692656,-122.439087,2,3,0.702,npi_registry,SF-167329f8850b9718
+SF,Nadia A Meskan Dds Apc,Dental,751 WASHINGTON ST,Daly City,CA,94015,37.681716,-122.484285,1,2,0.58,npi_registry,SF-2969c48de98d2f82
+SF,Dental — Daly City,Dental,797 TEMPLETON AVE,Daly City,CA,94014,37.682965,-122.438402,1,2,0.702,npi_registry,SF-6c0e9e56250de232
+SF,Peter Farmer Dental Corp,Dental,901 CAMPUS DR,Daly City,CA,94015,37.679054,-122.474017,6,10,0.58,npi_registry,SF-fb96263a8da49491
+SF,Kenneth Hovden Dds Inc,Dental,901 CAMPUS DR STE 202,Daly City,CA,94015,37.685482,-122.474139,2,3,0.58,npi_registry,SF-608a37d268069d7c
+SF,Dental — Daly City,Dental,901 CAMPUS DR STE 212,Daly City,CA,94015,37.676046,-122.474717,2,3,0.58,npi_registry,SF-8572f92c33edb8ab
+SF,Dental — Daly City,Dental,901 CAMPUS DR STE 304,Daly City,CA,94015,37.686653,-122.477067,3,5,0.58,npi_registry,SF-5302cb1770653526
+SF,Dental — Daly City,Dental,901 CAMPUS DRIVE,Daly City,CA,94015,37.674531,-122.478068,1,2,0.58,npi_registry,SF-cce6e1c926753ef4
+SF,Virginia V Madayag Dds Inc,Dental,901 CAMPUS DRIVE SUITE 201,Daly City,CA,94015,37.682214,-122.470991,1,2,0.58,npi_registry,SF-db65ffb5142c4d5f
+SF,Chinese Hospital Association,Urgent Care / Medical,93 SKYLINE PLZ,Daly City,CA,94015,37.682858,-122.480466,1,3,0.58,npi_registry,SF-a752ac225004f02
+SF,Dental — Daly City,Dental,980 KING DRIVE #5,Daly City,CA,94015,37.682806,-122.483779,1,2,0.58,npi_registry,SF-16cb8f8fbe85dbc1
+SF,"Bonita Clemente Dela Rama, Dds Inc.",Dental,980 KING PLZ,Daly City,CA,94015,37.684612,-122.480308,4,6,0.58,npi_registry,SF-f59b3d567ef40081
+SF,Dental — Oakland,Dental,1000 BROADWAY STE 500,Oakland,CA,94607,37.805562,-122.284171,1,2,0.725,npi_registry,SF-b9d301ca343cbdcc
+SF,Dental — Oakland,Dental,1016 JACKSON ST,Oakland,CA,94607,37.814912,-122.279673,1,2,0.725,npi_registry,SF-2246ec43792eeed6
+SF,"California Pacific Medical Group, Inc.",Urgent Care / Medical,1221 BROADWAY STE 700,Oakland,CA,94612,37.806538,-122.2672,1,3,0.715,npi_registry,SF-29793842be9cddaf
+SF,Dental — Oakland,Dental,1333 BROADWAY FL 3,Oakland,CA,94612,37.801408,-122.266151,1,2,0.715,npi_registry,SF-c624730e101ca8ca
+SF,Dental — Oakland,Dental,1333 BROADWAY STE 800,Oakland,CA,94612,37.807189,-122.259546,1,2,0.715,npi_registry,SF-cfb068b4ad9df4c0
+SF,Dental — Oakland,Dental,"1411 31ST STREEN, E2",Oakland,CA,94602,37.79798,-122.207399,1,2,0.757,npi_registry,SF-9536a0f85634dd79
+SF,Dental — Oakland,Dental,1411 E 31ST ST,Oakland,CA,94602,37.796772,-122.211766,4,6,0.757,npi_registry,SF-7c99e4ca55bbc14c
+SF,Askari And Sahabi Dental Partnership,Dental,1443 LEIMERT BLVD,Oakland,CA,94602,37.806964,-122.217535,1,2,0.757,npi_registry,SF-f2e07fec8c8f71ed
+SF,Dental — Oakland,Dental,1530 BROADWAY,Oakland,CA,94612,37.810657,-122.272828,3,5,0.715,npi_registry,SF-7e9de5c5d706b6c5
+SF,Dental — Oakland,Dental,1624 FRANKLIN ST,Oakland,CA,94612,37.816482,-122.273037,4,6,0.715,npi_registry,SF-4430841429672523
+SF,Dental — Oakland,Dental,1624 FRANKLIN ST STE 910,Oakland,CA,94612,37.814912,-122.25956,1,2,0.715,npi_registry,SF-d9db2d185289f378
+SF,"Curtis C. Yuen, D.D.S.",Dental,1624 FRANKLIN ST.,Oakland,CA,94612,37.8028,-122.259859,1,2,0.715,npi_registry,SF-d2a7f375a44622e9
+SF,Family Bridges Inc,Urgent Care / Medical,168 11TH ST,Oakland,CA,94607,37.811871,-122.289046,1,3,0.725,npi_registry,SF-29c1a458c216755
+SF,Dental — Oakland,Dental,17 CAPTAINS CV,Oakland,CA,94618,37.848245,-122.244541,1,2,0.763,npi_registry,SF-84e6aec2e4e0608c
+SF,Dental — Oakland,Dental,170 SANTA CLARA AVE STE 201,Oakland,CA,94610,37.819424,-122.247465,1,2,0.767,npi_registry,SF-eb32065f49283909
+SF,Christopher Thomas D.D.S. Inc.,Dental,1701 SAN PABLO AVE,Oakland,CA,94612,37.816109,-122.272421,2,3,0.715,npi_registry,SF-f42b8bdd0a9711cb
+SF,Dental — Oakland,Dental,1730 FRANKLIN ST,Oakland,CA,94612,37.806209,-122.274115,1,2,0.715,npi_registry,SF-5c9f3e69815e6669
+SF,Dental — Oakland,Dental,1790 EXCELSIOR AVE,Oakland,CA,94602,37.803871,-122.217228,1,2,0.757,npi_registry,SF-2b9401a0521c329f
+SF,Northbay Healthcare Group,Urgent Care / Medical,1793 NORTHWOOD CT,Oakland,CA,94611,37.841795,-122.216036,1,3,0.751,npi_registry,SF-e632282c5f4e7dcd
+SF,Dental — Oakland,Dental,1801 E 24TH ST,Oakland,CA,94606,37.794668,-122.242567,1,2,0.769,npi_registry,SF-91b99b2c432db405
+SF,Dental — Oakland,Dental,1880 PLEASANT VALLEY AVE STE F,Oakland,CA,94611,37.852558,-122.225629,1,2,0.751,npi_registry,SF-dbb8a5b0df9cad8
+SF,Dental — Oakland,Dental,190 11TH ST,Oakland,CA,94607,37.806606,-122.284467,1,2,0.725,npi_registry,SF-5f0e3c060112a088
+SF,Dental — Oakland,Dental,1900 BROADWAY,Oakland,CA,94612,37.810322,-122.27408,1,2,0.715,npi_registry,SF-a497d936a5197454
+SF,Hai Huang Dds Professional Corporation,Dental,1900 WEBSTER ST STE A,Oakland,CA,94612,37.802365,-122.263553,3,5,0.715,npi_registry,SF-20d9860195b9ae9c
+SF,"Aila Medical, Pc",Urgent Care / Medical,1999 HARRISON ST FL 18,Oakland,CA,94612,37.811457,-122.268333,1,3,0.715,npi_registry,SF-b138dcedcd9c867c
+SF,Dental — Oakland,Dental,2007 E 17TH ST,Oakland,CA,94606,37.788132,-122.242407,1,2,0.769,npi_registry,SF-e5e03c26e4f80053
+SF,Dental — Oakland,Dental,2087 MOUNTAIN BLVD,Oakland,CA,94611,37.848801,-122.218626,1,2,0.751,npi_registry,SF-e786204b11011523
+SF,Premise Health Of California Medical Pc,Urgent Care / Medical,2201 BROADWAY STE 101,Oakland,CA,94612,37.814605,-122.267638,1,3,0.715,npi_registry,SF-20770a0e2063d88f
+SF,Dental — Oakland,Dental,222 14TH ST LOWR LEVEL01,Oakland,CA,94612,37.8092,-122.26575,1,2,0.715,npi_registry,SF-ebf1656a5b349d9b
+SF,Dental — Oakland,Dental,2220 MOUNTAIN BLVD,Oakland,CA,94611,37.84249,-122.228989,2,3,0.751,npi_registry,SF-2e33236e02355939
+SF,Dental — Oakland,Dental,2220 MOUNTAIN BLVD STE 206,Oakland,CA,94611,37.842326,-122.225139,1,2,0.751,npi_registry,SF-73e59c6899fc2f7d
+SF,Dental — Oakland,Dental,2526 CASTELLO ST,Oakland,CA,94602,37.807467,-122.210615,1,2,0.757,npi_registry,SF-92ba072e034bb2a7
+SF,Good Health Family Healing Center,Urgent Care / Medical,2605 38TH AVE,Oakland,CA,94619,37.782254,-122.187025,1,3,0.774,npi_registry,SF-7adfe21c4ef48b4
+SF,Farhad Partovi Dds Inc,Dental,2648 INTERNATIONAL BLVD # 602,Oakland,CA,94601,37.786302,-122.21183,1,2,0.721,npi_registry,SF-d9cc1588296dbc83
+SF,Dental — Oakland,Dental,2648 INTERNATIONAL BLVD STE 602,Oakland,CA,94601,37.781409,-122.215978,1,2,0.721,npi_registry,SF-48cb7a37002b4bf4
+SF,Dental — Oakland,Dental,270 EAST 12TH STREET,Oakland,CA,94606,37.793719,-122.239831,1,2,0.769,npi_registry,SF-b828fafad43a9119
+SF,Dental — Oakland,Dental,2838 SUMMIT ST,Oakland,CA,94609,37.84201,-122.262834,1,2,0.723,npi_registry,SF-23f44ba2348531ed
+SF,Dental — Oakland,Dental,2844 SUMMIT ST,Oakland,CA,94609,37.839405,-122.255794,1,2,0.723,npi_registry,SF-1f1c3ca277515e95
+SF,Dental — Oakland,Dental,2844 SUMMIT ST STE 206,Oakland,CA,94609,37.829909,-122.262422,1,2,0.723,npi_registry,SF-852bcc66a711efa9
+SF,Dental — Oakland,Dental,2920 INTERNATIONAL BLVD,Oakland,CA,94601,37.784661,-122.209905,1,2,0.721,npi_registry,SF-e8ab974e1388518c
+SF,Dental — Oakland,Dental,2930 SUMMIT ST,Oakland,CA,94609,37.829765,-122.26729,1,2,0.723,npi_registry,SF-ba38c8d6780c5508
+SF,Dental — Oakland,Dental,2933 WEBSTER ST,Oakland,CA,94609,37.829627,-122.263309,1,2,0.723,npi_registry,SF-3819bdff6fc46fb7
+SF,Dental — Oakland,Dental,2940 SUMMIT STREET,Oakland,CA,94609,37.828418,-122.256409,1,2,0.723,npi_registry,SF-de6b3df361dad01a
+SF,Dental — Oakland,Dental,2950 INTERNATIONAL BLVD,Oakland,CA,94601,37.785023,-122.216096,6,10,0.721,npi_registry,SF-87401a94882a1245
+SF,"Daniel S Nam, Dds, Inc",Dental,2976 SUMMIT ST,Oakland,CA,94609,37.82863,-122.259652,1,2,0.723,npi_registry,SF-232b576b4b9238dc
+SF,Dental — Oakland,Dental,2976 SUMMIT ST STE 201,Oakland,CA,94609,37.833784,-122.267635,2,3,0.723,npi_registry,SF-ee31046a5be3e179
+SF,Dental — Oakland,Dental,298 GRAND AVE,Oakland,CA,94610,37.811807,-122.246683,1,2,0.767,npi_registry,SF-936ddbd67278201a
+SF,Dental — Oakland,Dental,298 GRAND AVE STE 200,Oakland,CA,94610,37.815169,-122.237651,1,2,0.767,npi_registry,SF-c296d52db6634e12
+SF,Dental — Oakland,Dental,300 FRANK H OGAWA PLZ,Oakland,CA,94612,37.808806,-122.262623,2,3,0.715,npi_registry,SF-911d1c9f42bf96c9
+SF,Dental Corporation Of Sepand Hokmabadi,Dental,300 FRANK H OGAWA PLZ STE 100,Oakland,CA,94612,37.803214,-122.263641,1,2,0.715,npi_registry,SF-1913659c1b28ca99
+SF,Dental — Oakland,Dental,3001 HIGH ST,Oakland,CA,94619,37.783219,-122.184657,1,2,0.774,npi_registry,SF-ccf3cf89cc2cf550
+SF,F. Moftakhar Dds A Professional Corp.,Dental,3040 E 9TH ST,Oakland,CA,94601,37.78815,-122.220284,4,6,0.721,npi_registry,SF-9eb92b8b116b3a65
+SF,Dental — Oakland,Dental,3050 E 16TH ST,Oakland,CA,94601,37.776352,-122.22184,3,5,0.721,npi_registry,SF-43cc38cb24afb1f2
+SF,Dental — Oakland,Dental,3050 EAST 16TH ST.,Oakland,CA,94601,37.783299,-122.222254,1,2,0.721,npi_registry,SF-e140bac4996387e5
+SF,Mint Medical Center Pc,Urgent Care / Medical,311 OAK ST STE C2,Oakland,CA,94607,37.812634,-122.277487,1,3,0.725,npi_registry,SF-6ba6ae52ac5dbc94
+SF,Dental — Oakland,Dental,311 OAK ST STE C4,Oakland,CA,94607,37.804045,-122.277507,1,2,0.725,npi_registry,SF-a7b96ea519ea2455
+SF,Dental — Oakland,Dental,3147 TELEGRAPH AVE,Oakland,CA,94609,37.831313,-122.26861,1,2,0.723,npi_registry,SF-edd9cf12bc0b5464
+SF,Dental — Oakland,Dental,315 14TH ST,Oakland,CA,94612,37.803383,-122.268634,1,2,0.715,npi_registry,SF-cc547a0e9c4ff8e0
+SF,Dental — Oakland,Dental,320 13TH ST STE 301,Oakland,CA,94612,37.800712,-122.270919,1,2,0.715,npi_registry,SF-d5c6f1a863e159a
+SF,Albert Chuong Dao Dds Inc,Dental,330 MADISON ST,Oakland,CA,94607,37.806098,-122.289902,1,2,0.725,npi_registry,SF-cd66be5882106c92
+SF,Dental — Oakland,Dental,3300 WEBSTER ST,Oakland,CA,94609,37.839767,-122.261424,2,3,0.723,npi_registry,SF-66aae3a12c651877
+SF,Dental — Oakland,Dental,3300 WEBSTER ST STE 602,Oakland,CA,94609,37.834415,-122.26101,1,2,0.723,npi_registry,SF-e6971d1601f60771
+SF,"Brent C. Lin, Dds Inc",Dental,3301 E 12TH ST,Oakland,CA,94601,37.781694,-122.213292,1,2,0.721,npi_registry,SF-e8d70f3a94be4cb4
+SF,F Moftakhar Dds A Professional Corp,Dental,3301 E 12TH ST STE 163,Oakland,CA,94601,37.776185,-122.223573,1,2,0.721,npi_registry,SF-cafafa6698d8f1d9
+SF,F Moftakhar Dds A Professional Corp,Dental,3301 E 12TH ST STE 165,Oakland,CA,94601,37.786797,-122.223103,1,2,0.721,npi_registry,SF-b508e2137f7f9cb9
+SF,Dental — Oakland,Dental,3309 LAKESHORE AVE,Oakland,CA,94610,37.804645,-122.24357,1,2,0.767,npi_registry,SF-54b72ceb5f7222
+SF,"Vincent Wong, Dds, A Professional Dental Corporation",Dental,3320 WEBSTER ST,Oakland,CA,94609,37.83132,-122.270374,1,2,0.723,npi_registry,SF-3a80f7d121a2fa6f
+SF,"U.S. Healthworks Medical Group, Pc",Urgent Care / Medical,333 HEGENBERGER RD,Oakland,CA,94621,37.760726,-122.1896,1,3,0.755,npi_registry,SF-a27ea681d61f8288
+SF,"American Current Care Of California, A Medical Corporation",Urgent Care / Medical,333 HEGENBERGER RD STE 100,Oakland,CA,94621,37.754706,-122.19248,1,3,0.755,npi_registry,SF-be761b6eff4e8d78
+SF,Dental — Oakland,Dental,3405 INTERNATIONAL BLVD,Oakland,CA,94601,37.783178,-122.212533,1,2,0.721,npi_registry,SF-485233988c0032d3
+SF,Dental — Oakland,Dental,345 9TH ST,Oakland,CA,94607,37.803981,-122.281874,4,6,0.725,npi_registry,SF-f08050fb47b54ab7
+SF,Dental — Oakland,Dental,"345 9TH STREET, SUITE 302",Oakland,CA,94607,37.805406,-122.279861,1,2,0.725,npi_registry,SF-e21fa4ab66da4282
+SF,Dental — Oakland,Dental,3451 E 12TH ST,Oakland,CA,94601,37.778844,-122.222757,1,2,0.721,npi_registry,SF-98784420565116da
+SF,Dental — Oakland,Dental,"3451 E. 12TH ST, 1ST FLOOR",Oakland,CA,94601,37.786723,-122.223926,1,2,0.721,npi_registry,SF-18a745a3190faac2
+SF,Dental — Oakland,Dental,3451 E. 12TH ST.,Oakland,CA,94601,37.784514,-122.213227,2,3,0.721,npi_registry,SF-19eb761d78f3c02e
+SF,Dental — Oakland,Dental,3451 EAST 12TH STREET,Oakland,CA,94601,37.775628,-122.212332,1,2,0.721,npi_registry,SF-e92fdb5b91bf4294
+SF,"Dr. Choi, Dmd, Inc.",Dental,3511 INTERNATIONAL BLVD,Oakland,CA,94601,37.780673,-122.221416,2,3,0.721,npi_registry,SF-a8f55cbf2cb91a4b
+SF,"Ernie S. Lavorini, Dds, Inc",Dental,363 15TH ST,Oakland,CA,94612,37.812167,-122.267579,2,3,0.715,npi_registry,SF-67596c8192878cdc
+SF,Dental — Oakland,Dental,3630 MACARTHUR BLVD,Oakland,CA,94619,37.785776,-122.193815,1,2,0.774,npi_registry,SF-34f1f7dd1b52e783
+SF,Dental — Oakland,Dental,3645 GRAND AVE,Oakland,CA,94610,37.819147,-122.245615,1,2,0.767,npi_registry,SF-3618d3a72a240000
+SF,"Elisa L Kuo Dds, Inc",Dental,373 9TH ST STE 401,Oakland,CA,94607,37.80629,-122.288417,1,2,0.725,npi_registry,SF-3fdb955e35711c13
+SF,"American Current Care Of California, A Medical Corporation",Urgent Care / Medical,384 EMBARCADERO WEST,Oakland,CA,94607,37.810604,-122.27737,1,3,0.725,npi_registry,SF-6ad8c96fb0a3d431
+SF,Dental — Oakland,Dental,388 9TH ST STE 210,Oakland,CA,94607,37.805701,-122.284995,2,3,0.725,npi_registry,SF-9aef0f6c3afe9d4f
+SF,Dental — Oakland,Dental,388 NINTH STREET,Oakland,CA,94607,37.807061,-122.283299,1,2,0.725,npi_registry,SF-d9d02cf43b1b8578
+SF,"Primary Care At Home, Inc.",Urgent Care / Medical,400 29TH ST,Oakland,CA,94609,37.831481,-122.261853,1,3,0.723,npi_registry,SF-960a9060ff5303fa
+SF,Dental — Oakland,Dental,400 30TH ST,Oakland,CA,94609,37.834044,-122.26515,1,2,0.723,npi_registry,SF-885c38fca913a479
+SF,Drh Medical Group,Urgent Care / Medical,400 30TH ST SUITE 407,Oakland,CA,94609,37.838608,-122.267295,1,3,0.723,npi_registry,SF-14160c25769b5756
+SF,Dental — Oakland,Dental,401 29TH ST,Oakland,CA,94609,37.828915,-122.261786,1,2,0.723,npi_registry,SF-6ff1c134e3b5050
+SF,Dental — Oakland,Dental,4040 PARK BLVD,Oakland,CA,94602,37.793327,-122.205778,2,3,0.757,npi_registry,SF-e23255d1d439e735
+SF,Carbon Health Medical Group Of California Pc,Urgent Care / Medical,411 GRAND AVE,Oakland,CA,94610,37.817746,-122.242376,1,3,0.767,npi_registry,SF-6cff2055f7ad572
+SF,Dental — Oakland,Dental,412 8TH ST STE C,Oakland,CA,94607,37.81418,-122.29057,1,2,0.725,npi_registry,SF-991409a313f6a929
+SF,Dr Yabu & Dr Lim Dds,Dental,4174 PARK BLVD,Oakland,CA,94602,37.795364,-122.207281,1,2,0.757,npi_registry,SF-7f62fa9f2c17b330
+SF,Dental — Oakland,Dental,4341 PIEDMONT AVE,Oakland,CA,94611,37.842462,-122.217705,2,3,0.751,npi_registry,SF-f8261ec2f0b8f0e5
+SF,Dental — Oakland,Dental,468-20TH STREET,Oakland,CA,94612,37.803336,-122.268983,1,2,0.715,npi_registry,SF-3a28b97577a4fd33
+SF,Hana Solomon Dds Pc,Dental,475 8TH ST,Oakland,CA,94607,37.810251,-122.28357,1,2,0.725,npi_registry,SF-c22897ff8593f26e
+SF,"Adrienne My-Tram Nguyen, Dds - Inc",Dental,475 8TH STREET,Oakland,CA,94607,37.804778,-122.285498,1,2,0.725,npi_registry,SF-fc6f18b36402a71b
+SF,Dental — Oakland,Dental,478 36TH ST,Oakland,CA,94609,37.842366,-122.269322,1,2,0.723,npi_registry,SF-ac3dab8c4314d067
+SF,Dental — Oakland,Dental,485 34TH ST,Oakland,CA,94609,37.836217,-122.260906,2,3,0.723,npi_registry,SF-4b25ebf6e4e995d5
+SF,Dental — Oakland,Dental,485 34TH ST STE 102,Oakland,CA,94609,37.83777,-122.256434,1,2,0.723,npi_registry,SF-1f435cf39c1533c5
+SF,"Cynthia L. Cox, D.D.S., Inc.",Dental,485 34TH ST STE 210,Oakland,CA,94609,37.830934,-122.271681,1,2,0.723,npi_registry,SF-93fd34ee19637801
+SF,"Logos Health Solutions, Inc",Urgent Care / Medical,515 SYCAMORE ST,Oakland,CA,94612,37.806705,-122.268693,1,3,0.715,npi_registry,SF-714b3484c1bc9a1d
+SF,Urgent Care / Medical — Oakland,Urgent Care / Medical,525 12TH ST,Oakland,CA,94607,37.807904,-122.28571,1,3,0.725,npi_registry,SF-9dd216782758bf4c
+SF,Dental — Oakland,Dental,5277 COLLEGE AVE,Oakland,CA,94618,37.840721,-122.233372,2,3,0.763,npi_registry,SF-20838b0a30c020b9
+SF,Dental — Oakland,Dental,5277 COLLEGE AVE STE 105,Oakland,CA,94618,37.841166,-122.2323,1,2,0.763,npi_registry,SF-bbf59190c4d6bd3b
+SF,Dental — Oakland,Dental,531 32ND ST,Oakland,CA,94609,37.834857,-122.265784,1,2,0.723,npi_registry,SF-73f9b53114e70b3c
+SF,Dental — Oakland,Dental,5655 COLLEGE AVE,Oakland,CA,94618,37.84743,-122.241664,1,2,0.763,npi_registry,SF-324f83b55eeab734
+SF,Dental — Oakland,Dental,5655 COLLEGE AVE STE 312,Oakland,CA,94618,37.836382,-122.245868,1,2,0.763,npi_registry,SF-cc03566ef0d83e44
+SF,Dental — Oakland,Dental,5700 BROADWAY,Oakland,CA,94618,37.838267,-122.244885,1,2,0.763,npi_registry,SF-ba92744db52a7068
+SF,Erdirect,Urgent Care / Medical,6114 LA SALLE AVE,Oakland,CA,94611,37.844598,-122.230015,1,3,0.751,npi_registry,SF-2d35508efdcf95d1
+SF,East Bay Sleep Management,Dental,6116 MERCED AVE,Oakland,CA,94611,37.840996,-122.229333,2,3,0.751,npi_registry,SF-83a36ce7d4791a9a
+SF,Dental — Oakland,Dental,6200 ANTIOCH ST,Oakland,CA,94611,37.850717,-122.221637,1,2,0.751,npi_registry,SF-5bfa1f87607a3f68
+SF,Dental — Oakland,Dental,6200 ANTIOCH ST STE 201,Oakland,CA,94611,37.845126,-122.220106,1,2,0.751,npi_registry,SF-93e73dda80aee6b3
+SF,Dental — Oakland,Dental,6333 TELEGRAPH AVE,Oakland,CA,94609,37.837803,-122.264458,1,2,0.723,npi_registry,SF-e8087312480aab1a
+SF,Dental — Oakland,Dental,6420 COLBY ST,Oakland,CA,94618,37.841115,-122.248147,1,2,0.763,npi_registry,SF-b4d40794fdbc174c
+SF,Dental — Oakland,Dental,650 INTERNATIONAL BLVD,Oakland,CA,94606,37.80293,-122.236074,1,2,0.769,npi_registry,SF-7ad37ea1bfe21192
+SF,"Hai Pham D.D.S, Inc",Dental,650 INTERNATIONAL BLVD STE A,Oakland,CA,94606,37.789866,-122.236251,1,2,0.769,npi_registry,SF-8194119fffe4b72b
+SF,Dental — Oakland,Dental,6622 TREMONT ST,Oakland,CA,94609,37.828577,-122.256739,1,2,0.723,npi_registry,SF-301752f83d4cad55
+SF,Dental — Oakland,Dental,6920 INTERNATIONAL BLVD,Oakland,CA,94621,37.757957,-122.187187,1,2,0.755,npi_registry,SF-e1787880d96bfabb
+SF,Dental — Oakland,Dental,700 ADELINE ST,Oakland,CA,94607,37.799442,-122.277987,1,2,0.725,npi_registry,SF-9b9e00a76cecc513
+SF,Dental — Oakland,Dental,7041 THORNHILL DR,Oakland,CA,94611,37.840635,-122.22133,1,2,0.751,npi_registry,SF-399619b8893cd49b
+SF,Dental — Oakland,Dental,714 WEBSTER ST,Oakland,CA,94607,37.811615,-122.291854,1,2,0.725,npi_registry,SF-d42c1791f77ee3d6
+SF,Urgent Care / Medical — Oakland,Urgent Care / Medical,7200 BANCROFT AVE STE 133,Oakland,CA,94605,37.761796,-122.161997,1,3,0.778,npi_registry,SF-67a671307be91a7a
+SF,Dental — Oakland,Dental,7450 INTERNATIONAL BLVD,Oakland,CA,94621,37.762727,-122.192777,1,2,0.755,npi_registry,SF-b91d04fa5be848a8
+SF,Ucsf Health Medical Foundation,Urgent Care / Medical,747 52ND ST,Oakland,CA,94609,37.831048,-122.26985,1,3,0.723,npi_registry,SF-1e0ce8fe03db471f
+SF,Dental — Oakland,Dental,8105 EDGEWATER DR,Oakland,CA,94621,37.763498,-122.179174,4,6,0.755,npi_registry,SF-6043df15aa11ad81
+SF,Amiri And Luque Dental Corp,Dental,8105 EDGEWATER DR STE 1,Oakland,CA,94621,37.760226,-122.184396,1,2,0.755,npi_registry,SF-e9c070af34f0a4b8
+SF,Erick N Cuenca Dmd Inc,Dental,8105 EDGEWATER DR STE 250,Oakland,CA,94621,37.764426,-122.17829,1,2,0.755,npi_registry,SF-c14a8270ad3b69e4
+SF,Dental — Oakland,Dental,818 WEBSTER ST,Oakland,CA,94607,37.80811,-122.279687,1,2,0.725,npi_registry,SF-c8334690d5561522
+SF,Dental — Oakland,Dental,8201 EDGEWATER DR,Oakland,CA,94621,37.766718,-122.179415,2,3,0.755,npi_registry,SF-8803aa35839f7d80
+SF,Dental — Oakland,Dental,827 BROADWAY,Oakland,CA,94607,37.801708,-122.283519,1,2,0.725,npi_registry,SF-2f53b4757db1a587
+SF,Dental — Oakland,Dental,933 JACKSON ST,Oakland,CA,94607,37.808147,-122.288454,1,2,0.725,npi_registry,SF-4c49572feb88b9c4
+SF,Doctor On Demand Professionals P C,Urgent Care / Medical,1 CALIFORNIA ST STE 2300,San Francisco,CA,94111,37.794089,-122.400227,4,9,0.74,npi_registry,SF-bd73c9201f72990e
+SF,Dental — San Francisco,Dental,1 EMBARCADERO CTR LBBY LEVEL,San Francisco,CA,94111,37.802114,-122.405793,1,2,0.74,npi_registry,SF-a7454dfd5468d2ff
+SF,Dental — San Francisco,Dental,100 BUSH ST,San Francisco,CA,94104,37.785731,-122.404135,1,2,0.757,npi_registry,SF-a9cb08fa64eb1e63
+SF,"Vida Medical, P.A. Ka",Urgent Care / Medical,100 MONTGOMERY ST STE 750,San Francisco,CA,94104,37.786026,-122.399423,3,7,0.757,npi_registry,SF-3adc5e01412daea0
+SF,City & County Of San Francisco,Urgent Care / Medical,1001 POTRERO AVE,San Francisco,CA,94110,37.747367,-122.413973,1,3,0.753,npi_registry,SF-6ff9633fbf7856a1
+SF,"The Natural Resources All Families Foundation, Inc",Urgent Care / Medical,1051 VALENCIA ST,San Francisco,CA,94110,37.754728,-122.4076,1,3,0.753,npi_registry,SF-d4c622c8cd087096
+SF,"American Current Care Of California, A Medical Corporation",Urgent Care / Medical,110 SUTTER STREET,San Francisco,CA,94104,37.794077,-122.405637,1,3,0.757,npi_registry,SF-2402cda0adfc32f0
+SF,California Pacific Medical Center,Urgent Care / Medical,1101 VAN NESS AVE,San Francisco,CA,94109,37.79527,-122.419096,1,3,0.769,npi_registry,SF-fe54c28930c760ce
+SF,Dental — San Francisco,Dental,1190 MISSION ST APT 1401,San Francisco,CA,94103,37.765324,-122.420292,1,2,0.761,npi_registry,SF-f90dd77870bec454
+SF,"Behnam G. Amini, Dds Apc",Dental,120 BATTERY ST,San Francisco,CA,94111,37.796281,-122.392861,2,3,0.74,npi_registry,SF-800dc1882c5ab9c5
+SF,Dental — San Francisco,Dental,1200 PACIFIC AVE,San Francisco,CA,94109,37.791573,-122.415817,1,2,0.769,npi_registry,SF-22d2d947a67516b2
+SF,Dental — San Francisco,Dental,121 SPEAR ST,San Francisco,CA,94105,37.79403,-122.390757,1,2,0.769,npi_registry,SF-74a4f99c89abda2
+SF,Premise Health Of California Medical Pc,Urgent Care / Medical,121 SPEAR ST FL SF4,San Francisco,CA,94105,37.78926,-122.384407,1,3,0.769,npi_registry,SF-4d7875e317a0ca46
+SF,Kathy Mei,Urgent Care / Medical,124 THRIFT ST,San Francisco,CA,94112,37.711903,-122.444333,1,3,0.761,npi_registry,SF-58c6bbd53985a1d2
+SF,Crossover Health Medical Group,Urgent Care / Medical,1286 SANCHEZ ST STE A,San Francisco,CA,94114,37.764959,-122.430799,1,3,0.769,npi_registry,SF-be1cb8b28aa01d40
+SF,"Andre F. Azarinfar Dds & Parisa Mosavian Dds, Inc",Dental,129 SACRAMENTO ST,San Francisco,CA,94111,37.794375,-122.406063,2,3,0.74,npi_registry,SF-65ffbae651299f27
+SF,Dental — San Francisco,Dental,1290 25TH AVE APT 203,San Francisco,CA,94122,37.767284,-122.483722,1,2,0.755,npi_registry,SF-526e5e387644a5cd
+SF,"Brian K Kwon, Dds Inc.",Dental,130 SANSOME ST,San Francisco,CA,94104,37.78714,-122.401491,1,2,0.757,npi_registry,SF-a12eccf7945d6d4e
+SF,Dental — San Francisco,Dental,1329 NORIEGA ST,San Francisco,CA,94122,37.759126,-122.478163,1,2,0.755,npi_registry,SF-f4931f6f46d99d4
+SF,Infinite Medical Supply Llc,Urgent Care / Medical,1390 MARKET ST,San Francisco,CA,94102,37.784205,-122.417345,1,3,0.74,npi_registry,SF-e901e2f8f5bb95ae
+SF,North East Medical Services,Dental,1430 TARAVAL ST,San Francisco,CA,94116,37.737107,-122.481943,1,2,0.774,npi_registry,SF-6a06f3563247f12
+SF,Dental — San Francisco,Dental,1515 IRVING STREET,San Francisco,CA,94122,37.754735,-122.488965,1,2,0.755,npi_registry,SF-3e9410065a12c599
+SF,Dental — San Francisco,Dental,1525 SILVER AVE,San Francisco,CA,94134,37.721162,-122.414366,1,2,0.772,npi_registry,SF-8bece9a72dc8bf9b
+SF,Dental — San Francisco,Dental,155 5TH ST,San Francisco,CA,94103,37.771446,-122.416745,6,10,0.761,npi_registry,SF-788b238c1429a6d
+SF,Dental — San Francisco,Dental,156 W PORTAL AVE,San Francisco,CA,94127,37.729351,-122.464102,1,2,0.759,npi_registry,SF-e8fb0ca2b78073d3
+SF,Dental — San Francisco,Dental,1569 SLOAT BLVD,San Francisco,CA,94132,37.718683,-122.482388,1,2,0.765,npi_registry,SF-f337b405777be0bb
+SF,Dental — San Francisco,Dental,160 CAPP ST,San Francisco,CA,94110,37.745418,-122.419209,1,2,0.753,npi_registry,SF-4c72e306a96a69a5
+SF,Dental — San Francisco,Dental,1600 WEBSTER ST STE C,San Francisco,CA,94115,37.790132,-122.433455,1,2,0.774,npi_registry,SF-f5f03c0440c4535c
+SF,Dental — San Francisco,Dental,1606 STOCKTON ST,San Francisco,CA,94133,37.794252,-122.412177,1,2,0.776,npi_registry,SF-fbb245cfec7a1ca4
+SF,Mysafespace Professional Inc: A Psychology Corporation,Urgent Care / Medical,1615 POLK ST STE 3,San Francisco,CA,94109,37.78964,-122.419656,1,3,0.769,npi_registry,SF-a930b6868005b8fd
+SF,Dental — San Francisco,Dental,1638 NORIEGA ST,San Francisco,CA,94122,37.754506,-122.483991,1,2,0.755,npi_registry,SF-f5177289e25b50b2
+SF,Ortholive Medical Group - Ca Pc,Urgent Care / Medical,166 GEARY ST,San Francisco,CA,94108,37.793447,-122.401686,1,3,0.738,npi_registry,SF-df9bb3b8555dbbf5
+SF,"Beverly Presley-Nelson, Dds, Pc",Dental,1749 TARAVAL ST,San Francisco,CA,94116,37.740843,-122.490454,1,2,0.774,npi_registry,SF-5970dc57c0e7c041
+SF,"San Francisco Med. Clinic For The Treatment Of Pain, P.C.",Urgent Care / Medical,1790 26TH AVE,San Francisco,CA,94122,37.761732,-122.489245,1,3,0.755,npi_registry,SF-183da871b2206e2c
+SF,Dental — San Francisco,Dental,180 MONTGOMERY ST STE 2440,San Francisco,CA,94104,37.795553,-122.395047,1,2,0.757,npi_registry,SF-9af702961b7e43da
+SF,Chinese Hospital Association,Urgent Care / Medical,1800 31ST AVE,San Francisco,CA,94122,37.753501,-122.480237,1,3,0.755,npi_registry,SF-adb4924aa7709c67
+SF,Dental — San Francisco,Dental,1800 MARKET ST STE 401,San Francisco,CA,94102,37.785502,-122.415357,1,2,0.74,npi_registry,SF-262b8d04ae754dfe
+SF,Numa Psychiatry & Psychedelic Medicine Inc,Urgent Care / Medical,1801 BUSH ST LOWR LEVEL,San Francisco,CA,94109,37.789815,-122.413701,1,3,0.769,npi_registry,SF-96594a8ce32f14ce
+SF,"Alexander Borisovich Chukreeff, D.D.S., A Dental Corporation",Dental,1806 UNION ST,San Francisco,CA,94123,37.806847,-122.435801,1,2,0.761,npi_registry,SF-4d106ecdda04d436
+SF,"American Current Care Of California, A Medical Corporation",Urgent Care / Medical,2 CONNECTICUT ST,San Francisco,CA,94107,37.760865,-122.397801,1,3,0.767,npi_registry,SF-dfc9ad76e09dbcd5
+SF,Dental — San Francisco,Dental,2 EMBARCADERO CTR,San Francisco,CA,94111,37.794953,-122.403,1,2,0.74,npi_registry,SF-f44e064874799fcd
+SF,Dental — San Francisco,Dental,2001 UNION ST,San Francisco,CA,94123,37.795678,-122.434148,2,3,0.761,npi_registry,SF-4cc7611bf177c162
+SF,Barzin Pourfarrokh Dds Inc,Dental,2001 UNION ST STE 385,San Francisco,CA,94123,37.80472,-122.437231,1,2,0.761,npi_registry,SF-d12906928a01240f
+SF,Dental — San Francisco,Dental,2001 UNION ST STE 550,San Francisco,CA,94123,37.801119,-122.431655,1,2,0.761,npi_registry,SF-82f79b3550100ebe
+SF,Dental — San Francisco,Dental,2001 UNION ST STE 590,San Francisco,CA,94123,37.801684,-122.426427,1,2,0.761,npi_registry,SF-c29cec389af208fe
+SF,Baltazar Guzman Dds Pc,Dental,2001 UNION ST STE 664,San Francisco,CA,94123,37.80162,-122.427638,1,2,0.761,npi_registry,SF-401f7166ea91b3fe
+SF,Dental — San Francisco,Dental,2001 VAN NESS AVE STE 401,San Francisco,CA,94109,37.793579,-122.420905,1,2,0.769,npi_registry,SF-729e6f68679172e
+SF,Vista Mobile Urgent Care Inc,Urgent Care / Medical,201 SPEAR ST STE 1100,San Francisco,CA,94105,37.792893,-122.396298,1,3,0.769,npi_registry,SF-7e2e62bf8d7759f6
+SF,Dental — San Francisco,Dental,2050 JUDAH ST,San Francisco,CA,94122,37.765047,-122.478736,1,2,0.755,npi_registry,SF-f3b8bb7954e2cc15
+SF,Dental — San Francisco,Dental,206 JUDAH ST APT 202,San Francisco,CA,94122,37.758106,-122.478218,1,2,0.755,npi_registry,SF-f01f5abb3efc0e08
+SF,L And B Psychotherapy Inc.,Urgent Care / Medical,2109 KIRKHAM ST,San Francisco,CA,94122,37.754904,-122.477408,1,3,0.755,npi_registry,SF-cadc2f6d24f9c4f4
+SF,Carbon Health Medical Group Of California Pc,Urgent Care / Medical,2131 IRVING ST,San Francisco,CA,94122,37.764251,-122.490159,2,4,0.755,npi_registry,SF-ccb71a609be48603
+SF,Dental — San Francisco,Dental,2155 WEBSTER ST,San Francisco,CA,94115,37.782833,-122.431875,1,2,0.774,npi_registry,SF-15649f09310f3350
+SF,Dental — San Francisco,Dental,22 BATTERY ST STE 910,San Francisco,CA,94111,37.801974,-122.406572,2,3,0.74,npi_registry,SF-4aec704815286d11
+SF,Dental — San Francisco,Dental,220 MONTGOMERY ST STE 825,San Francisco,CA,94104,37.798852,-122.396365,1,2,0.757,npi_registry,SF-34fec180a0eba38f
+SF,Ucsf Medical Group Business Services,Urgent Care / Medical,2250 HAYES ST STE 302,San Francisco,CA,94117,37.770888,-122.437231,3,7,0.772,npi_registry,SF-bd85b4167e93db44
+SF,Ucsf Health Medical Foundation,Urgent Care / Medical,2288 MARKET ST,San Francisco,CA,94114,37.755941,-122.432524,1,3,0.769,npi_registry,SF-390ffcbdb89f9165
+SF,Dental — San Francisco,Dental,2299 19TH AVE,San Francisco,CA,94116,37.737904,-122.48777,1,2,0.774,npi_registry,SF-c6b088dbb6a222d8
+SF,Dental — San Francisco,Dental,2340 JUDAH ST,San Francisco,CA,94122,37.756059,-122.488689,1,2,0.755,npi_registry,SF-7550122e8d148602
+SF,Dental — San Francisco,Dental,2383 CALIFORNIA ST,San Francisco,CA,94115,37.792742,-122.432213,1,2,0.774,npi_registry,SF-e1a085516eff7d36
+SF,Dental — San Francisco,Dental,2401 KEITH ST,San Francisco,CA,94124,37.731539,-122.385222,1,2,0.778,npi_registry,SF-d70586e6aa45573a
+SF,Dental — San Francisco,Dental,2401 OCEAN AVE,San Francisco,CA,94127,37.738057,-122.461009,1,2,0.759,npi_registry,SF-9d86090c5b6f9270
+SF,Dental — San Francisco,Dental,2401 OCEAN AVENUE,San Francisco,CA,94127,37.731637,-122.461083,1,2,0.759,npi_registry,SF-b7c72b55d8422cfb
+SF,Dental — San Francisco,Dental,2419 OCEAN AVE,San Francisco,CA,94127,37.735852,-122.449396,1,2,0.759,npi_registry,SF-35b739ac19b55627
+SF,Dental — San Francisco,Dental,2439 OCEAN AVE,San Francisco,CA,94127,37.731667,-122.463055,1,2,0.759,npi_registry,SF-fd5e3dfae67c951b
+SF,"Apolinar D. Relos, D.M.D., Inc.",Dental,2460 MISSION ST,San Francisco,CA,94110,37.752716,-122.41994,2,3,0.753,npi_registry,SF-43d3d1ce1f86efad
+SF,Dental — San Francisco,Dental,2480 MISSION ST STE 214,San Francisco,CA,94110,37.749809,-122.416803,1,2,0.753,npi_registry,SF-d3237290ba9aa155
+SF,Dental — San Francisco,Dental,2480 MISSION ST STE 325,San Francisco,CA,94110,37.748518,-122.409932,1,2,0.753,npi_registry,SF-5c9f18a5365d044d
+SF,"Arielle Liberman, Dmd Inc.",Dental,2497 SAN BRUNO AVE,San Francisco,CA,94134,37.725254,-122.409718,1,2,0.772,npi_registry,SF-37d5b8874c9bb9fc
+SF,Dental — San Francisco,Dental,2515 OCEAN AVE # 1,San Francisco,CA,94132,37.725122,-122.477893,1,2,0.765,npi_registry,SF-ec8c788e91c4fe9c
+SF,"Alexander A Kogan Dds, Inc",Dental,255 KING ST STE A,San Francisco,CA,94107,37.765457,-122.392451,1,2,0.767,npi_registry,SF-294d2bcb15bfc430
+SF,"American Current Care Of California, A Medical Corporation",Urgent Care / Medical,26 CALIFORNIA ST,San Francisco,CA,94111,37.793439,-122.402266,1,3,0.74,npi_registry,SF-43e2c28508bf4a3a
+SF,"Aw Leong Dental, Inc",Dental,260 CALIFORNIA ST,San Francisco,CA,94111,37.799013,-122.396112,1,2,0.74,npi_registry,SF-ef987019d27649a0
+SF,"Arthur Lowe, D.D.S., Tim Ng, D.D.S., And Cecilia Lowe, D.D.S., Inc",Dental,2645 OCEAN AVE,San Francisco,CA,94132,37.719342,-122.474473,1,2,0.765,npi_registry,SF-91d71211e6922877
+SF,Dental — San Francisco,Dental,2680 OCEAN AVE,San Francisco,CA,94132,37.722102,-122.475621,1,2,0.765,npi_registry,SF-a9024c3fd4f67643
+SF,Dental — San Francisco,Dental,27 TAYLOR ST,San Francisco,CA,94102,37.784244,-122.411909,1,2,0.74,npi_registry,SF-4588587b2f8fe52
+SF,"Aric Perez, Dds",Dental,2720 24TH ST,San Francisco,CA,94110,37.749343,-122.418685,1,2,0.753,npi_registry,SF-98af8235b20c5b3b
+SF,Kairo Medical Equipment Llc,Urgent Care / Medical,28 GEARY ST STE 650-661,San Francisco,CA,94108,37.786883,-122.407544,1,3,0.738,npi_registry,SF-7e2d3392bb503ef1
+SF,Dental — San Francisco,Dental,2813 MISSION ST,San Francisco,CA,94110,37.747323,-122.412843,2,3,0.753,npi_registry,SF-982efd46fd0b87d1
+SF,Dental — San Francisco,Dental,2817 SAN BRUNO AVE,San Francisco,CA,94134,37.717713,-122.41045,1,2,0.772,npi_registry,SF-2e906ab2c3bb092a
+SF,"Brian H. Hee, D.D.S., Inc,",Dental,2820 15TH AVE,San Francisco,CA,94127,37.731983,-122.462278,1,2,0.759,npi_registry,SF-78b487657139ef1c
+SF,Dental — San Francisco,Dental,2827 FRANKLIN ST,San Francisco,CA,94123,37.795045,-122.428276,1,2,0.761,npi_registry,SF-fcd14087d650066d
+SF,Dental — San Francisco,Dental,291 GEARY ST . STE 601,San Francisco,CA,94102,37.780881,-122.424341,1,2,0.74,npi_registry,SF-f29f9221dd7817a3
+SF,Doctronic Physicians Group,Urgent Care / Medical,2948 16TH ST STE 200-6,San Francisco,CA,94103,37.768334,-122.412934,1,3,0.761,npi_registry,SF-fa6f1bd86e246806
+SF,Dental — San Francisco,Dental,3026 GEARY BLVD,San Francisco,CA,94118,37.785405,-122.463748,1,2,0.751,npi_registry,SF-201899cd2aad7cd6
+SF,Dental — San Francisco,Dental,3030 GEARY BLVD,San Francisco,CA,94118,37.784421,-122.463668,1,2,0.751,npi_registry,SF-338ae89077f7424b
+SF,Dental — San Francisco,Dental,3085 24TH ST STE 202,San Francisco,CA,94110,37.757522,-122.408409,1,2,0.753,npi_registry,SF-2bf1c86e2a2929cd
+SF,Dental — San Francisco,Dental,3100 19TH AVE,San Francisco,CA,94132,37.715381,-122.467562,1,2,0.765,npi_registry,SF-5b79c07a008f03e4
+SF,Dental — San Francisco,Dental,3184 22ND ST,San Francisco,CA,94110,37.756139,-122.41158,1,2,0.753,npi_registry,SF-3329a00c7c552f5c
+SF,Dental — San Francisco,Dental,3309 FILLMORE ST,San Francisco,CA,94123,37.802935,-122.439711,1,2,0.761,npi_registry,SF-5dbfb88a4286b70c
+SF,Premise Health Of California Medical Pc,Urgent Care / Medical,345 SPEAR ST FL SF5,San Francisco,CA,94105,37.786844,-122.393328,1,3,0.769,npi_registry,SF-2466ed0d6be802a9
+SF,Dental — San Francisco,Dental,3501 CALIFORNIA ST STE 201,San Francisco,CA,94118,37.780895,-122.467322,1,2,0.751,npi_registry,SF-a2bd27b7eebb4602
+SF,"William N Ong Dds, Inc",Dental,3510 BALBOA ST,San Francisco,CA,94121,37.774739,-122.488691,1,2,0.767,npi_registry,SF-c2c37cf6f92a3d26
+SF,Dental — San Francisco,Dental,3532 20TH ST,San Francisco,CA,94110,37.752542,-122.407967,1,2,0.753,npi_registry,SF-dedb1bd39bbe030b
+SF,Dental — San Francisco,Dental,3580 CALIFORNIA ST STE 204,San Francisco,CA,94118,37.777931,-122.464678,1,2,0.751,npi_registry,SF-d68417676644d867
+SF,Golden State Evaluators,Urgent Care / Medical,3580 CALIFORNIA ST STE 302,San Francisco,CA,94118,37.779204,-122.455742,1,3,0.751,npi_registry,SF-1508969ca92e5f91
+SF,Dental — San Francisco,Dental,360 POST ST STE 1010,San Francisco,CA,94108,37.792786,-122.408932,1,2,0.738,npi_registry,SF-b71cfb60d9033a55
+SF,Dental — San Francisco,Dental,369 PINE ST STE 200,San Francisco,CA,94104,37.796792,-122.40627,1,2,0.757,npi_registry,SF-f3e2275e12a1f289
+SF,"Neal T. Miyasaki, Md, Apc",Urgent Care / Medical,3838 CALIFORNIA ST,San Francisco,CA,94118,37.784772,-122.453779,1,3,0.751,npi_registry,SF-85ec6f4761499166
+SF,Dental — San Francisco,Dental,390 LAUREL ST,San Francisco,CA,94118,37.782974,-122.463057,1,2,0.751,npi_registry,SF-ebcb6f1107627150
+SF,Blende Dental Corporation,Dental,390 LAUREL ST STE 310,San Francisco,CA,94118,37.779855,-122.456918,2,3,0.751,npi_registry,SF-73d88be69aab3d1c
+SF,"Barry D. Kinney, D.D.S. And Coragene I. Savio,D.D.S.,Inc",Dental,3969 24TH ST,San Francisco,CA,94114,37.759825,-122.438664,1,2,0.769,npi_registry,SF-3668484bd0c43ea3
+SF,Arevalo Marcos Dental Care Inc,Dental,3998 MISSION ST,San Francisco,CA,94112,37.718748,-122.441756,3,5,0.761,npi_registry,SF-88cb179804db2e1c
+SF,University Of California San Francisco Medical Center,Urgent Care / Medical,400 PARNASSUS AVE FL 1,San Francisco,CA,94143,37.7699,-122.455464,1,3,0.748,npi_registry,SF-a9605d2a5a34d37a
+SF,Dental — San Francisco,Dental,4150 CLEMENT ST,San Francisco,CA,94121,37.785253,-122.493183,2,3,0.767,npi_registry,SF-489b8a121f344773
+SF,Dental — San Francisco,Dental,4200 CALIFORNIA ST,San Francisco,CA,94118,37.783714,-122.467704,1,2,0.751,npi_registry,SF-1c7412ddd3d4b85c
+SF,"Ibeat, Inc.",Urgent Care / Medical,430 MAIN ST,San Francisco,CA,94105,37.785958,-122.386805,1,3,0.769,npi_registry,SF-e53454b09e799bb
+SF,Dental — San Francisco,Dental,4444 GEARY BLVD,San Francisco,CA,94118,37.787112,-122.459522,2,3,0.751,npi_registry,SF-59f7649ce45add1d
+SF,Dental — San Francisco,Dental,4472 MISSION ST,San Francisco,CA,94112,37.72113,-122.443558,1,2,0.761,npi_registry,SF-ad3669bd77b75288
+SF,Dignity Health,Urgent Care / Medical,450 STANYAN ST,San Francisco,CA,94117,37.76961,-122.443872,1,3,0.772,npi_registry,SF-5b05420deb652a60
+SF,Azar Sona Saeidi Dmd Inc,Dental,450 SUTTER ST,San Francisco,CA,94108,37.787476,-122.407784,4,6,0.738,npi_registry,SF-2169352e54df300d
+SF,Bic Chiem Dds Inc,Dental,450 SUTTER ST RM 1023,San Francisco,CA,94108,37.797574,-122.414612,1,2,0.738,npi_registry,SF-b8ab51eccc489b26
+SF,Dental — San Francisco,Dental,450 SUTTER ST RM 1220,San Francisco,CA,94108,37.797805,-122.40764,1,2,0.738,npi_registry,SF-6f3214496a3c267c
+SF,Dental — San Francisco,Dental,450 SUTTER ST RM 1233,San Francisco,CA,94108,37.798977,-122.412416,1,2,0.738,npi_registry,SF-a616a24254358e1e
+SF,Dental — San Francisco,Dental,450 SUTTER ST RM 1512,San Francisco,CA,94108,37.795947,-122.406588,1,2,0.738,npi_registry,SF-cf2a40a2a98f6bfc
+SF,Antigone Skoulas Dds,Dental,450 SUTTER ST RM 1616,San Francisco,CA,94108,37.798336,-122.409624,1,2,0.738,npi_registry,SF-52f46a7022ad2bd4
+SF,Dental — San Francisco,Dental,450 SUTTER ST RM 2040,San Francisco,CA,94108,37.785168,-122.408232,1,2,0.738,npi_registry,SF-cda72872a77d70e0
+SF,Dental — San Francisco,Dental,450 SUTTER ST RM 2318,San Francisco,CA,94108,37.786224,-122.404119,1,2,0.738,npi_registry,SF-4feb714982030061
+SF,Dental — San Francisco,Dental,450 SUTTER ST RM 2428,San Francisco,CA,94108,37.789132,-122.410086,1,2,0.738,npi_registry,SF-52fd5e94affc7fe0
+SF,Aurora Alva Dmd Dental Corporation,Dental,450 SUTTER ST RM 2522,San Francisco,CA,94108,37.791252,-122.406926,1,2,0.738,npi_registry,SF-b2d67321de323ac6
+SF,Dental — San Francisco,Dental,450 SUTTER ST RM 2609,San Francisco,CA,94108,37.791553,-122.406611,1,2,0.738,npi_registry,SF-e2b4c8ae648a5fe5
+SF,Dental — San Francisco,Dental,450 SUTTER ST RM 808,San Francisco,CA,94108,37.79061,-122.406099,1,2,0.738,npi_registry,SF-82511b96ea60190a
+SF,Ann Wei Dds Prof Corp,Dental,450 SUTTER STREET,San Francisco,CA,94108,37.785899,-122.400788,1,2,0.738,npi_registry,SF-371e5570926616c0
+SF,Dental — San Francisco,Dental,4585 MISSION ST,San Francisco,CA,94112,37.723107,-122.443491,2,3,0.761,npi_registry,SF-5e53851663e7bcf6
+SF,Surgical Assistant Solutions Llc,Urgent Care / Medical,465 CALIFORNIA ST STE 1200,San Francisco,CA,94104,37.789008,-122.402741,1,3,0.757,npi_registry,SF-82750964868f2eee
+SF,Motion Medical Group,Urgent Care / Medical,480 2ND ST STE 100,San Francisco,CA,94107,37.769391,-122.395988,1,3,0.767,npi_registry,SF-e718c816bab69138
+SF,Ar Dental Care Inc,Dental,4867 MISSION ST,San Francisco,CA,94112,37.722608,-122.443037,1,2,0.761,npi_registry,SF-7e2668cadb7beac7
+SF,Jeffrey S Peterson Md Inc,Dental,490 POST ST,San Francisco,CA,94102,37.776197,-122.411978,4,6,0.74,npi_registry,SF-265ff5609b482f34
+SF,Dental — San Francisco,Dental,490 POST ST STE 1205,San Francisco,CA,94102,37.774227,-122.409191,2,3,0.74,npi_registry,SF-5914e8c13b6222f2
+SF,Dental — San Francisco,Dental,490 POST ST STE 323,San Francisco,CA,94102,37.775444,-122.412627,2,3,0.74,npi_registry,SF-5baadff222f3e0a6
+SF,Dental — San Francisco,Dental,490 POST ST STE 549,San Francisco,CA,94102,37.776812,-122.415826,1,2,0.74,npi_registry,SF-89877972a0c9ae35
+SF,"Amir R. Koopah, D.D.S. & Ali Reza Koopah, D.D.S., A Professional Dental Corporation",Dental,490 POST ST STE 710,San Francisco,CA,94102,37.783977,-122.415293,1,2,0.74,npi_registry,SF-2de36561994fe9a
+SF,"Officemd, A Medical Corporation",Urgent Care / Medical,490 POST ST STE 900,San Francisco,CA,94102,37.774194,-122.415665,1,3,0.74,npi_registry,SF-9c6b68db9cb7230e
+SF,Infuse One Ca Llc,Urgent Care / Medical,"490 POST ST,",San Francisco,CA,94102,37.788315,-122.419072,1,3,0.74,npi_registry,SF-c13577c17819848e
+SF,Dental — San Francisco,Dental,500 SPRUCE ST RM 203,San Francisco,CA,94118,37.784797,-122.464766,1,2,0.751,npi_registry,SF-abdd3de53d4b1bf
+SF,Dental — San Francisco,Dental,500 SUTTER ST,San Francisco,CA,94102,37.786731,-122.420999,3,5,0.74,npi_registry,SF-f4b03a5a4e7d446a
+SF,Dental — San Francisco,Dental,501 33RD AVE APT 403,San Francisco,CA,94121,37.774325,-122.495413,1,2,0.767,npi_registry,SF-6d78c9893b3f5b50
+SF,Regents Of The University Of California - Ucsf,Urgent Care / Medical,505 PARNASSUS AVE,San Francisco,CA,94143,37.769903,-122.465483,1,3,0.748,npi_registry,SF-f5f683398da73800
+SF,University Of California San Francisco Pediatric Endocrinology,Urgent Care / Medical,513 PARNASSUS AVE,San Francisco,CA,94143,37.768817,-122.463024,1,3,0.748,npi_registry,SF-114156e9d4e0ee67
+SF,Dental — San Francisco,Dental,513 PARNASSUS AVE # 722,San Francisco,CA,94143,37.755525,-122.456746,1,2,0.748,npi_registry,SF-1bb5b8ee246a5683
+SF,Dental — San Francisco,Dental,513 PARNASSUS AVE # S738,San Francisco,CA,94143,37.766239,-122.461958,1,2,0.748,npi_registry,SF-8a7f45489addebb8
+SF,Dental — San Francisco,Dental,521 PARNASSUS AVE,San Francisco,CA,94143,37.770503,-122.452605,1,2,0.748,npi_registry,SF-9284963d1336c662
+SF,Dental — San Francisco,Dental,521 PARNASSUS AVE # C646,San Francisco,CA,94143,37.755181,-122.462134,1,2,0.748,npi_registry,SF-289ad5b4087b43d3
+SF,Dental — San Francisco,Dental,556 BATTERY ST,San Francisco,CA,94111,37.802508,-122.404469,1,2,0.74,npi_registry,SF-66b919a32b79fa76
+SF,Dental — San Francisco,Dental,58 W PORTAL AVE # 106,San Francisco,CA,94127,37.740899,-122.457461,1,2,0.759,npi_registry,SF-172aadea28dd9453
+SF,"Seva Ca, Pc",Urgent Care / Medical,580 CALIFORNIA ST STE 1624,San Francisco,CA,94104,37.789597,-122.400378,1,3,0.757,npi_registry,SF-732d24ddb9bb6f08
+SF,Cheng Dental Professional Corporation,Dental,586 WASHINGTON ST,San Francisco,CA,94111,37.804131,-122.392698,1,2,0.74,npi_registry,SF-b9e3acdd9e9d6f70
+SF,Dental — San Francisco,Dental,595 BUCKINGHAM WAY,San Francisco,CA,94132,37.72781,-122.476415,2,3,0.765,npi_registry,SF-ad8f33a57d39c7b3
+SF,Opt Health Ca Pc,Urgent Care / Medical,595 PACIFIC AVE FL 4,San Francisco,CA,94133,37.799287,-122.409091,1,3,0.776,npi_registry,SF-40fc1a164ac95335
+SF,Dental — San Francisco,Dental,601 PORTOLA DR,San Francisco,CA,94127,37.743029,-122.458971,1,2,0.759,npi_registry,SF-42ea2ffc3653361a
+SF,Dental — San Francisco,Dental,615 46TH AVE,San Francisco,CA,94121,37.779729,-122.487885,1,2,0.767,npi_registry,SF-fb121d6f365f7136
+SF,Dental — San Francisco,Dental,631 FOLSOM ST APT 11D,San Francisco,CA,94107,37.759362,-122.404133,1,2,0.767,npi_registry,SF-effc12323457ac37
+SF,"Grinberg & Bagherian, Pc",Urgent Care / Medical,639 CLAY ST FL 2,San Francisco,CA,94111,37.804177,-122.394796,2,4,0.74,npi_registry,SF-c5abc69cd6d07527
+SF,"Baldwin Louie, D.D.S., Inc",Dental,646 CLEMENT ST,San Francisco,CA,94118,37.777945,-122.466367,1,2,0.751,npi_registry,SF-97ea968377e20344
+SF,Virta Medical P.C.,Urgent Care / Medical,655 MONTGOMERY ST STE 810,San Francisco,CA,94111,37.794352,-122.392228,1,3,0.74,npi_registry,SF-8b535919fb7f2c19
+SF,Sittler Md Inc,Urgent Care / Medical,680 2ND ST,San Francisco,CA,94107,37.762758,-122.390727,1,3,0.767,npi_registry,SF-7e652ea5312345ab
+SF,Dental — San Francisco,Dental,707 PARNASSUS AVE,San Francisco,CA,94143,37.767993,-122.46037,7,11,0.748,npi_registry,SF-d0963b5edcd852af
+SF,Dental — San Francisco,Dental,707 PARNASSUS AVE RM D1116,San Francisco,CA,94143,37.761509,-122.452568,1,2,0.748,npi_registry,SF-582ede3f0cef67fd
+SF,"American Current Care Of California, A Medical Corporation",Urgent Care / Medical,728 20TH STREET,San Francisco,CA,94107,37.767753,-122.392322,1,3,0.767,npi_registry,SF-e89dde300de1cc44
+SF,Dental — San Francisco,Dental,760 LA PLAYA ST,San Francisco,CA,94121,37.78255,-122.488868,1,2,0.767,npi_registry,SF-d66293efe5256207
+SF,Dental — San Francisco,Dental,773B 14TH ST,San Francisco,CA,94114,37.751107,-122.438085,1,2,0.769,npi_registry,SF-62b8b2e8e0102e6a
+SF,Dental — San Francisco,Dental,801 PORTOLA DR,San Francisco,CA,94127,37.737846,-122.450963,1,2,0.759,npi_registry,SF-4a80fbd52ef46faa
+SF,"Radiance Counseling, A Professional Clinical Counselor Corporation, Inc",Urgent Care / Medical,801 PORTOLA DR STE 108,San Francisco,CA,94127,37.742618,-122.452951,1,3,0.759,npi_registry,SF-5bf675c9116bf141
+SF,Avicennas Group Inc,Dental,814 MISSION ST FL 6,San Francisco,CA,94103,37.767679,-122.408964,1,2,0.761,npi_registry,SF-b39b99790750d0c1
+SF,Dental — San Francisco,Dental,87 BEAVER ST,San Francisco,CA,94114,37.764743,-122.429817,1,2,0.769,npi_registry,SF-e9b6eafac90181b8
+SF,Chinese Hospital Association,Urgent Care / Medical,888 PARIS ST,San Francisco,CA,94112,37.722305,-122.44207,1,3,0.761,npi_registry,SF-fc9228d78617d60f
+SF,Dental — San Francisco,Dental,9 SILLIMAN ST STE 1,San Francisco,CA,94134,37.719066,-122.412032,1,2,0.772,npi_registry,SF-cc218ca27328fd92
+SF,Dental — San Francisco,Dental,950 STOCKTON ST,San Francisco,CA,94108,37.795049,-122.402082,1,2,0.738,npi_registry,SF-fcb543db15af8d7
+SF,Ucsf Health Community Hospitals,Urgent Care / Medical,SAN FRANCISCO INTERNATIONAL AIRPORT,San Francisco,CA,94128,37.619631,-122.385282,1,3,0.778,npi_registry,SF-7a8e7f4c5716ef1b
+SF,Dental — South San Francisco,Dental,100 ARROYO DR,South San Francisco,CA,94080,37.662487,-122.428784,1,2,0.593,npi_registry,SF-ded300aedaec406d
+SF,Dental — South San Francisco,Dental,101-C HICKEY BLVD.,South San Francisco,CA,94080,37.651162,-122.415661,1,2,0.593,npi_registry,SF-a80f62ef2e1aef5d
+SF,Dental — South San Francisco,Dental,1124 MISSION RD,South San Francisco,CA,94080,37.657806,-122.42922,2,3,0.593,npi_registry,SF-816b5864e8becc5e
+SF,Drs. Mazzetti'S Office,Dental,1131 MISSION RD,South San Francisco,CA,94080,37.649486,-122.420887,4,6,0.593,npi_registry,SF-f04754cb6afa25ec
+SF,Neda Dragisic Dds Inc,Dental,1131 MISSION RD # D,South San Francisco,CA,94080,37.661803,-122.418208,1,2,0.593,npi_registry,SF-26ebdba14541f7d3
+SF,"George Ibrahim Dds, Inc",Dental,1131 MISSION RD STE E,South San Francisco,CA,94080,37.653024,-122.423225,1,2,0.593,npi_registry,SF-cd3cc16a63eb128c
+SF,"Myint Swe D.D.S., Inc.",Dental,1133 EL CAMINO REAL,South San Francisco,CA,94080,37.664016,-122.425506,4,6,0.593,npi_registry,SF-b94cadd1f60e4cc
+SF,Dental — South San Francisco,Dental,1133 EL CAMINO REAL STE 3,South San Francisco,CA,94080,37.665113,-122.416382,1,2,0.593,npi_registry,SF-c86b769e02c03629
+SF,Dental — South San Francisco,Dental,1133 EL CAMINO REAL STE 5,South San Francisco,CA,94080,37.662342,-122.425823,1,2,0.593,npi_registry,SF-5aac3f18fe3a7164
+SF,Dental — South San Francisco,Dental,1135 MISSION RD,South San Francisco,CA,94080,37.656331,-122.422678,2,3,0.593,npi_registry,SF-84206f5403ff3d1a
+SF,Dental — South San Francisco,Dental,1135 MISSION RD STE 203,South San Francisco,CA,94080,37.660812,-122.428654,1,2,0.593,npi_registry,SF-2de5fea93b6f927
+SF,Dental — South San Francisco,Dental,1215 MISSION RD,South San Francisco,CA,94080,37.656905,-122.424054,2,3,0.593,npi_registry,SF-452731ad5683949e
+SF,Dental — South San Francisco,Dental,124 HAZELWOOD DR,South San Francisco,CA,94080,37.664678,-122.424016,1,2,0.593,npi_registry,SF-825fbce88b5daf30
+SF,Dental — South San Francisco,Dental,1241 MISSION RD,South San Francisco,CA,94080,37.650442,-122.42704,3,5,0.593,npi_registry,SF-471239467adaf42a
+SF,Dental — South San Francisco,Dental,1245 MISSION RD,South San Francisco,CA,94080,37.654135,-122.424597,1,2,0.593,npi_registry,SF-54fe9b7f85809604
+SF,Dental — South San Francisco,Dental,125 NORTHWOOD DR,South San Francisco,CA,94080,37.653426,-122.426998,1,2,0.593,npi_registry,SF-45b142d080751e15
+SF,Dental — South San Francisco,Dental,128 BRENTWOOD DR,South San Francisco,CA,94080,37.655323,-122.424143,2,3,0.593,npi_registry,SF-ab95f2f49ed18d43
+SF,Dental — South San Francisco,Dental,1405 HUNTINGTON AVE,South San Francisco,CA,94080,37.661966,-122.429836,1,2,0.593,npi_registry,SF-91c552f3952b2711
+SF,Dental — South San Francisco,Dental,1405 HUNTINGTON AVENUE,South San Francisco,CA,94005,37.673218,-122.397523,1,2,0.778,npi_registry,SF-33fa2983afcb92f9
+SF,Dental — South San Francisco,Dental,1405 HUNTINGTON AVENUE,South San Francisco,CA,94080,37.652193,-122.431453,1,2,0.593,npi_registry,SF-e8011c8b476b4ca4
+SF,Dental — South San Francisco,Dental,144 BRENTWOOD DR,South San Francisco,CA,94080,37.653257,-122.430242,1,2,0.593,npi_registry,SF-2a5931ca8f66c4da
+SF,Dental — South San Francisco,Dental,1475 HUNTINGTON AVE,South San Francisco,CA,94080,37.655413,-122.419569,1,2,0.593,npi_registry,SF-c5d8d8e5ecfb1204
+SF,Dental — South San Francisco,Dental,1475 HUNTINGTON AVE STE 306,South San Francisco,CA,94080,37.650647,-122.417058,1,2,0.593,npi_registry,SF-124fd013d1f8fb58
+SF,Dental — South San Francisco,Dental,1475 HUNTINGTON AVE STE 315,South San Francisco,CA,94080,37.658948,-122.42654,1,2,0.593,npi_registry,SF-eb586b194852630f
+SF,"Noel S. Miranda, Dmd Inc.",Dental,1486 HUNTINGTON AVE STE 302,South San Francisco,CA,94080,37.656327,-122.429872,1,2,0.593,npi_registry,SF-2b5f258ebf1bfae3
+SF,"U.S. Healthworks Medical Group, Pc",Urgent Care / Medical,192 BEACON ST,South San Francisco,CA,94080,37.659165,-122.421657,2,4,0.593,npi_registry,SF-34f4b1efdf41d36c
+SF,Dental — South San Francisco,Dental,213 SAN FELIPE AVENUE,South San Francisco,CA,94080,37.655201,-122.427469,1,2,0.593,npi_registry,SF-754185223e5948e6
+SF,Dental — South San Francisco,Dental,215 MILLER AVE,South San Francisco,CA,94080,37.662833,-122.427124,1,2,0.593,npi_registry,SF-dc2297db7084d01b
+SF,Dental — South San Francisco,Dental,2237 GELLERT BLVD,South San Francisco,CA,94080,37.659356,-122.417767,2,3,0.593,npi_registry,SF-647a8d973ab93e09
+SF,Dental — South San Francisco,Dental,225 SPRUCE AVE,South San Francisco,CA,94080,37.663741,-122.426904,1,2,0.593,npi_registry,SF-f9838dcdb2876cce
+SF,Raymond J. Sheridan D.D.S.,Dental,2400 WESTBOROUGH BLVD,South San Francisco,CA,94080,37.656531,-122.428528,13,21,0.593,npi_registry,SF-d3b3174ec26f2f2c
+SF,Dental — South San Francisco,Dental,2400 WESTBOROUGH BLVD STE 101,South San Francisco,CA,94080,37.655042,-122.431243,1,2,0.593,npi_registry,SF-226a974a86e0de3d
+SF,Ronaldo E Fermin Dmd Inc,Dental,2400 WESTBOROUGH BLVD STE 104,South San Francisco,CA,94080,37.656154,-122.424313,3,5,0.593,npi_registry,SF-c4d90367fe27b1be
+SF,Dental — South San Francisco,Dental,2400 WESTBOROUGH BLVD STE 105A,South San Francisco,CA,94080,37.65266,-122.425775,2,3,0.593,npi_registry,SF-e8148a8b291e9a90
+SF,Dental — South San Francisco,Dental,2400 WESTBOROUGH BLVD STE 202A,South San Francisco,CA,94080,37.663551,-122.42888,1,2,0.593,npi_registry,SF-ddd455d331a439b5
+SF,Dental — South San Francisco,Dental,2400 WESTBOROUGH BLVD STE 205,South San Francisco,CA,94080,37.659976,-122.416907,2,3,0.593,npi_registry,SF-3e3af41aba441fcf
+SF,Dental — South San Francisco,Dental,2400 WESTBOROUGH BLVD STE 207,South San Francisco,CA,94080,37.660077,-122.421784,1,2,0.593,npi_registry,SF-ed57f9e9cdaaed2e
+SF,Yan Kalika Dental Corporation,Dental,2400 WESTBOROUGH BLVD STE 208,South San Francisco,CA,94080,37.659407,-122.422305,1,2,0.593,npi_registry,SF-b9bd079adec7cf3f
+SF,English Dental Corporation,Dental,2400 WESTBOROUGH BLVD.,South San Francisco,CA,94080,37.650107,-122.419289,1,2,0.593,npi_registry,SF-7dedd0694723a06d
+SF,Dental — South San Francisco,Dental,261 TAYLOR DR,South San Francisco,CA,94080,37.66104,-122.41551,1,2,0.593,npi_registry,SF-837886d68660c308
+SF,"American Current Care Of California, A Medical Corporation",Urgent Care / Medical,3 S LINDEN AVE,South San Francisco,CA,94080,37.659867,-122.419224,1,3,0.593,npi_registry,SF-2e83e1656dce8b2b
+SF,San Mateo Medical Center,Urgent Care / Medical,306 SPRUCE AVE,South San Francisco,CA,94080,37.661732,-122.430388,2,4,0.593,npi_registry,SF-342c3c681cb0e57c
+SF,"Arline G. Macaraeg, D.M.D., Inc.",Dental,3500 CALLAN BLVD,South San Francisco,CA,94080,37.650516,-122.431208,1,2,0.593,npi_registry,SF-a4836cf7937245ad
+SF,Prestige Dental Corporation,Dental,3535 CALLAN BLVD STE A,South San Francisco,CA,94080,37.652629,-122.415901,1,2,0.593,npi_registry,SF-f6f35da8d5654a52
+SF,Dental — South San Francisco,Dental,3540 CALLAN BLVD STE 201,South San Francisco,CA,94080,37.65841,-122.428668,2,3,0.593,npi_registry,SF-d35e91cac5ee8a2
+SF,"Erwin T Carracedo Dmd, Inc",Dental,3540 CALLAN BLVD. STE 100,South San Francisco,CA,94080,37.659717,-122.430737,1,2,0.593,npi_registry,SF-73a6ada984f726ca
+SF,Dental — South San Francisco,Dental,3550 CALLAN BLVD,South San Francisco,CA,94080,37.659404,-122.424901,1,2,0.593,npi_registry,SF-2150d8f4f16185a1
+SF,Dental — South San Francisco,Dental,3561 CALLAN BLVD,South San Francisco,CA,94080,37.658268,-122.425131,1,2,0.593,npi_registry,SF-629e7659c99e68e
+SF,Dental — South San Francisco,Dental,359 EL CAMINO REAL,South San Francisco,CA,94080,37.66135,-122.415947,1,2,0.593,npi_registry,SF-def68e25d08d0a22
+SF,Dental — South San Francisco,Dental,363 EL CAMINO REAL STE 103,South San Francisco,CA,94080,37.655642,-122.416067,1,2,0.593,npi_registry,SF-c1a9670246dfa30
+SF,Kimberly A Liao Dds Inc,Dental,415 GRAND AVE STE 102,South San Francisco,CA,94080,37.665144,-122.427892,1,2,0.593,npi_registry,SF-eccfdedc3ffd8a22
+SF,Dental — South San Francisco,Dental,500 GRAND AVE,South San Francisco,CA,94080,37.652617,-122.420963,1,2,0.593,npi_registry,SF-b0e1c6e09e8b0435
+SF,Dreem Sleep Clinic Of California,Urgent Care / Medical,611 GATEWAY BLVD STE 120,South San Francisco,CA,94080,37.65368,-122.419948,1,3,0.593,npi_registry,SF-c2fc4797fc206b73
+SF,Dental — South San Francisco,Dental,663 EL CAMINO REAL,South San Francisco,CA,94080,37.664087,-122.42029,1,2,0.593,npi_registry,SF-5ed5ea6976c70812
+SF,Dental — South San Francisco,Dental,931 EL CAMINO REAL,South San Francisco,CA,94080,37.651006,-122.415629,3,5,0.593,npi_registry,SF-63c9fd5c88ce5687
+SF,Dental — South San Francisco,Dental,984 SANDRA CT,South San Francisco,CA,94080,37.655133,-122.417274,1,2,0.593,npi_registry,SF-1fbc2f91a326e2e
+SLC,Cm Dental Llc,Dental,10 E STATE ST STE 1,Lehi,UT,84043,40.400025,-111.846239,1,2,0.74,npi_registry,SLC-ba021b6006fb6717
+SLC,Dental — Lehi,Dental,10 EAST STATE ST,Lehi,UT,84043,40.395961,-111.849986,1,2,0.74,npi_registry,SLC-4d82ac22fefb1065
+SLC,Dental — Lehi,Dental,10 EAST STATE STREET,Lehi,UT,84043,40.399139,-111.84818,2,3,0.74,npi_registry,SLC-4b27c92a3959c391
+SLC,Dental — Lehi,Dental,1020 S 1100 W,Lehi,UT,84043,40.393496,-111.850491,1,2,0.74,npi_registry,SLC-6eafe3464364e73e
+SLC,Utah Valley Urgent Care Pllc,Urgent Care / Medical,127 E MAIN ST,Lehi,UT,84043,40.402593,-111.851636,1,3,0.74,npi_registry,SLC-a0cbf2cbb20ad69b
+SLC,Dental — Lehi,Dental,1442 E 2000 N,Lehi,UT,84043,40.402346,-111.844661,1,2,0.74,npi_registry,SLC-78f41c69e319773d
+SLC,"Utah Dental Health Professionals, P.C.",Dental,1626 E 3500 N STE 102,Lehi,UT,84043,40.40324,-111.844801,2,3,0.74,npi_registry,SLC-26ec1497e0274e7e
+SLC,"Marianne Haines, Pllc",Urgent Care / Medical,179 N 1200 E STE 104,Lehi,UT,84043,40.388787,-111.846459,3,7,0.74,npi_registry,SLC-8aeb4c1557e4e496
+SLC,Dental — Lehi,Dental,181 N 1200 E,Lehi,UT,84043,40.3903,-111.858535,8,13,0.74,npi_registry,SLC-d9573d1f205b216a
+SLC,Dental — Lehi,Dental,181 NORTH 1200 EAST,Lehi,UT,84043,40.39221,-111.85859,2,3,0.74,npi_registry,SLC-8befa5d17c6f09b2
+SLC,Dental — Lehi,Dental,216 E MAIN ST #1,Lehi,UT,84043,40.390339,-111.842805,2,3,0.74,npi_registry,SLC-6840fe7dd4221bf0
+SLC,Lehi Dental Center,Dental,216 E MAIN ST STE 1,Lehi,UT,84043,40.396267,-111.855418,1,2,0.74,npi_registry,SLC-3eb9c9edd2e0f2d2
+SLC,Dental — Lehi,Dental,2183 W MAIN ST STE A301,Lehi,UT,84043,40.403379,-111.846978,1,2,0.74,npi_registry,SLC-c4ab6a4babf6a97
+SLC,Dental — Lehi,Dental,2830 N 1050 E,Lehi,UT,84043,40.398653,-111.843674,1,2,0.74,npi_registry,SLC-777790cafacf962b
+SLC,Dental — Lehi,Dental,2889 W ASHTON BLVD STE 201,Lehi,UT,84043,40.389389,-111.854102,1,2,0.74,npi_registry,SLC-25783d5e423db163
+SLC,Trivivia Medical Llc,Urgent Care / Medical,2901 W BLUE GRASS BLVD,Lehi,UT,84043,40.392234,-111.856348,1,3,0.74,npi_registry,SLC-3c0195b9b3556c37
+SLC,Dentistryone Of Utah Pc,Dental,2901 W BLUE GRASS BLVD STE 200,Lehi,UT,84043,40.397784,-111.849525,1,2,0.74,npi_registry,SLC-5b53418e6a6abe35
+SLC,Thanksgiving Point Pdc Pllc,Dental,2961 W MAPLE LOOP DR STE 110,Lehi,UT,84043,40.389949,-111.845856,3,5,0.74,npi_registry,SLC-a3a71409e63b9a3e
+SLC,"Central Utah Clinic, P.C.",Urgent Care / Medical,3000 N TRIUMPH BLVD STE 100,Lehi,UT,84043,40.399188,-111.842632,1,3,0.74,npi_registry,SLC-15f3bdf4eba0e196
+SLC,Dental — Lehi,Dental,3082 W MAPLE LOOP DR STE 150,Lehi,UT,84043,40.399039,-111.844448,1,2,0.74,npi_registry,SLC-6eae3d4eae33101f
+SLC,Thanksgiving Point Dental,Dental,3098 EXECUTIVE PKWY,Lehi,UT,84043,40.398739,-111.847512,1,2,0.74,npi_registry,SLC-87f6156ed582f82f
+SLC,Dental — Lehi,Dental,3098 NORTH EXECUTIVE PKWY,Lehi,UT,84043,40.397925,-111.846266,1,2,0.74,npi_registry,SLC-fef6bfe3b80ec310
+SLC,Dynamic Psychiatry & Wellness,Urgent Care / Medical,3098 W EXECUTIVE PKWY STE 300,Lehi,UT,84048,40.409621,-111.925024,1,3,0.931,npi_registry,SLC-4633431255db6736
+SLC,Dental — Lehi,Dental,3156 W DESERT LILY DR,Lehi,UT,84043,40.39248,-111.854281,1,2,0.74,npi_registry,SLC-2aa56c3193141f98
+SLC,Ihc Health Services Inc,Urgent Care / Medical,3249 N 1200 W,Lehi,UT,84043,40.39555,-111.856485,1,3,0.74,npi_registry,SLC-815882e23228215
+SLC,Dental — Lehi,Dental,325 E 100 N,Lehi,UT,84043,40.388138,-111.856778,2,3,0.74,npi_registry,SLC-16025611e2a9366f
+SLC,Dente Comprehensive Dentistry,Dental,3300 N 1200 W SUITE 203,Lehi,UT,84043,40.402568,-111.857181,2,3,0.74,npi_registry,SLC-458368c8cb56eb15
+SLC,Dental — Lehi,Dental,3300 N RUNNING CREEK WAY BLDG I,Lehi,UT,84043,40.396654,-111.852631,1,2,0.74,npi_registry,SLC-6fb6edb5c11fd0ec
+SLC,Dental — Lehi,Dental,3300 N. RUNNING CREEK WAY,Lehi,UT,84043,40.395577,-111.857281,1,2,0.74,npi_registry,SLC-7a2fdfdf26b295b0
+SLC,Dental — Lehi,Dental,3300 RUNNING CREEK WAY,Lehi,UT,84043,40.396875,-111.85823,2,3,0.74,npi_registry,SLC-4e430ecdd0b4ddf6
+SLC,Sojo Dental Lehi,Dental,3397 N. 1200 E.,Lehi,UT,84043,40.398904,-111.851609,1,2,0.74,npi_registry,SLC-cd80daae3960ee2e
+SLC,Dental — Lehi,Dental,3401 N CENTER ST STE 125,Lehi,UT,84043,40.397499,-111.856489,2,3,0.74,npi_registry,SLC-339b85f7f9dc1a64
+SLC,Gadzoom Health Llc,Urgent Care / Medical,3401 N THANKSGIVING WAY STE 190,Lehi,UT,84048,40.413574,-111.931031,1,3,0.931,npi_registry,SLC-e2b4a14db06d73ed
+SLC,Aspen Heights Dental,Dental,3401 N. CENTER STREET,Lehi,UT,84043,40.387826,-111.85213,1,2,0.74,npi_registry,SLC-54ce6f78adf15b1e
+SLC,"Stephanie S. Stoddart, Dmd, Pllc",Dental,3451 N TRIUMPH BLVD STE G50,Lehi,UT,84043,40.400058,-111.85857,10,16,0.74,npi_registry,SLC-9bfa6ac742b3ab57
+SLC,"Utah Portable Dental Clinic, Llc",Dental,3451 N. TRIUMPH BOULEVARD,Lehi,UT,84043,40.401214,-111.85274,18,29,0.74,npi_registry,SLC-bee8862fe9c5c8a3
+SLC,Vitalcare Medical Services Pa,Urgent Care / Medical,3742 W 2150 N STE 150,Lehi,UT,84048,40.415829,-111.935365,2,4,0.931,npi_registry,SLC-c3eb065f5e0dbbd8
+SLC,Dental — Lehi,Dental,3940 N TRAVERSE MOUNTAIN BLVD # 102,Lehi,UT,84043,40.401697,-111.850794,3,5,0.74,npi_registry,SLC-10891eeb8748b405
+SLC,Dental — Lehi,Dental,3940 N TRAVERSE MOUNTAIN BLVD STE 102,Lehi,UT,84043,40.395294,-111.855266,1,2,0.74,npi_registry,SLC-95d1e8e89ad99127
+SLC,Traverse Mountain Family Dental Llc,Dental,3940 TRAVERSE MOUNTAIN BLVD,Lehi,UT,84043,40.393298,-111.848049,1,2,0.74,npi_registry,SLC-3d2a1219f784252e
+SLC,Dental — Lehi,Dental,532 N WINDING RIVER AVE,Lehi,UT,84043,40.388042,-111.845777,1,2,0.74,npi_registry,SLC-57d147e744bfbf5
+SLC,Jerry V Brown,Dental,588 E MAIN ST,Lehi,UT,84043,40.395126,-111.849589,2,3,0.74,npi_registry,SLC-89799e544f335996
+SLC,Dental — Lehi,Dental,632 E 420 S,Lehi,UT,84043,40.40173,-111.850918,1,2,0.74,npi_registry,SLC-f5d82a3a47606915
+SLC,Dental — Lehi,Dental,785 E 200 S STE 1,Lehi,UT,84043,40.393766,-111.856733,1,2,0.74,npi_registry,SLC-981166ae2c839565
+SLC,Kyunghee Seo K Mental Health Clinic,Urgent Care / Medical,1160 S STATE ST STE 160A,Orem,UT,84097,40.303243,-111.67355,1,3,0.839,npi_registry,SLC-800a6a0a2486625b
+SLC,Dental — Orem,Dental,1176 S 1480 W,Orem,UT,84058,40.274593,-111.723745,2,3,0.909,npi_registry,SLC-667ec10affb2dd68
+SLC,Cd Orem Llc,Dental,1221 S 1840 W,Orem,UT,84058,40.276735,-111.715805,1,2,0.909,npi_registry,SLC-d3bdbf12cc20d082
+SLC,"Mountain Ridge Dental, Llc",Dental,1256 S STATE ST,Orem,UT,84097,40.291028,-111.668861,3,5,0.839,npi_registry,SLC-8da67a77c6c2a377
+SLC,"Utah County Smiles, Inc.",Dental,1344 S 800 E,Orem,UT,84097,40.298037,-111.670233,4,6,0.839,npi_registry,SLC-a8c1c2334cbfe985
+SLC,Restfully,Dental,1344 S 800 E STE 200,Orem,UT,84097,40.302909,-111.664293,1,2,0.839,npi_registry,SLC-41b0ad9ff5aceb88
+SLC,Dental — Orem,Dental,1344 S 800 E STE 201,Orem,UT,84097,40.294848,-111.663674,1,2,0.839,npi_registry,SLC-4ebe5ca8545d8f13
+SLC,Dental — Orem,Dental,1344 S 800 E STE 220,Orem,UT,84097,40.293497,-111.676165,2,3,0.839,npi_registry,SLC-a07e3e12f11a9b1
+SLC,J&S Health Enterprises Llc,Dental,1375 E 800 N,Orem,UT,84097,40.297769,-111.663109,4,6,0.839,npi_registry,SLC-62caf35d5537a424
+SLC,Dental — Orem,Dental,1383 WEST 1600 NORTH,Orem,UT,84057,40.320677,-111.7003,1,2,0.807,npi_registry,SLC-66658f9ff186c7a4
+SLC,Horizon Dental Of Orem Llc,Dental,1385 W 1600 N,Orem,UT,84057,40.314303,-111.694537,1,2,0.807,npi_registry,SLC-f3afca8d28ac73c8
+SLC,Dental — Orem,Dental,1442 E 820 N,Orem,UT,84097,40.297632,-111.672421,1,2,0.839,npi_registry,SLC-b7fb379a96751bfe
+SLC,University Of Utah,Urgent Care / Medical,145 W UNIVERSITY PKWY,Orem,UT,84058,40.281167,-111.715888,1,3,0.909,npi_registry,SLC-dd27fe86951015eb
+SLC,Dental — Orem,Dental,1574 N 375 W,Orem,UT,84057,40.314142,-111.700024,1,2,0.807,npi_registry,SLC-396cb554d3e6570f
+SLC,Crosspointe Dental Inc,Dental,1643 N STATE ST,Orem,UT,84057,40.315297,-111.700225,1,2,0.807,npi_registry,SLC-fb77c317c9914f28
+SLC,Dental — Orem,Dental,1643 N. STATE ST.,Orem,UT,84057,40.307173,-111.6963,1,2,0.807,npi_registry,SLC-39a2735b0cbc8e3a
+SLC,"J. W. Barry, Dds, Inc",Dental,165 N 400 W,Orem,UT,84057,40.311918,-111.699914,3,5,0.807,npi_registry,SLC-f8df6440a6f43250
+SLC,Barry Family Dental Group,Dental,165 N 400 W STE A2,Orem,UT,84057,40.305629,-111.696769,1,2,0.807,npi_registry,SLC-38e6667de29a181a
+SLC,Frandsen Family Dentistry P.C.,Dental,165 S OREM BLVD,Orem,UT,84058,40.286316,-111.725153,2,3,0.909,npi_registry,SLC-d9b708faf7a19977
+SLC,Dental — Orem,Dental,167 N 400 W,Orem,UT,84057,40.311364,-111.702643,1,2,0.807,npi_registry,SLC-e0d386de51f3e5c0
+SLC,Dental — Orem,Dental,1694 N STATE ST,Orem,UT,84057,40.315349,-111.697515,1,2,0.807,npi_registry,SLC-e52402a75021bda
+SLC,Dental — Orem,Dental,1802 N STATE ST,Orem,UT,84057,40.321056,-111.701575,3,5,0.807,npi_registry,SLC-8432adc10c1d2a23
+SLC,Young Family Dental,Dental,1834 S STATE ST,Orem,UT,84097,40.304264,-111.6692,13,21,0.839,npi_registry,SLC-f3d1e8095ea22df2
+SLC,Dental — Orem,Dental,1943 N STATE ST,Orem,UT,84057,40.305949,-111.689578,2,3,0.807,npi_registry,SLC-8684f961e6b986e2
+SLC,Dental — Orem,Dental,201 N STATE ST,Orem,UT,84057,40.31208,-111.702791,2,3,0.807,npi_registry,SLC-97b27e198430867d
+SLC,Dental — Orem,Dental,201 NO STATE ST,Orem,UT,84057,40.31376,-111.694368,1,2,0.807,npi_registry,SLC-1028954e091338ae
+SLC,"Hill Family Dental, Pllc",Dental,205 N STATE ST,Orem,UT,84057,40.314994,-111.692486,3,5,0.807,npi_registry,SLC-9d691cd9cc3599ab
+SLC,"Apex Dental Orem, Llc",Dental,211 E 840 S,Orem,UT,84058,40.285165,-111.727931,2,3,0.909,npi_registry,SLC-9e73c13c0ba7a0c5
+SLC,Saratoga Springs Family Dental Llc,Dental,216 E UNIVERSITY PKWY,Orem,UT,84058,40.278791,-111.726192,2,3,0.909,npi_registry,SLC-1e1f2943363766f6
+SLC,Flat Rate Doctors Llc,Dental,218 E 800 S,Orem,UT,84058,40.282625,-111.728736,1,2,0.909,npi_registry,SLC-9c68ef48102d684a
+SLC,Dental — Orem,Dental,265 W CENTER ST,Orem,UT,84057,40.306279,-111.693656,2,3,0.807,npi_registry,SLC-c40ceefbb4bad4e0
+SLC,"Half Dental, Orem",Dental,29 W. UNIVERSITY PARKWAY,Orem,UT,84058,40.282999,-111.727911,1,2,0.909,npi_registry,SLC-86e5a2d030044d03
+SLC,"Genesis Dental Of Orem, Llc",Dental,320 E 800 S,Orem,UT,84097,40.299007,-111.674943,1,2,0.839,npi_registry,SLC-c273aff04566cf02
+SLC,Ihc Health Services Inc,Urgent Care / Medical,331 NORTH 440 WEST,Orem,UT,84057,40.314124,-111.691904,1,3,0.807,npi_registry,SLC-f5181862ec47fc57
+SLC,Dental — Orem,Dental,336 W 920 N,Orem,UT,84057,40.309916,-111.69621,2,3,0.807,npi_registry,SLC-5c538b3519c3638f
+SLC,Dental — Orem,Dental,344 W 920 N,Orem,UT,84057,40.317911,-111.694813,1,2,0.807,npi_registry,SLC-f152710be0efb24
+SLC,Jeffrey S. Morrison Inc.,Dental,344 WEST 920 NORTH,Orem,UT,84057,40.319344,-111.687661,1,2,0.807,npi_registry,SLC-b0d7da6fea663ffb
+SLC,"Sleep Utah, Llc",Dental,370 E 800 S STE B,Orem,UT,84097,40.291483,-111.667142,3,5,0.839,npi_registry,SLC-92c94ce31f66a7dc
+SLC,Northpointe Rehab,Urgent Care / Medical,381 E 800 S STE 101,Orem,UT,84097,40.290977,-111.669291,1,3,0.839,npi_registry,SLC-9fef55e85382ccec
+SLC,"Parker Brown Dmd, Pllc",Dental,385 W CENTER ST,Orem,UT,84057,40.32131,-111.692952,2,3,0.807,npi_registry,SLC-b9128f25e2e517e2
+SLC,Alexander B Larsen Dds Pc,Dental,385 W CENTER STR,Orem,UT,84057,40.313685,-111.688122,1,2,0.807,npi_registry,SLC-43c5b9a956138352
+SLC,Dr. Alexander B. Larsen Dds,Dental,385 W. CENTER STREET,Orem,UT,84057,40.306295,-111.691468,1,2,0.807,npi_registry,SLC-3ad69295fa5abcc7
+SLC,Kyle E Farley Dds Pc,Dental,390 W 920 N,Orem,UT,84057,40.316387,-111.701202,2,3,0.807,npi_registry,SLC-c4be9d120c50b8f7
+SLC,Dental — Orem,Dental,390 WEST 920 N,Orem,UT,84057,40.31487,-111.687987,1,2,0.807,npi_registry,SLC-715dadcbc8fcb52f
+SLC,Dental — Orem,Dental,417 N OREM BLVD,Orem,UT,84057,40.31919,-111.700979,1,2,0.807,npi_registry,SLC-87169667fd977a91
+SLC,Canyon Gate Dental Care Llc,Dental,440 W 800 N,Orem,UT,84057,40.306071,-111.690165,2,3,0.807,npi_registry,SLC-fb88450816b5a1bc
+SLC,Restfully,Dental,476 W 800 N,Orem,UT,84057,40.313428,-111.688859,8,13,0.807,npi_registry,SLC-f4fd0d9df1bfc943
+SLC,Emergency Dental Care Orem,Dental,484 W 800 N STE 202,Orem,UT,84057,40.305903,-111.700212,1,2,0.807,npi_registry,SLC-e797bcae96794f55
+SLC,Dental — Orem,Dental,560 SO STATE ST,Orem,UT,84058,40.276647,-111.726053,1,2,0.909,npi_registry,SLC-f29a2b6ef4f7ee49
+SLC,Mall Dental Group,Dental,575 UNIVERSITY PKWY,Orem,UT,84097,40.29155,-111.675645,2,3,0.839,npi_registry,SLC-4d8a6a82c9a83bf7
+SLC,Dental — Orem,Dental,582 E UNIVERSITY PKWY,Orem,UT,84097,40.298645,-111.666035,1,2,0.839,npi_registry,SLC-c21ff13810fce724
+SLC,Dental — Orem,Dental,594 E 800 S,Orem,UT,84097,40.296229,-111.665218,1,2,0.839,npi_registry,SLC-9e976788d62dad36
+SLC,American Current Care Pa,Urgent Care / Medical,601 N 1200 W,Orem,UT,84057,40.30927,-111.695988,1,3,0.807,npi_registry,SLC-35f0ddb144fcb8c5
+SLC,Dental — Orem,Dental,675 E 800 S,Orem,UT,84097,40.299984,-111.673118,2,3,0.839,npi_registry,SLC-9bf4d00d2039ce72
+SLC,Dental — Orem,Dental,75 W 400 N,Orem,UT,84057,40.309073,-111.689281,1,2,0.807,npi_registry,SLC-8535406ccf1c0d36
+SLC,Ihc Health Services Inc,Urgent Care / Medical,750 W 800 N,Orem,UT,84057,40.317599,-111.687753,1,3,0.807,npi_registry,SLC-cbd4104595966039
+SLC,Dental — Orem,Dental,761 S 1030 E,Orem,UT,84097,40.291023,-111.666403,1,2,0.839,npi_registry,SLC-69278d1844e4ea4f
+SLC,Dental — Orem,Dental,800 W UNIVERSITY PKWY MSC 238,Orem,UT,84058,40.282146,-111.726703,1,2,0.909,npi_registry,SLC-b09dbf04e7bc7692
+SLC,Tmj & Sleep Therapy Centre Of Utah,Dental,812 S STATE ST,Orem,UT,84097,40.298449,-111.672901,3,5,0.839,npi_registry,SLC-b93e46d62e5a169e
+SLC,Maughan Dentistry Llc,Dental,819 N 900 W,Orem,UT,84057,40.320258,-111.688368,2,3,0.807,npi_registry,SLC-359cdab73312e702
+SLC,"Family Legacy Dental, Llc",Dental,845 N 100 W,Orem,UT,84057,40.318595,-111.698468,2,3,0.807,npi_registry,SLC-497952e97dc45ecd
+SLC,Family Legacy Dental,Dental,845 N 100 W STE 100,Orem,UT,84057,40.317697,-111.701811,1,2,0.807,npi_registry,SLC-a4922d4e6a05fe13
+SLC,Kyle Bowen Pc,Dental,860 N 980 W,Orem,UT,84057,40.307378,-111.694084,2,3,0.807,npi_registry,SLC-4ff0162b69a3c0ff
+SLC,Dental — Orem,Dental,949 N 940 W,Orem,UT,84057,40.314338,-111.693194,1,2,0.807,npi_registry,SLC-1fdc36d1ababcd70
+SLC,"Den Net, Llc",Dental,10 S 300 E,Provo,UT,84606,40.232298,-111.646913,6,10,0.895,npi_registry,SLC-a86860c245822b67
+SLC,Dental — Provo,Dental,1021 N UNIVERSITY AVE,Provo,UT,84604,40.264434,-111.651582,1,2,0.756,npi_registry,SLC-32ce258130213bf6
+SLC,Ihc Health Services Inc,Urgent Care / Medical,1034 N 500 W,Provo,UT,84604,40.267949,-111.659826,2,4,0.756,npi_registry,SLC-b08e0a34b5fff858
+SLC,Intermountain Healthcare,Urgent Care / Medical,1055 N 300 W,Provo,UT,84604,40.253428,-111.655441,1,3,0.756,npi_registry,SLC-40dee7fd3d6872b9
+SLC,Revere Health Pc,Urgent Care / Medical,1055 N 500 W,Provo,UT,84604,40.264145,-111.652844,1,3,0.756,npi_registry,SLC-6c8ec6356a16b3f9
+SLC,Dental — Provo,Dental,1234 N 900 E,Provo,UT,84604,40.26128,-111.655148,3,5,0.756,npi_registry,SLC-82636fab9ceb9148
+SLC,Ninth East Dental,Dental,1234 N 900 E STE 100,Provo,UT,84604,40.253843,-111.650798,3,5,0.756,npi_registry,SLC-274c8d71b1188df3
+SLC,Dental — Provo,Dental,1275 N UNIVERSITY AVE STE 6,Provo,UT,84604,40.267993,-111.652182,1,2,0.756,npi_registry,SLC-eb01e2666c916878
+SLC,Dental — Provo,Dental,1300 E CENTER ST,Provo,UT,84606,40.227958,-111.652552,1,2,0.895,npi_registry,SLC-55d9ad433aa543c
+SLC,"Steven K. Flick Dmd, Pc",Dental,1355 N UNIVERSITY AVE,Provo,UT,84604,40.259094,-111.656232,6,10,0.756,npi_registry,SLC-13bfe91c77df062
+SLC,Ashman Dental L.L.C.,Dental,1355 N UNIVERSITY AVE STE 300,Provo,UT,84604,40.26282,-111.658943,1,2,0.756,npi_registry,SLC-d507c48e6bf677bc
+SLC,Dental — Provo,Dental,1355 N UNIVERSITY AVE STE 310,Provo,UT,84604,40.254269,-111.660558,2,3,0.756,npi_registry,SLC-b0a2a35518727ece
+SLC,Dr Quinn Schiffman Dds Llc,Dental,1355 N UNIVERSITY AVE STE 320,Provo,UT,84604,40.257094,-111.658423,1,2,0.756,npi_registry,SLC-52f716f6dae06a97
+SLC,Dental — Provo,Dental,1355 N UNIVERSITY AVE.,Provo,UT,84604,40.25671,-111.656368,1,2,0.756,npi_registry,SLC-9a39907b8846f1a2
+SLC,Dental — Provo,Dental,1355 N UNIVERSITY AVE. 330,Provo,UT,84604,40.260596,-111.648494,1,2,0.756,npi_registry,SLC-98db30373c848b6c
+SLC,Dental — Provo,Dental,1355 N. UNIVERSITY AVE.,Provo,UT,84604,40.268202,-111.658702,1,2,0.756,npi_registry,SLC-e374bd6d79606c1c
+SLC,Dental — Provo,Dental,1383 W 1825 N,Provo,UT,84604,40.264562,-111.661181,1,2,0.756,npi_registry,SLC-6de920e808cb5a7f
+SLC,Dental — Provo,Dental,1450 W 820 N,Provo,UT,84601,40.236763,-111.678736,1,2,0.873,npi_registry,SLC-be86024582dd365
+SLC,Dental — Provo,Dental,150 E CENTER ST,Provo,UT,84606,40.230794,-111.649492,1,2,0.895,npi_registry,SLC-bb013e4cc0ad08a7
+SLC,Blue Mountain Family Dental,Dental,1675 N 200 W #8A,Provo,UT,84604,40.264702,-111.649635,1,2,0.756,npi_registry,SLC-e534f949f5b2f11e
+SLC,Dental — Provo,Dental,1675 N FREEDOM BLVD,Provo,UT,84604,40.255406,-111.655755,1,2,0.756,npi_registry,SLC-353b4a1873b80e52
+SLC,Dental — Provo,Dental,1675 N FREEDOM BLVD STE 8A,Provo,UT,84604,40.265129,-111.648383,1,2,0.756,npi_registry,SLC-39ca1aad9c87ad41
+SLC,Dental — Provo,Dental,1675 NORTH 200 WEST,Provo,UT,84604,40.264221,-111.647263,1,2,0.756,npi_registry,SLC-49ffee2a1d6a5c28
+SLC,"Drill Masters, Llc",Dental,168 W 800 N,Provo,UT,84601,40.237827,-111.670263,4,6,0.873,npi_registry,SLC-9d6e051dfbfe2f2
+SLC,Dental — Provo,Dental,215 W 100 N,Provo,UT,84601,40.226943,-111.68073,2,3,0.873,npi_registry,SLC-5ef00de3bd0b99c5
+SLC,Dental — Provo,Dental,2211 E VALLEY VISTA WAY,Provo,UT,84606,40.228747,-111.64211,1,2,0.895,npi_registry,SLC-db836322b5e62c3a
+SLC,Dr. Heath Hendrickson,Dental,2230 N UNIVERSITY PKWY,Provo,UT,84604,40.267006,-111.653875,1,2,0.756,npi_registry,SLC-b5b8d6ed29072585
+SLC,Wisdom Teeth Only,Dental,2230 N UNIVERSITY PKWY STE 8A,Provo,UT,84604,40.263629,-111.656674,2,3,0.756,npi_registry,SLC-6042ae2416e1f349
+SLC,Dental — Provo,Dental,2230 N. UNIVERSITY PARKWAY,Provo,UT,84604,40.255518,-111.656801,1,2,0.756,npi_registry,SLC-88dbec0db8104e81
+SLC,Snowcap Smile Studio Llc,Dental,2230 N. UNIVERSITY PKWY STE 8B,Provo,UT,84604,40.256632,-111.64896,1,2,0.756,npi_registry,SLC-27dd9915304af3a1
+SLC,Provo Orem Family & Cosmetic Dentistry Pllc,Dental,2255 N UNIVERSITY PKWY,Provo,UT,84604,40.257706,-111.657164,1,2,0.756,npi_registry,SLC-821a484698f25bb2
+SLC,Dental — Provo,Dental,2255 N UNIVERSITY PKWY STE 37,Provo,UT,84604,40.260361,-111.648246,1,2,0.756,npi_registry,SLC-142dfde1fd160f56
+SLC,Provo Pdc Pllc,Dental,2255 N UNIVERSITY PKWY STE 39,Provo,UT,84604,40.265486,-111.659985,1,2,0.756,npi_registry,SLC-2b5a11681a43b8f6
+SLC,East Mountain Dental Llc,Dental,2335 S STATE ST,Provo,UT,84606,40.242215,-111.639706,2,3,0.895,npi_registry,SLC-ce603a318b6ee4a
+SLC,Dental — Provo,Dental,247 W 2230 N,Provo,UT,84604,40.265443,-111.649022,2,3,0.756,npi_registry,SLC-ba5b534c06ab6e1d
+SLC,Adc Provo Llc,Dental,247 W 2230 N STE 101,Provo,UT,84604,40.256974,-111.660554,2,3,0.756,npi_registry,SLC-634bc251232b7879
+SLC,Dental — Provo,Dental,2476 N UNIVERSITY PKWY,Provo,UT,84604,40.258159,-111.647874,4,6,0.756,npi_registry,SLC-250bebb38d4647a7
+SLC,Dental — Provo,Dental,2476 N UNIVERSITY PKWY STE 101,Provo,UT,84604,40.26737,-111.658183,1,2,0.756,npi_registry,SLC-eb1dafb56a886fb8
+SLC,Dental — Provo,Dental,2476 N UNIVERSITY PKY #102,Provo,UT,84604,40.255415,-111.657476,1,2,0.756,npi_registry,SLC-790d90a69faee8df
+SLC,Pdc Provo Llc,Dental,2520 N UNIV AVE,Provo,UT,84604,40.255817,-111.662363,1,2,0.756,npi_registry,SLC-f45fb1cdb65ef81e
+SLC,Dental — Provo,Dental,2520 N UNIVERSITY AVE,Provo,UT,84604,40.262162,-111.659343,1,2,0.756,npi_registry,SLC-c24ecdb807c1024c
+SLC,"Juan C. Chavez, D.M.D., P.L.L.C",Dental,2520 N UNIVERSITY AVE STE 101,Provo,UT,84604,40.266703,-111.659778,2,3,0.756,npi_registry,SLC-b1cbc877635c96fb
+SLC,Dental — Provo,Dental,275 N 500 W,Provo,UT,84601,40.234413,-111.683446,2,3,0.873,npi_registry,SLC-256bdc1dacf39cbf
+SLC,"Mountainlands Community Health Center, Inc.",Dental,299 E 900 S STE 101,Provo,UT,84606,40.229766,-111.64432,2,3,0.895,npi_registry,SLC-b9aeb4a7651f2080
+SLC,Utah Valley Specialty Hospital Inc,Urgent Care / Medical,306 RIVER BEND LN,Provo,UT,84604,40.25915,-111.649879,1,3,0.756,npi_registry,SLC-1bc66bdacc10e7c1
+SLC,Riverside Medical Center Llc,Urgent Care / Medical,3152 N UNIVERSITY AVE STE 100,Provo,UT,84604,40.252893,-111.65938,1,3,0.756,npi_registry,SLC-b912066042c81f67
+SLC,Evan L Perry Dds Pc,Dental,320 RIVER PARK DR,Provo,UT,84604,40.261269,-111.648566,2,3,0.756,npi_registry,SLC-661057c4734fc692
+SLC,Dental — Provo,Dental,320 RIVER PARK DR STE 225,Provo,UT,84604,40.268288,-111.658429,1,2,0.756,npi_registry,SLC-907326cfe48a7b23
+SLC,Neural Effects,Urgent Care / Medical,320 RIVER PARK DR STE 255,Provo,UT,84604,40.264838,-111.650924,1,3,0.756,npi_registry,SLC-1b9b7903cb1d4c00
+SLC,"Robert L. Hamblin, D.D.S.",Dental,3200 N CANYON RD STE F,Provo,UT,84604,40.256205,-111.662884,1,2,0.756,npi_registry,SLC-c1b5b8d939f6c7b9
+SLC,Atlas Epigenetics,Urgent Care / Medical,3311 N UNIVERSITY AVE STE 150,Provo,UT,84604,40.254924,-111.660591,1,3,0.756,npi_registry,SLC-5d11af28663bf4de
+SLC,Dental — Provo,Dental,3311 N. UNIVERSITY AVE,Provo,UT,84604,40.252827,-111.652816,1,2,0.756,npi_registry,SLC-c8c9a682a42045ed
+SLC,Dental — Provo,Dental,3330 N UNIVERSITY AVE,Provo,UT,84604,40.266362,-111.657408,1,2,0.756,npi_registry,SLC-af176ab83328b7de
+SLC,Jay D Scott Dds Pc,Dental,3330 N UNIVERSITY AVE STE A,Provo,UT,84604,40.262836,-111.66103,2,3,0.756,npi_registry,SLC-b26cacf13dc4b38d
+SLC,Dental — Provo,Dental,3330 N. UNIVERSITY AVE. STE A,Provo,UT,84604,40.256879,-111.654695,1,2,0.756,npi_registry,SLC-6a4b17cfffe23bc5
+SLC,Dental — Provo,Dental,3575 N 100 E STE 200,Provo,UT,84604,40.262831,-111.654798,2,3,0.756,npi_registry,SLC-c204be4320f146f3
+SLC,Dental — Provo,Dental,3610 N UNIVERSITY AVE,Provo,UT,84604,40.266907,-111.661676,2,3,0.756,npi_registry,SLC-1fdf3b2e59276a8
+SLC,Jeffrey L Trapnell Dds Pllc,Dental,3610 N UNIVERSITY AVE STE 175,Provo,UT,84604,40.253572,-111.653223,1,2,0.756,npi_registry,SLC-351281217d017514
+SLC,Dental — Provo,Dental,3610 N UNIVERSITY AVE STE 200,Provo,UT,84604,40.253229,-111.647668,1,2,0.756,npi_registry,SLC-34898ce4bfabf6a5
+SLC,Dental — Provo,Dental,3651 N 100 E STE 175,Provo,UT,84604,40.266921,-111.662477,1,2,0.756,npi_registry,SLC-af5782053744765b
+SLC,Jones Dental,Dental,3651 N 100 E STE 200,Provo,UT,84604,40.256594,-111.657966,2,3,0.756,npi_registry,SLC-9b6fb9fc10c9d4d2
+SLC,Dental — Provo,Dental,3685 N 100 E,Provo,UT,84604,40.255399,-111.647533,1,2,0.756,npi_registry,SLC-8fa67d44a6819579
+SLC,Canyon River Dental,Dental,3707 N CANYON RD,Provo,UT,84604,40.253117,-111.657809,3,5,0.756,npi_registry,SLC-9f741a754a2d17cd
+SLC,Canyon Road Dental Pllc,Dental,3707 N CANYON RD STE 2A,Provo,UT,84604,40.263706,-111.659025,2,3,0.756,npi_registry,SLC-571b9c5bc369d80
+SLC,Ihc Health Services Inc,Urgent Care / Medical,395 W COUGAR BLVD STE 205,Provo,UT,84604,40.260939,-111.655652,1,3,0.756,npi_registry,SLC-92856e2eb6901950
+SLC,Dental — Provo,Dental,509 E 4190 N,Provo,UT,84604,40.255005,-111.659439,1,2,0.756,npi_registry,SLC-a66600ca8e811a4
+SLC,"Mountainlands Community Health Center, Inc",Dental,589 S STATE ST,Provo,UT,84606,40.232163,-111.637909,2,3,0.895,npi_registry,SLC-f65f7c1ce3863762
+SLC,Dental — Provo,Dental,589 SOUTH STATE STREET,Provo,UT,84606,40.24198,-111.641286,1,2,0.895,npi_registry,SLC-25ffa1d2ecd0c9d1
+SLC,Ihc Health Services Inc,Urgent Care / Medical,750 W 200 N,Provo,UT,84601,40.230446,-111.683179,1,3,0.873,npi_registry,SLC-1e2df66550c82bb2
+SLC,Wise Choice Dentistry Inc.,Dental,777 N 500 W,Provo,UT,84601,40.230817,-111.671502,9,14,0.873,npi_registry,SLC-b2c3e7e0e77281b4
+SLC,Dental — Provo,Dental,777 N 500 W # 201,Provo,UT,84601,40.227683,-111.674568,3,5,0.873,npi_registry,SLC-21223571d6985877
+SLC,Dental — Provo,Dental,777 N 500 W STE 101A,Provo,UT,84601,40.227379,-111.676148,2,3,0.873,npi_registry,SLC-7a228d8585216446
+SLC,Provo Premier Dental Group Pllc,Dental,777 N 500 W STE 204,Provo,UT,84601,40.226044,-111.676786,1,2,0.873,npi_registry,SLC-1cc7982b415cc2e0
+SLC,Dental — Provo,Dental,777 N. 500 W.,Provo,UT,84601,40.226591,-111.680119,1,2,0.873,npi_registry,SLC-2c1040e3ed327538
+SLC,Grandpa'S Dental Inc.,Dental,777 NORTH 500 WEST,Provo,UT,84601,40.229287,-111.66872,1,2,0.873,npi_registry,SLC-b9460fd8db18d7a8
+SLC,Msg Dental Llc,Dental,835 N 700 E,Provo,UT,84606,40.240082,-111.648318,3,5,0.895,npi_registry,SLC-7ef4fe5914a5999c
+SLC,Dental — Provo,Dental,835 N 700 E STE 2,Provo,UT,84606,40.228872,-111.640968,1,2,0.895,npi_registry,SLC-558ab42493cdab44
+SLC,Dental — Provo,Dental,85 N 500 W,Provo,UT,84601,40.235814,-111.669598,1,2,0.873,npi_registry,SLC-472ea265269ed8a
+SLC,Dental — Provo,Dental,85 W 500 N,Provo,UT,84601,40.229867,-111.676298,1,2,0.873,npi_registry,SLC-4df9ea645c0d5ba
+SLC,Dental — Provo,Dental,86 N UNIVERSITY AVE STE 280,Provo,UT,84601,40.224471,-111.673505,1,2,0.873,npi_registry,SLC-8b526b379bc6f971
+SLC,Quantum Provider Solutions Llc,Urgent Care / Medical,10 W BROADWAY FL 7,Salt Lake City,UT,84101,40.753375,-111.903614,1,3,0.927,npi_registry,SLC-c4ffac78474d43f9
+SLC,Dental — Salt Lake City,Dental,100 N MARIO CAPECCHI DR,Salt Lake City,UT,84113,40.764512,-111.841087,1,2,0.929,npi_registry,SLC-b68c699a4639af8b
+SLC,Dental — Salt Lake City,Dental,1011 N CATHERINE ST,Salt Lake City,UT,84116,40.784089,-111.923859,1,2,0.929,npi_registry,SLC-a961978d28e31261
+SLC,Dental — Salt Lake City,Dental,1028 E 2100 S STE 3,Salt Lake City,UT,84106,40.704841,-111.859498,1,2,0.909,npi_registry,SLC-a2f9acb934e1c1e6
+SLC,Aaron S. Goldberg Dds Pc,Dental,1050 E 3300 S STE 103,Salt Lake City,UT,84106,40.701752,-111.856214,1,2,0.909,npi_registry,SLC-aa138f68f687dda5
+SLC,Dental — Salt Lake City,Dental,1060 E 100 S,Salt Lake City,UT,84102,40.756059,-111.862001,1,2,0.884,npi_registry,SLC-e734d36b882384fd
+SLC,Premise Health Of Utah Medical Pc,Urgent Care / Medical,111 S MAIN ST,Salt Lake City,UT,84111,40.747245,-111.880063,1,3,0.922,npi_registry,SLC-ebcd8648aed8bcef
+SLC,University Of Utah,Urgent Care / Medical,1138 E WILMINGTON AVE,Salt Lake City,UT,84106,40.705234,-111.861952,1,3,0.909,npi_registry,SLC-b2d4ff09a21bd0a1
+SLC,Dental — Salt Lake City,Dental,1230 S REDWOOD RD,Salt Lake City,UT,84104,40.75412,-111.932418,1,2,0.922,npi_registry,SLC-aedcfb2ffa65ead5
+SLC,"Gammawest Brachytherapy, Llc",Urgent Care / Medical,1250 E 3900 S # B-10,Salt Lake City,UT,84124,40.672288,-111.810502,1,3,0.882,npi_registry,SLC-6dfe9ea97528c7da
+SLC,Welscare Llc,Urgent Care / Medical,1250 E 3900 S STE 440,Salt Lake City,UT,84124,40.671537,-111.816771,2,4,0.882,npi_registry,SLC-caf07a8c17f8f088
+SLC,Ft. Union Dental Management,Dental,1275 E. FORT UNION BLVD.,Salt Lake City,UT,84047,40.615989,-111.884082,1,2,0.938,npi_registry,SLC-4f70057a9bc625d5
+SLC,University Of Utah,Urgent Care / Medical,1280 E STRINGHAM AVE,Salt Lake City,UT,84106,40.706458,-111.851303,1,3,0.909,npi_registry,SLC-3163d67bc9376231
+SLC,Dental — Salt Lake City,Dental,1343 FORT UNION BLVD,Salt Lake City,UT,84121,40.615553,-111.780735,1,2,0.882,npi_registry,SLC-483a746c5dd87bd9
+SLC,Dr Christopher K Giauque Dds Pc,Dental,1345 E 3900 S,Salt Lake City,UT,84124,40.684708,-111.807712,4,6,0.882,npi_registry,SLC-e4c9304705e9347e
+SLC,Dental — Salt Lake City,Dental,1345 E 3900 S STE 210,Salt Lake City,UT,84124,40.683474,-111.814169,1,2,0.882,npi_registry,SLC-ea11a482d6f723b7
+SLC,Dental — Salt Lake City,Dental,1345 E FORT UNION BLVD,Salt Lake City,UT,84121,40.630037,-111.779687,1,2,0.882,npi_registry,SLC-62a2e809e8495844
+SLC,Dental — Salt Lake City,Dental,1355 S FOOTHILL DR,Salt Lake City,UT,84108,40.737082,-111.832191,1,2,0.904,npi_registry,SLC-eb9a284741f1e55a
+SLC,Dental — Salt Lake City,Dental,1356 S 2100 E,Salt Lake City,UT,84108,40.740902,-111.821196,1,2,0.904,npi_registry,SLC-b04d8d3eb4b251be
+SLC,Dental — Salt Lake City,Dental,1356 SOUTH 2100 EAST,Salt Lake City,UT,84108,40.740284,-111.826946,1,2,0.904,npi_registry,SLC-432a4fb83fc93fc0
+SLC,"Community Health Centers, Inc.",Dental,1365 W 1000 N,Salt Lake City,UT,84116,40.788911,-111.931293,2,3,0.929,npi_registry,SLC-2774dbae939460b
+SLC,All Valley Dental,Dental,1377 E 3900 S,Salt Lake City,UT,84124,40.670161,-111.811657,2,3,0.882,npi_registry,SLC-b9df8e87e8301bd
+SLC,39Th Street Dental,Dental,1377 E 3900 S STE 101,Salt Lake City,UT,84124,40.67296,-111.816244,1,2,0.882,npi_registry,SLC-40977134e3f5604c
+SLC,Dental — Salt Lake City,Dental,1377 E 3900 S STE 202,Salt Lake City,UT,84124,40.674967,-111.807207,1,2,0.882,npi_registry,SLC-41c38a4fdb29e9db
+SLC,Dental — Salt Lake City,Dental,1377 E 3900 SO,Salt Lake City,UT,84124,40.677051,-111.81206,1,2,0.882,npi_registry,SLC-b5f5fe5df7f4d28d
+SLC,All Valley Dental,Dental,1377 E. 3900 S. STE. 101,Salt Lake City,UT,84124,40.673542,-111.81713,1,2,0.882,npi_registry,SLC-d936b8cf64ce04c7
+SLC,"Finding Home Healthcare, Inc.",Urgent Care / Medical,1385 W 2200 S STE 201,Salt Lake City,UT,84119,40.683751,-111.996411,1,3,0.888,npi_registry,SLC-3b7e02ec144c8acf
+SLC,"Community Health Centers, Inc.",Dental,1388 S NAVAJO ST,Salt Lake City,UT,84104,40.757289,-111.920126,1,2,0.922,npi_registry,SLC-96cd5c4cf6568d3b
+SLC,Dental — Salt Lake City,Dental,1400 FOOTHILL DR,Salt Lake City,UT,84108,40.736683,-111.818877,1,2,0.904,npi_registry,SLC-5c166af5d40062e2
+SLC,Dental — Salt Lake City,Dental,1400 S FOOTHILL DR STE 36,Salt Lake City,UT,84108,40.73395,-111.827564,2,3,0.904,npi_registry,SLC-f559769e49ad316
+SLC,Dental — Salt Lake City,Dental,1458 HOLLYWOOD AVE,Salt Lake City,UT,84105,40.744935,-111.861458,1,2,0.913,npi_registry,SLC-ad783428e102c986
+SLC,Dental — Salt Lake City,Dental,15 WEST SOUTH TEMPLE,Salt Lake City,UT,84101,40.754997,-111.904066,1,2,0.927,npi_registry,SLC-a7698147b6105f87
+SLC,Utah Aids Foundation,Urgent Care / Medical,150 S 1000 E,Salt Lake City,UT,84102,40.767712,-111.863331,1,3,0.884,npi_registry,SLC-b2454f108440360f
+SLC,Care Special Needs Dental Llc,Dental,151 E 5600 S STE 104,Salt Lake City,UT,84107,40.662841,-111.892881,1,2,0.915,npi_registry,SLC-7f2c77ba0d2557aa
+SLC,"A New Direction Recovery And Wellness, Llc",Urgent Care / Medical,1516 S 1100 E,Salt Lake City,UT,84105,40.730003,-111.863922,1,3,0.913,npi_registry,SLC-60d89e5984c1593b
+SLC,University Of Utah,Urgent Care / Medical,1525 W 2100 S,Salt Lake City,UT,84119,40.688661,-112.004915,1,3,0.888,npi_registry,SLC-f6c7b212aa548d3c
+SLC,Dental — Salt Lake City,Dental,1548 E 4500 S STE 104,Salt Lake City,UT,84117,40.65057,-111.828267,1,2,0.913,npi_registry,SLC-52bc1c844a68bc2
+SLC,Premier Wound Solutions Ut Llc,Urgent Care / Medical,159 W BROADWAY STE 200,Salt Lake City,UT,84101,40.752927,-111.899253,1,3,0.927,npi_registry,SLC-7df8c5b37d4b9880
+SLC,Dental — Salt Lake City,Dental,160 S 1000 E,Salt Lake City,UT,84102,40.761241,-111.861877,2,3,0.884,npi_registry,SLC-bf0abd21682908ba
+SLC,Dental — Salt Lake City,Dental,160 S 1000 E STE 230,Salt Lake City,UT,84102,40.758463,-111.859942,1,2,0.884,npi_registry,SLC-34d4cab89e8d2c0
+SLC,Daud Dme Ltd Llc,Urgent Care / Medical,1669 N MORTON DR,Salt Lake City,UT,84116,40.793595,-111.929153,1,3,0.929,npi_registry,SLC-ee3ef7a3d39815a5
+SLC,Dental — Salt Lake City,Dental,168 N 1950 W,Salt Lake City,UT,84116,40.789239,-111.931122,1,2,0.929,npi_registry,SLC-db850c28ba6bc870
+SLC,American Current Care P.A.,Urgent Care / Medical,1735 SOUTH REDWOOD ROAD,Salt Lake City,UT,84104,40.751669,-111.928503,1,3,0.922,npi_registry,SLC-b788c56a7cfcb483
+SLC,Dental — Salt Lake City,Dental,1758 W 4805 S,Salt Lake City,UT,84118,40.656268,-112.005658,1,2,0.924,npi_registry,SLC-bcab11de380e1d78
+SLC,Dental — Salt Lake City,Dental,1770 FORT UNION BLVD,Salt Lake City,UT,84121,40.618862,-111.780384,1,2,0.882,npi_registry,SLC-f21180ba522744df
+SLC,Dental — Salt Lake City,Dental,1871 S 1300 E UNIT 104,Salt Lake City,UT,84105,40.736377,-111.853686,1,2,0.913,npi_registry,SLC-43151033e99a2178
+SLC,"Jerry B. Black, Dds, Pc",Dental,1925 E 5600 S,Salt Lake City,UT,84121,40.620338,-111.779777,3,5,0.882,npi_registry,SLC-19b549a5fa0c98b6
+SLC,Firstmed East Llc,Urgent Care / Medical,1950 E 7000 S,Salt Lake City,UT,84121,40.615932,-111.780685,1,3,0.882,npi_registry,SLC-f80b7e597e784c5c
+SLC,"G. George Pearson, Dmd & Craig B. Theurer, Dds, P.C.",Dental,1955 S 1300 E,Salt Lake City,UT,84105,40.738948,-111.865364,1,2,0.913,npi_registry,SLC-df809027606042e4
+SLC,Dental — Salt Lake City,Dental,1955 S 1300 E STE 1,Salt Lake City,UT,84105,40.735306,-111.851735,1,2,0.913,npi_registry,SLC-cdb252b842cd7035
+SLC,Dental — Salt Lake City,Dental,1955 S 1300 E STE L2,Salt Lake City,UT,84105,40.732654,-111.858217,1,2,0.913,npi_registry,SLC-c3276a0b67bbcb55
+SLC,Dental — Salt Lake City,Dental,1963 E 2700 S,Salt Lake City,UT,84106,40.704011,-111.847561,2,3,0.909,npi_registry,SLC-610dfdbf4eeb03a6
+SLC,Dental — Salt Lake City,Dental,1963 S 1200 E,Salt Lake City,UT,84105,40.729845,-111.853105,1,2,0.913,npi_registry,SLC-378799f6573c19ea
+SLC,Dental — Salt Lake City,Dental,1963 S 1200 E STE 103,Salt Lake City,UT,84105,40.743474,-111.856654,1,2,0.913,npi_registry,SLC-c5020cb29dfd936a
+SLC,Dental — Salt Lake City,Dental,1C142 UNIVERSITY MEDICAL CTR,Salt Lake City,UT,84132,40.773493,-111.839959,1,2,0.929,npi_registry,SLC-8ef438723d337f85
+SLC,3G Family Dentistry,Dental,2000 S 1300 E,Salt Lake City,UT,84105,40.73647,-111.856047,1,2,0.913,npi_registry,SLC-77a7b8315e38933
+SLC,Dental — Salt Lake City,Dental,2015 S 1300 E,Salt Lake City,UT,84105,40.730108,-111.854025,1,2,0.913,npi_registry,SLC-a82b9c43f92013a
+SLC,Dental — Salt Lake City,Dental,2025 SOUTH 1300 EAST,Salt Lake City,UT,84105,40.743016,-111.865885,1,2,0.913,npi_registry,SLC-31b9ef73ac69ad46
+SLC,Dr Herald R Clark,Dental,2036 S 1300 E,Salt Lake City,UT,84105,40.735093,-111.862674,1,2,0.913,npi_registry,SLC-c619a30ba25fece6
+SLC,American Current Care P.A.,Urgent Care / Medical,204 S WILLEY WAY STE 101,Salt Lake City,UT,84104,40.748527,-111.92702,1,3,0.922,npi_registry,SLC-eb96eb3366a426b6
+SLC,Dental — Salt Lake City,Dental,2040 E 4800 S,Salt Lake City,UT,84117,40.651443,-111.841359,1,2,0.913,npi_registry,SLC-2d3f731f3024b60d
+SLC,Dental — Salt Lake City,Dental,2040 MURRAY HOLLADAY RD,Salt Lake City,UT,84117,40.662059,-111.832555,1,2,0.913,npi_registry,SLC-5beafee7c7dc98f5
+SLC,Adam Mclachlan Dds Pc,Dental,2043 E 2700 S,Salt Lake City,UT,84109,40.706713,-111.810771,1,2,0.931,npi_registry,SLC-394f88ef52cd56fa
+SLC,Dental — Salt Lake City,Dental,2100 SOUTH 2100 EAST,Salt Lake City,UT,84109,40.709002,-111.81652,1,2,0.931,npi_registry,SLC-8bf24b68b86b5070
+SLC,Dental — Salt Lake City,Dental,211 S 700 E,Salt Lake City,UT,84102,40.755834,-111.857017,2,3,0.884,npi_registry,SLC-e79e4c99615f899c
+SLC,Dental — Salt Lake City,Dental,2114 FORT UNION BLVD,Salt Lake City,UT,84121,40.629737,-111.772537,1,2,0.882,npi_registry,SLC-9b5610450c8be165
+SLC,Dental — Salt Lake City,Dental,2114 S HIGHLAND DR,Salt Lake City,UT,84106,40.707218,-111.848144,2,3,0.909,npi_registry,SLC-d45c338beebb6475
+SLC,Dental — Salt Lake City,Dental,2120 E 3900 S,Salt Lake City,UT,84124,40.681188,-111.814183,1,2,0.882,npi_registry,SLC-8bca6e694c6803c
+SLC,Dental — Salt Lake City,Dental,2120 S 700 E,Salt Lake City,UT,84106,40.708931,-111.852956,1,2,0.909,npi_registry,SLC-8e68400513ea26c
+SLC,Dental — Salt Lake City,Dental,2120 S 700 E STE I,Salt Lake City,UT,84106,40.699957,-111.856581,1,2,0.909,npi_registry,SLC-eecc7419d5fb9d72
+SLC,Dental — Salt Lake City,Dental,215 S 1000 E,Salt Lake City,UT,84102,40.763625,-111.858593,1,2,0.884,npi_registry,SLC-d58571f30154e4f
+SLC,Dental — Salt Lake City,Dental,215 SOUTH 10TH EAST,Salt Lake City,UT,84102,40.76,-111.860222,1,2,0.884,npi_registry,SLC-80f4286422c84476
+SLC,Clark Dental Clark,Dental,2180 E 4500 S,Salt Lake City,UT,84117,40.661696,-111.83422,1,2,0.913,npi_registry,SLC-39a0c01b67083ab6
+SLC,Dental — Salt Lake City,Dental,2180 E 4500 S STE 250,Salt Lake City,UT,84117,40.657893,-111.840859,1,2,0.913,npi_registry,SLC-bb03e3dafea7f7d0
+SLC,Charles C Wall Dds,Dental,2200 EAST 4500 SOUTH,Salt Lake City,UT,84117,40.648599,-111.839362,1,2,0.913,npi_registry,SLC-c9b3b0223d7141cd
+SLC,Saphire Provider Solutions Llc,Urgent Care / Medical,222 S MAIN ST FL 5,Salt Lake City,UT,84101,40.753892,-111.893885,2,4,0.927,npi_registry,SLC-a4ce0f45c77d1a88
+SLC,Dental — Salt Lake City,Dental,223 S 700 E,Salt Lake City,UT,84102,40.762103,-111.859354,2,3,0.884,npi_registry,SLC-e557ea6126cb9c2a
+SLC,All On X Studio Pllc,Dental,223 S 700 E STE 4,Salt Lake City,UT,84102,40.767987,-111.868208,3,5,0.884,npi_registry,SLC-2f1c6e7b291f203f
+SLC,Dental — Salt Lake City,Dental,2248 LANEY AVE,Salt Lake City,UT,84117,40.655202,-111.827302,1,2,0.913,npi_registry,SLC-21137ea6cfe2765c
+SLC,Dental — Salt Lake City,Dental,2250 E MURRAY-HOLLADAY RD.,Salt Lake City,UT,84117,40.647447,-111.837089,1,2,0.913,npi_registry,SLC-99d779f1416a6aa2
+SLC,Dental — Salt Lake City,Dental,2560 E 3300 S,Salt Lake City,UT,84109,40.701399,-111.820347,1,2,0.931,npi_registry,SLC-f24325e828570fbf
+SLC,Big Smiles Utah P.C.,Dental,2825 E COTTONWOOD PKWY,Salt Lake City,UT,84121,40.626571,-111.772783,1,2,0.882,npi_registry,SLC-3ece85dd17a4b8c2
+SLC,Dental — Salt Lake City,Dental,2852 W 4700 S,Salt Lake City,UT,84118,40.652328,-112.001802,2,3,0.924,npi_registry,SLC-83ee3fb809d98857
+SLC,Dental — Salt Lake City,Dental,2854 W 4700 S,Salt Lake City,UT,84118,40.650601,-112.010001,2,3,0.924,npi_registry,SLC-b91518ac5a289fde
+SLC,Dental — Salt Lake City,Dental,2936 HIGHLAND DR,Salt Lake City,UT,84106,40.697899,-111.852338,1,2,0.909,npi_registry,SLC-d96ef4cc4ecf61fe
+SLC,University Health Care,Urgent Care / Medical,30 N 1900 E # 3R210,Salt Lake City,UT,84132,40.769366,-111.840785,1,3,0.929,npi_registry,SLC-978471af8e676c20
+SLC,Urgent Care / Medical — Salt Lake City,Urgent Care / Medical,30 N MARIO CAPECCHI DR RM 4S200,Salt Lake City,UT,84112,40.762536,-111.838726,1,3,0.936,npi_registry,SLC-a0d2b672d840672c
+SLC,Dental — Salt Lake City,Dental,3001 S RICHMOND ST UNIT A,Salt Lake City,UT,84106,40.704323,-111.850297,1,2,0.909,npi_registry,SLC-8a88466e009686e3
+SLC,Dental — Salt Lake City,Dental,3165 W 4700 S,Salt Lake City,UT,84118,40.651676,-112.009179,1,2,0.924,npi_registry,SLC-600c14a54b14e8b9
+SLC,Dental — Salt Lake City,Dental,3191 VALLEY ST,Salt Lake City,UT,84109,40.71004,-111.812374,1,2,0.931,npi_registry,SLC-a7d668bd31152f24
+SLC,Dental — Salt Lake City,Dental,3195 S MAIN ST STE 200,Salt Lake City,UT,84115,40.7167,-111.88814,1,2,0.938,npi_registry,SLC-111c6aef3d3095d7
+SLC,Ihc Health Services Inc,Urgent Care / Medical,324 10TH AVE,Salt Lake City,UT,84103,40.779065,-111.866955,2,4,0.929,npi_registry,SLC-1f1cb3469c31590e
+SLC,Ihc Health Services Inc,Urgent Care / Medical,325 8TH AVE,Salt Lake City,UT,84143,40.791993,-111.899691,1,3,0.936,npi_registry,SLC-d514a20913ca29aa
+SLC,Ihc Health Services Inc.,Urgent Care / Medical,333 S 900 E,Salt Lake City,UT,84102,40.766017,-111.861473,1,3,0.884,npi_registry,SLC-9ef99c01bd6722ee
+SLC,Dental — Salt Lake City,Dental,3640 SOUTH HIGHLAND DR.,Salt Lake City,UT,84106,40.708839,-111.855029,1,2,0.909,npi_registry,SLC-581d3ba4d2989dcf
+SLC,Dental — Salt Lake City,Dental,3643 S HIGHLAND DR,Salt Lake City,UT,84106,40.711195,-111.862193,1,2,0.909,npi_registry,SLC-eb406aa95a663ce7
+SLC,Life Elevated Family Medicine & Counseling Llc,Urgent Care / Medical,3686 W. 2100 S.,Salt Lake City,UT,84120,40.69114,-112.001425,1,3,0.87,npi_registry,SLC-694aee189e5abc86
+SLC,Dr Timothy Ferre Dds,Dental,3690 E FORT UNION BLVD,Salt Lake City,UT,84121,40.625742,-111.784998,1,2,0.882,npi_registry,SLC-d7a9c851f0d78748
+SLC,Ihc Health Services,Urgent Care / Medical,370 9TH AVE,Salt Lake City,UT,84103,40.771789,-111.868207,1,3,0.929,npi_registry,SLC-c76a46dffd0e01e6
+SLC,Dental — Salt Lake City,Dental,370 E SOUTH TEMPLE,Salt Lake City,UT,84111,40.748189,-111.876495,2,3,0.922,npi_registry,SLC-19831b9665d0081b
+SLC,Dental — Salt Lake City,Dental,3920 S 1100 E STE 270,Salt Lake City,UT,84124,40.684748,-111.821007,1,2,0.882,npi_registry,SLC-af398dbadb02fe3
+SLC,"Us Careways-Slc, Pllc",Urgent Care / Medical,3920 WEST TERMINAL DRIVE,Salt Lake City,UT,84122,40.675473,-111.904732,1,3,0.938,npi_registry,SLC-8c7758d9f9963ff1
+SLC,Dental — Salt Lake City,Dental,3950 S 2300 E,Salt Lake City,UT,84124,40.670815,-111.815537,1,2,0.882,npi_registry,SLC-a4733a0238a37589
+SLC,Dental — Salt Lake City,Dental,3950 S 700 E,Salt Lake City,UT,84107,40.664549,-111.887523,1,2,0.915,npi_registry,SLC-91c6e3790652f7f0
+SLC,"Creekside Family Dental, P.C.",Dental,4020 S 700 E STE 1,Salt Lake City,UT,84107,40.649307,-111.888273,1,2,0.915,npi_registry,SLC-2433f63500afc4b6
+SLC,Dental — Salt Lake City,Dental,4020 S 700 E STE 4,Salt Lake City,UT,84107,40.650592,-111.88247,1,2,0.915,npi_registry,SLC-62c36b25d05ab3e5
+SLC,Dental — Salt Lake City,Dental,4046 HIGHLAND DR,Salt Lake City,UT,84124,40.669518,-111.816522,1,2,0.882,npi_registry,SLC-ed6d17fc232f3236
+SLC,Dental — Salt Lake City,Dental,4046 S HIGHLAND DR,Salt Lake City,UT,84124,40.685161,-111.818758,1,2,0.882,npi_registry,SLC-63a885573dfd42f7
+SLC,"Rm Med Ut, Llc",Urgent Care / Medical,4088 W 1820 S,Salt Lake City,UT,84104,40.742199,-111.923058,1,3,0.922,npi_registry,SLC-2f83e831c5634504
+SLC,Dental — Salt Lake City,Dental,4110 HIGHLAND DR,Salt Lake City,UT,84124,40.675908,-111.809267,2,3,0.882,npi_registry,SLC-7447eedd787a3703
+SLC,Dental — Salt Lake City,Dental,4110 S HIGHLAND DR,Salt Lake City,UT,84124,40.68503,-111.815436,1,2,0.882,npi_registry,SLC-739ee0f27314cc1e
+SLC,Dental — Salt Lake City,Dental,4190 S HIGHLAND DR,Salt Lake City,UT,84124,40.671991,-111.812771,2,3,0.882,npi_registry,SLC-94cb916578f2e9d6
+SLC,Dental — Salt Lake City,Dental,420 E SOUTH TEMPLE,Salt Lake City,UT,84111,40.761067,-111.886892,1,2,0.922,npi_registry,SLC-ec6b0980ffe656f5
+SLC,"Genesis Dental Of Salt Lake, Llc",Dental,420 E SOUTH TEMPLE STE 220,Salt Lake City,UT,84111,40.749772,-111.881444,1,2,0.922,npi_registry,SLC-11a876ff28d63926
+SLC,Dental — Salt Lake City,Dental,420 E SOUTH TEMPLE STE 410,Salt Lake City,UT,84111,40.74848,-111.878925,1,2,0.922,npi_registry,SLC-9de8608f9fbdab11
+SLC,Dental — Salt Lake City,Dental,4370 S REDWOOD RD,Salt Lake City,UT,84123,40.661925,-111.911688,2,3,0.929,npi_registry,SLC-31480615e8aa6288
+SLC,Ihc Health Services Inc.,Urgent Care / Medical,440 D ST,Salt Lake City,UT,84103,40.780531,-111.88054,2,4,0.929,npi_registry,SLC-a360fb246ef41206
+SLC,Dental — Salt Lake City,Dental,440 W 200 S STE 275,Salt Lake City,UT,84101,40.753867,-111.901812,1,2,0.927,npi_registry,SLC-520fb72d7099cef8
+SLC,"Utah Carenow Urgent Care, Llc",Urgent Care / Medical,441 S REDWOOD RD,Salt Lake City,UT,84104,40.748371,-111.924128,2,4,0.922,npi_registry,SLC-c9a1c5a9c3406b49
+SLC,Dental — Salt Lake City,Dental,445 E 4500 S,Salt Lake City,UT,84107,40.664348,-111.89247,1,2,0.915,npi_registry,SLC-b8c01ec17e164260
+SLC,All Smiles Family Dentistry Inc,Dental,445 E 4500 S STE 150,Salt Lake City,UT,84107,40.661335,-111.898261,1,2,0.915,npi_registry,SLC-95d1651d7c19bf0f
+SLC,Valley Mental Health Incorporated,Urgent Care / Medical,4460 S HIGHLAND DR,Salt Lake City,UT,84124,40.670887,-111.815203,1,3,0.882,npi_registry,SLC-dc230cf963e487bb
+SLC,Four Seasons Dental Llc,Dental,4465 S 900 E,Salt Lake City,UT,84124,40.67638,-111.82039,1,2,0.882,npi_registry,SLC-898c43e91cb78d7a
+SLC,Mountain Mental Health Llc,Urgent Care / Medical,4516 S 700 E STE 370,Salt Lake City,UT,84107,40.658097,-111.897031,1,3,0.915,npi_registry,SLC-ec11f0e6351ccd93
+SLC,Dental — Salt Lake City,Dental,4546 S ATHERTON DR STE 201,Salt Lake City,UT,84123,40.666468,-111.917854,1,2,0.929,npi_registry,SLC-bb31584eb739da97
+SLC,"Ihc Health Services, Inc",Urgent Care / Medical,4646 LAKE PARK BLVD,Salt Lake City,UT,84120,40.687987,-112.00104,1,3,0.87,npi_registry,SLC-cc5a4a41ec4861a9
+SLC,Bosey Dental Enterprises Pllc,Dental,4698 S HIGHLAND DR STE 200,Salt Lake City,UT,84117,40.652266,-111.830913,2,3,0.913,npi_registry,SLC-e892197eb8b17e77
+SLC,Aleracare Of Utah Inc,Urgent Care / Medical,470 E 3900 S STE 100,Salt Lake City,UT,84107,40.663513,-111.8851,1,3,0.915,npi_registry,SLC-1b42c880247d665f
+SLC,Dental — Salt Lake City,Dental,4885 S 900 E,Salt Lake City,UT,84117,40.65341,-111.831081,1,2,0.913,npi_registry,SLC-9047d468df7e9de2
+SLC,Dental — Salt Lake City,Dental,5 S 700 E,Salt Lake City,UT,84102,40.759512,-111.869113,3,5,0.884,npi_registry,SLC-44eea29f2a4a1910
+SLC,University Of Utah Adult Services,Dental,50 N MEDICAL DR,Salt Lake City,UT,84132,40.772775,-111.830797,3,5,0.929,npi_registry,SLC-c83b30ff33800887
+SLC,Dental — Salt Lake City,Dental,5255 S 4015 W,Salt Lake City,UT,84118,40.644065,-112.005611,1,2,0.924,npi_registry,SLC-84d58ab8231a5b0a
+SLC,Dental — Salt Lake City,Dental,530 E 500 S,Salt Lake City,UT,84102,40.754721,-111.86384,1,2,0.884,npi_registry,SLC-2da8a62f4aeff300
+SLC,Dental — Salt Lake City,Dental,530 S WAKARA WAY,Salt Lake City,UT,84108,40.742689,-111.820124,5,8,0.904,npi_registry,SLC-92ccf99f89c0d827
+SLC,Dental — Salt Lake City,Dental,535 E 4500 S,Salt Lake City,UT,84107,40.65842,-111.890904,1,2,0.915,npi_registry,SLC-8e2cdaa9a05b12d9
+SLC,University Of Utah,Urgent Care / Medical,540 S ARAPEEN DR,Salt Lake City,UT,84108,40.733995,-111.818726,1,3,0.904,npi_registry,SLC-a940a68437f3e891
+SLC,Dental — Salt Lake City,Dental,545 E 4500 S,Salt Lake City,UT,84107,40.653186,-111.895707,1,2,0.915,npi_registry,SLC-5e395449bb8195d7
+SLC,University Of Utah,Urgent Care / Medical,555 FOOTHILL DR,Salt Lake City,UT,84112,40.77387,-111.83541,1,3,0.936,npi_registry,SLC-8685920692b6b449
+SLC,Dental — Salt Lake City,Dental,5630 WATERBURY WAY,Salt Lake City,UT,84121,40.61505,-111.772963,1,2,0.882,npi_registry,SLC-b4545249a1abcfc3
+SLC,Dental — Salt Lake City,Dental,586 W 5300 SOUTH,Salt Lake City,UT,84123,40.661907,-111.923481,1,2,0.929,npi_registry,SLC-41fbe10dc9927608
+SLC,Dr Wesley F Tillmann Dmd Pc,Dental,5872 S 900 E STE 202,Salt Lake City,UT,84121,40.616624,-111.776341,1,2,0.882,npi_registry,SLC-900f90ad455f5542
+SLC,Dental — Salt Lake City,Dental,5872 SOUTH 900 EAST STE #252,Salt Lake City,UT,84121,40.624315,-111.78043,1,2,0.882,npi_registry,SLC-d34a6848c67e8ce0
+SLC,Dental — Salt Lake City,Dental,590 FOOTHILL BLVD,Salt Lake City,UT,84113,40.759991,-111.83857,2,3,0.929,npi_registry,SLC-79a07fe566c9347c
+SLC,Dental — Salt Lake City,Dental,6070 S 1300 E,Salt Lake City,UT,84121,40.624433,-111.78018,1,2,0.882,npi_registry,SLC-a5f06a6184017813
+SLC,Dental — Salt Lake City,Dental,6087 S REDWOOD RD,Salt Lake City,UT,84123,40.665897,-111.927211,1,2,0.929,npi_registry,SLC-96d655ff42bd0e4
+SLC,University Of Utah,Urgent Care / Medical,615 S ARAPEEN DR STE 100,Salt Lake City,UT,84108,40.742152,-111.827956,2,4,0.904,npi_registry,SLC-ab1fefbe13417356
+SLC,"Granger Medical Specialists, Llc",Urgent Care / Medical,6322 S 3000 E STE 100,Salt Lake City,UT,84121,40.622188,-111.776549,1,3,0.882,npi_registry,SLC-a0d649394fc1b1b
+SLC,Bilingual Health Care Center,Urgent Care / Medical,650 S REDWOOD RD,Salt Lake City,UT,84104,40.749906,-111.927213,1,3,0.922,npi_registry,SLC-c7693881add03951
+SLC,Dental — Salt Lake City,Dental,660 S 200 E STE 250,Salt Lake City,UT,84111,40.747059,-111.882781,1,2,0.922,npi_registry,SLC-8dec4297a822684
+SLC,Blackstone Dental Pllc,Dental,6710 S BLACKSTONE RD,Salt Lake City,UT,84121,40.62215,-111.775466,1,2,0.882,npi_registry,SLC-3e0c11f024030a57
+SLC,Alan Aoki Dds Pc,Dental,702 E SOUTH TEMPLE,Salt Lake City,UT,84102,40.755208,-111.856223,1,2,0.884,npi_registry,SLC-5575f5a216600a67
+SLC,Cottonwood Pediatric Dental,Dental,7050 S 2000 E,Salt Lake City,UT,84121,40.620171,-111.785153,1,2,0.882,npi_registry,SLC-67031f85fae20d39
+SLC,Dental — Salt Lake City,Dental,7069 S HIGHLAND DR STE 200,Salt Lake City,UT,84121,40.623904,-111.778835,1,2,0.882,npi_registry,SLC-7019c9153bfd1cea
+SLC,Randy N Downing Dds Pc,Dental,7138 HIGHLAND DRIVE #109,Salt Lake City,UT,84121,40.626486,-111.781944,1,2,0.882,npi_registry,SLC-d3ce9f29837bab42
+SLC,Burg Family & Cosmetic Dentsitry,Dental,7138 S HIGHLAND DR,Salt Lake City,UT,84121,40.626246,-111.776737,1,2,0.882,npi_registry,SLC-187a839a349fe2b2
+SLC,Dental — Salt Lake City,Dental,7138 S HIGHLAND DR STE 109,Salt Lake City,UT,84121,40.63046,-111.77008,1,2,0.882,npi_registry,SLC-74b134c7192a860d
+SLC,Dental — Salt Lake City,Dental,7138 S HIGHLAND DR STE 214,Salt Lake City,UT,84121,40.628032,-111.783868,1,2,0.882,npi_registry,SLC-3602e02db6c8515b
+SLC,Premier Sleep Llc,Dental,7138 S HIGHLAND DR STE 215,Salt Lake City,UT,84121,40.61606,-111.780758,1,2,0.882,npi_registry,SLC-c5e7a3f968864894
+SLC,Dental — Salt Lake City,Dental,7138 SO HIGHLAND DR,Salt Lake City,UT,84121,40.622386,-111.772914,1,2,0.882,npi_registry,SLC-a33239fb6fb8e9d5
+SLC,Dental — Salt Lake City,Dental,715 E 3900 S,Salt Lake City,UT,84107,40.649278,-111.898121,1,2,0.915,npi_registry,SLC-1a1909d664584c51
+SLC,Completesmiles Cottonwood - Accelerate Llc,Dental,7240 S HIGHLAND DR STE 102,Salt Lake City,UT,84121,40.615994,-111.77326,1,2,0.882,npi_registry,SLC-682a667fb75962c4
+SLC,University Of Utah,Urgent Care / Medical,729 S ARAPEEN DR,Salt Lake City,UT,84108,40.731581,-111.824315,2,4,0.904,npi_registry,SLC-5348f8123b2f9c04
+SLC,Dental — Salt Lake City,Dental,754 S STATE ST,Salt Lake City,UT,84111,40.748278,-111.876245,1,2,0.922,npi_registry,SLC-37399ec73f5cfe14
+SLC,Heron Medical Pllc,Urgent Care / Medical,77 S 700 E STE 220,Salt Lake City,UT,84102,40.754285,-111.862068,1,3,0.884,npi_registry,SLC-6f16df838d6cde65
+SLC,Ihc Health Services Inc,Urgent Care / Medical,81 N MARIO CAPECCHI DR,Salt Lake City,UT,84113,40.75834,-111.843001,2,4,0.929,npi_registry,SLC-231ab75ca1b0c26e
+SLC,Dental — Salt Lake City,Dental,850 E 300 S STE 3,Salt Lake City,UT,84102,40.760837,-111.858022,1,2,0.884,npi_registry,SLC-f043f060318572b0
+SLC,Dental — Salt Lake City,Dental,850 E 300 S STE 7,Salt Lake City,UT,84102,40.764185,-111.864489,1,2,0.884,npi_registry,SLC-d2f37b2d6a57fa00
+SLC,Ihc Health Services Inc,Urgent Care / Medical,8TH AVE & C ST,Salt Lake City,UT,84143,40.779874,-111.907544,1,3,0.936,npi_registry,SLC-961eb53e9df8e328
+SLC,Dental — Salt Lake City,Dental,928 E 100 S,Salt Lake City,UT,84102,40.752684,-111.868845,1,2,0.884,npi_registry,SLC-6eb4bd1c28c7930a
+SLC,Elevate Dental Partners,Dental,928 E 100 S STE A,Salt Lake City,UT,84102,40.754626,-111.856319,1,2,0.884,npi_registry,SLC-fecd5b4570e1a7a
+SLC,Cadenza Family Dentistry Pc,Dental,999 E MURRAY HOLLADAY RD,Salt Lake City,UT,84117,40.651014,-111.84136,1,2,0.913,npi_registry,SLC-db672a17dc80ef19
+SLC,Dental — Salt Lake City,Dental,GEORGE E WAHLEN DEPT OF VETERANS AFFAIRS MEDICAL CTR,Salt Lake City,UT,84148,40.75057,-111.844427,1,2,0.936,npi_registry,SLC-16663d4fddfb970f
+SLC,Dental — Salt Lake City,Dental,VASLCHCS (160),Salt Lake City,UT,84148,40.756921,-111.845222,1,2,0.936,npi_registry,SLC-fcbf748c9bf9d7ce
+SLC,"Vera Whole Health Wa, Pc",Urgent Care / Medical,100 W TOWNE RIDGE PKWY STE 200,Sandy,UT,84070,40.576192,-111.878199,1,3,0.846,npi_registry,SLC-5b32a86a7afb5e4e
+SLC,Dental — Sandy,Dental,10011 CENTENNIAL PKWY,Sandy,UT,84070,40.587196,-111.878491,3,5,0.846,npi_registry,SLC-2e950ab2b6142d4d
+SLC,Intermountain Smiles,Dental,10011 S CENTENNIAL PKWY,Sandy,UT,84070,40.576717,-111.886375,1,2,0.846,npi_registry,SLC-ed9c1fd6d3c027a8
+SLC,"Modern Dental Professionals Utah, Pc",Dental,10011 S CENTENNIAL PKWY STE 330,Sandy,UT,84070,40.583543,-111.875476,1,2,0.846,npi_registry,SLC-b9398cdb44e12a3c
+SLC,Hal C Bawden Dds Pc,Dental,10011 SOUTH CENTENNIAL PARKWAY,Sandy,UT,84070,40.584849,-111.884496,1,2,0.846,npi_registry,SLC-1ffc051ce697c8b
+SLC,"Mountain Valley Dental- Petersen, Llc",Dental,1025 E 11400 S,Sandy,UT,84094,40.568853,-111.863352,2,3,0.857,npi_registry,SLC-9b892f2e22570219
+SLC,M D Urgent Medical Care Llc,Urgent Care / Medical,1025 E 11400 S STE 103,Sandy,UT,84094,40.565441,-111.860072,1,3,0.857,npi_registry,SLC-487a95dff43690a2
+SLC,Dental — Sandy,Dental,1030 E 11400 S,Sandy,UT,84094,40.565045,-111.862291,1,2,0.857,npi_registry,SLC-be88e0dce2d568c5
+SLC,Smith Dental Care Llc,Dental,1030 E 11400 S STE 2,Sandy,UT,84094,40.571753,-111.85615,1,2,0.857,npi_registry,SLC-a21b68cfbfcc3238
+SLC,Dental — Sandy,Dental,1030 E 11400 S SUITE 2,Sandy,UT,84094,40.570592,-111.856877,1,2,0.857,npi_registry,SLC-9f49a57eb26c6f74
+SLC,"Abundant Dental Care, P.C.",Dental,10497 S STATE ST,Sandy,UT,84070,40.577136,-111.886398,1,2,0.846,npi_registry,SLC-c9909ccbf020f307
+SLC,White Bison Therapy Collective,Urgent Care / Medical,11075 S STATE ST STE 2,Sandy,UT,84070,40.579608,-111.883661,1,3,0.846,npi_registry,SLC-c4b23d23b241697c
+SLC,Robert B. Mcbeath Md Professional Corporation,Urgent Care / Medical,1403 E SEGO LILY DR STE 100,Sandy,UT,84092,40.588428,-111.752675,1,3,0.931,npi_registry,SLC-3ef09e004d770362
+SLC,Russell G. Lewis Dds Pc,Dental,1434 E 9400 S,Sandy,UT,84093,40.591577,-111.827461,6,10,0.873,npi_registry,SLC-37b4bf258b28044d
+SLC,Sandy Dental Management,Dental,1434 E 9400 S STE 200,Sandy,UT,84093,40.598392,-111.825617,1,2,0.873,npi_registry,SLC-8ac08b379e9a7e47
+SLC,"Simply Dental, Llc",Dental,1434 E 9400 S STE 206,Sandy,UT,84093,40.596667,-111.827281,2,3,0.873,npi_registry,SLC-a3e46ccf2ac494e2
+SLC,Bart T Watts Dds Randall K Johnson Dds Inc,Dental,1434 E 9400 SOUTH,Sandy,UT,84093,40.591269,-111.830606,1,2,0.873,npi_registry,SLC-509dc3ef53d0ae8c
+SLC,Sandy Shores Pediatric Dentistry,Dental,1434 E. 9400 S. #205,Sandy,UT,84092,40.579558,-111.743061,1,2,0.931,npi_registry,SLC-af95bfe6ef891419
+SLC,Dental — Sandy,Dental,1434 E. 9400 S. STE 201,Sandy,UT,84093,40.592718,-111.835043,1,2,0.873,npi_registry,SLC-76052e88efcdce3f
+SLC,Dental — Sandy,Dental,1434 EAST 9400 SOUTH,Sandy,UT,84092,40.578234,-111.746729,1,2,0.931,npi_registry,SLC-a2c30f0ac2246619
+SLC,Pdc Sandy,Dental,1844 E 9400 S,Sandy,UT,84093,40.593586,-111.826603,5,8,0.873,npi_registry,SLC-ac72a423d61babad
+SLC,Dental — Sandy,Dental,2127 LORITA WAY,Sandy,UT,84093,40.596629,-111.826913,1,2,0.873,npi_registry,SLC-d05ed31d5d4a83c6
+SLC,Dental — Sandy,Dental,2954 E SCENIC VALLEY LN,Sandy,UT,84092,40.586464,-111.753093,1,2,0.931,npi_registry,SLC-5fe0562ebb34b61b
+SLC,Urgent Care / Medical — Sandy,Urgent Care / Medical,385 W 9000 S,Sandy,UT,84070,40.571867,-111.879361,1,3,0.846,npi_registry,SLC-4f3170a1702e49cd
+SLC,"American Current Care, P.A.",Urgent Care / Medical,385 WEST 9000 SOUTH,Sandy,UT,84070,40.584984,-111.877162,1,3,0.846,npi_registry,SLC-c1451c7d07c897b4
+SLC,Dental — Sandy,Dental,641 W 9000 S,Sandy,UT,84070,40.584768,-111.881326,2,3,0.846,npi_registry,SLC-380854746980837a
+SLC,"Abundant Dental Care, P.C.",Dental,641 W 9000 S STE 1,Sandy,UT,84070,40.583481,-111.876829,1,2,0.846,npi_registry,SLC-46009d9709591ff5
+SLC,"Abundant Dental Care, P.C.",Dental,641 W 9000 S STE 2,Sandy,UT,84070,40.585355,-111.881239,1,2,0.846,npi_registry,SLC-ff235cada2271b0d
+SLC,Dental — Sandy,Dental,65 E 10600 S,Sandy,UT,84070,40.573167,-111.885891,1,2,0.846,npi_registry,SLC-f886ee4958d5a2b3
+SLC,"Sandy Modern Dentistry, Llp",Dental,65 E 10600 S STE 104,Sandy,UT,84070,40.58687,-111.888323,2,3,0.846,npi_registry,SLC-a8491776f305b31b
+SLC,Dental — Sandy,Dental,7369 CREEK RD,Sandy,UT,84093,40.594493,-111.832062,1,2,0.873,npi_registry,SLC-b58dbc7d25effb92
+SLC,Central Fossa Llc,Dental,7369 CREEK ROAD,Sandy,UT,84121,40.622823,-111.782204,1,2,0.882,npi_registry,SLC-5c33096c9e8140a1
+SLC,Creek Road Dental,Dental,7369 E CREEK RD,Sandy,UT,84093,40.59411,-111.835668,1,2,0.873,npi_registry,SLC-910bb13e95796ff6
+SLC,Dental — Sandy,Dental,7369 S CREEK RD,Sandy,UT,84093,40.593034,-111.834914,1,2,0.873,npi_registry,SLC-caab112c597ac3d7
+SLC,Dental — Sandy,Dental,7370 CREEK RD STE 202,Sandy,UT,84093,40.597898,-111.836297,1,2,0.873,npi_registry,SLC-57e3436b9e602d24
+SLC,"Rem Dds, Llc",Dental,7370 S CREEK RD STE 104,Sandy,UT,84093,40.591793,-111.829893,1,2,0.873,npi_registry,SLC-d43a4ecc3d990aeb
+SLC,Dental — Sandy,Dental,7370 S CREEK ROAD,Sandy,UT,84093,40.596541,-111.831187,1,2,0.873,npi_registry,SLC-1c5be189880dd157
+SLC,Dental — Sandy,Dental,7390 S CREEK RD STE 101,Sandy,UT,84093,40.587868,-111.838538,1,2,0.873,npi_registry,SLC-a9e47164f2cc399d
+SLC,Great Smiles Dental Clinic Llc,Dental,7410 S CREEK RD,Sandy,UT,84093,40.593383,-111.826197,1,2,0.873,npi_registry,SLC-ccc33c77c4cdeeb5
+SLC,Dental — Sandy,Dental,7430 CREEK RD STE 100,Sandy,UT,84093,40.592097,-111.834859,1,2,0.873,npi_registry,SLC-bccb25d36a2ba0e4
+SLC,"Brett Luddington, Inc.",Dental,7430 S CREEK RD,Sandy,UT,84093,40.600166,-111.828748,2,3,0.873,npi_registry,SLC-c046ba604029c63b
+SLC,Premise Health Of Utah Medical Pc,Urgent Care / Medical,75 W TOWNE RIDGE PKWY BLDG 1,Sandy,UT,84070,40.576649,-111.887761,1,3,0.846,npi_registry,SLC-f584861f16076e7a
+SLC,Dental — Sandy,Dental,779 E NEWFIELD DR,Sandy,UT,84094,40.561387,-111.866034,1,2,0.857,npi_registry,SLC-b7c1fa8289be5a62
+SLC,"After Hours Medical Llc, Dba Medallus Medical",Urgent Care / Medical,7998 SOUTH 1300 EAST,Sandy,UT,84094,40.570734,-111.860839,1,3,0.857,npi_registry,SLC-31922d3bb32a76e2
+SLC,Dental — Sandy,Dental,8045 S 700 E,Sandy,UT,84070,40.577332,-111.880095,1,2,0.846,npi_registry,SLC-1242a40f375fa72a
+SLC,R Jeff Easton Dmd Pc,Dental,850 E 9400 S,Sandy,UT,84094,40.56195,-111.860957,2,3,0.857,npi_registry,SLC-2a9dfcf649e54024
+SLC,William J Ellingson Dmd Pllc,Dental,850 E 9400 S STE 100,Sandy,UT,84094,40.576772,-111.853981,1,2,0.857,npi_registry,SLC-e084e73f6a5c23e2
+SLC,Restorative Health Primary Care,Urgent Care / Medical,850 E 9400 S STE 101,Sandy,UT,84094,40.567934,-111.86826,1,3,0.857,npi_registry,SLC-d800395a015df470
+SLC,Dental — Sandy,Dental,850 E. 9400 SO,Sandy,UT,84094,40.563382,-111.86522,1,2,0.857,npi_registry,SLC-3ba850ddf80fed9a
+SLC,Elevate Dental Partners,Dental,853 E 9400 S,Sandy,UT,84094,40.567069,-111.859613,2,3,0.857,npi_registry,SLC-a579c83ea93a39db
+SLC,Dr. David E. Jackson Dds Pc,Dental,870 E 9400 S,Sandy,UT,84094,40.573348,-111.866218,4,6,0.857,npi_registry,SLC-851b76361b754fb0
+SLC,Dental — Sandy,Dental,8706 S 700 E STE 100,Sandy,UT,84070,40.580657,-111.88754,1,2,0.846,npi_registry,SLC-cdcd4f98677d0c1f
+SLC,Comprehensive Sedation Dental,Dental,8706 S 700 E STE 203,Sandy,UT,84070,40.579329,-111.879349,1,2,0.846,npi_registry,SLC-181e40e756281401
+SLC,Willow Creek Dental,Dental,8757 HIGHLAND DR,Sandy,UT,84093,40.592771,-111.825382,1,2,0.873,npi_registry,SLC-7794548869501600
+SLC,Dental — Sandy,Dental,880 E 9400 S,Sandy,UT,84094,40.576169,-111.867517,1,2,0.857,npi_registry,SLC-568285c1da4a2985
+SLC,"Steven K Jensen Dds, Pc",Dental,880 E 9400 S STE 101,Sandy,UT,84094,40.572423,-111.857732,1,2,0.857,npi_registry,SLC-fe824d53681890c1
+SLC,"Todd S. Larsen, Dmd, Pc",Dental,8915 S 700 E STE 103,Sandy,UT,84070,40.586511,-111.876222,3,5,0.846,npi_registry,SLC-6d1ea2a36ee143f2
+SLC,Sandy Center For Family And Cosemetic Dentistry,Dental,8941 S 700 E,Sandy,UT,84070,40.578281,-111.875218,1,2,0.846,npi_registry,SLC-25e0e0af3544adcd
+SLC,Sound Sleep Dental Pllc,Dental,8941 S 700 E FL 2,Sandy,UT,84070,40.574407,-111.887415,1,2,0.846,npi_registry,SLC-526663714c23d00
+SLC,"Wasatch Homeless Health Care, Inc.",Urgent Care / Medical,8955 S HARRISON ST,Sandy,UT,84070,40.583633,-111.874721,1,3,0.846,npi_registry,SLC-f07a92af0b82acf2
+SLC,Dental — Sandy,Dental,9008 S SCHOFIELD CIR,Sandy,UT,84093,40.598122,-111.828753,1,2,0.873,npi_registry,SLC-707c5eb89ee550e3
+SLC,Dental — Sandy,Dental,9141 VILLAGE SHOP DR,Sandy,UT,84094,40.564645,-111.855796,1,2,0.857,npi_registry,SLC-b3270fcb3083d075
+SLC,Elizabeth E Auger Dpm Pc,Urgent Care / Medical,9355 S 1300 E,Sandy,UT,84094,40.570561,-111.868963,1,3,0.857,npi_registry,SLC-2685db51c598e5f1
+SLC,Dental — Sandy,Dental,9425 S RIVERSIDE DR,Sandy,UT,84070,40.58205,-111.877691,1,2,0.846,npi_registry,SLC-85f14e4985f973c5
+SLC,Dental — Sandy,Dental,9455 S UNION SQUARE PLAZA,Sandy,UT,84070,40.579849,-111.886105,1,2,0.846,npi_registry,SLC-ee381012c6e752c9
+SLC,Dental — Sandy,Dental,9455 UNION SQUARE,Sandy,UT,84070,40.586886,-111.879306,1,2,0.846,npi_registry,SLC-f4d7bc02fee4170c
+SLC,"Daniel L. Masson, Llc",Dental,9457 S 700 E,Sandy,UT,84070,40.575881,-111.882661,2,3,0.846,npi_registry,SLC-7b6d6ac20045973d
+SLC,Ihc Health Services Inc,Urgent Care / Medical,9660 S 1300 E,Sandy,UT,84094,40.568337,-111.860541,2,4,0.857,npi_registry,SLC-5458d2542358ab
+SLC,Dental — Sandy,Dental,9730 S 700 E,Sandy,UT,84070,40.587177,-111.874941,1,2,0.846,npi_registry,SLC-149faecbccde0718
+SLC,"Gary K. Clark, Dmd & Assoc., Pc",Dental,9730 S 700 E STE 106,Sandy,UT,84070,40.572884,-111.875352,2,3,0.846,npi_registry,SLC-a5814244cd9adf84
+SLC,Dental — Sandy,Dental,9829 S 1300 E,Sandy,UT,84094,40.562545,-111.859151,2,3,0.857,npi_registry,SLC-6201209367b1fc92
+SLC,"Justin J. Woodward D.D.S., P.C",Dental,9829 S 1300 E STE 102,Sandy,UT,84094,40.561782,-111.865925,2,3,0.857,npi_registry,SLC-61a38410734dc562
+SLC,Dental — Sandy,Dental,9829 S 1300 E STE 201,Sandy,UT,84094,40.567624,-111.867226,2,3,0.857,npi_registry,SLC-282ca49f9be87ad0
+SLC,Ihc Health Services Inc,Dental,9844 S 1300 E,Sandy,UT,84094,40.573518,-111.860787,2,3,0.857,npi_registry,SLC-a661cf3a39e03774
+SLC,Granger Medical Specialists Llc,Urgent Care / Medical,9844 S 1300 E STE 100,Sandy,UT,84094,40.573848,-111.855533,1,3,0.857,npi_registry,SLC-b4cac296d37fd07c
+SLC,Moving Forward Treatment,Urgent Care / Medical,9844 S 1300 E STE 250,Sandy,UT,84094,40.574837,-111.868708,1,3,0.857,npi_registry,SLC-d4e2423526719295
+SLC,Clark Dental Group Pllc,Dental,9844 S 1300 E STE 360,Sandy,UT,84094,40.563708,-111.859472,2,3,0.857,npi_registry,SLC-920e20ce603cf8d9
+SLC,Dental — Sandy,Dental,9853 S 700 E,Sandy,UT,84070,40.580162,-111.87973,4,6,0.846,npi_registry,SLC-bb6f4133da1014c1
+SLC,Dental — Sandy,Dental,9924 SOUTH 700 EAST,Sandy,UT,84070,40.572338,-111.885764,2,3,0.846,npi_registry,SLC-af0ca49b46277ea0
+SLC,Dental — West Valley City,Dental,1264 W VILLAGE MAIN DR UNIT B,West Valley City,UT,84119,40.697741,-111.995015,1,2,0.888,npi_registry,SLC-8233fc16d1aea7c8
+SLC,"Community Health Centers, Inc.",Dental,1455 W 2200 S STE 300,West Valley City,UT,84119,40.687722,-111.995389,1,2,0.888,npi_registry,SLC-f5ae621863eceaa8
+SLC,Dental — West Valley City,Dental,1819 W 3500 S,West Valley City,UT,84119,40.692282,-112.004429,1,2,0.888,npi_registry,SLC-2967b3ba4424afa6
+SLC,Easy Wisdom Teeth Llc,Dental,2222 W 3500 S,West Valley City,UT,84119,40.693863,-111.997474,1,2,0.888,npi_registry,SLC-c8facfbce4d611ff
+SLC,Premise Health Of Utah Medical Pc,Urgent Care / Medical,2300 S 2300 W STE B,West Valley City,UT,84119,40.697854,-112.004391,1,3,0.888,npi_registry,SLC-8bd39e99bee65911
+SLC,American Current Care Pa,Urgent Care / Medical,2390 S REDWOOD RD,West Valley City,UT,84119,40.687644,-111.998635,1,3,0.888,npi_registry,SLC-d4d68b4529c8569
+SLC,Dental — West Valley City,Dental,2592 S 5600 W STE 102,West Valley City,UT,84120,40.697511,-111.995195,1,2,0.87,npi_registry,SLC-34ffa0431baad239
+SLC,Dental — West Valley City,Dental,2630 W 3500 S STE C,West Valley City,UT,84119,40.687076,-112.008243,1,2,0.888,npi_registry,SLC-1f5863eecd1b19d1
+SLC,"Big Kahuna Dental, Llc Dba Aloha Dental",Dental,2792 S 5600 W,West Valley City,UT,84120,40.688907,-112.004973,3,5,0.87,npi_registry,SLC-6e7532cd55e51ddc
+SLC,Emergency Dental Care West Valley,Dental,2816 W 3500 S,West Valley City,UT,84119,40.69646,-112.001102,1,2,0.888,npi_registry,SLC-cc9acf6102ad5732
+SLC,Dental — West Valley City,Dental,2940 WEST 3650 SOUTH,West Valley City,UT,84119,40.698581,-112.00247,1,2,0.888,npi_registry,SLC-3e5588e6b9923a36
+SLC,"Dental Associates Of Utah, Pc",Dental,2960 W 3650 S,West Valley City,UT,84119,40.690261,-111.993652,1,2,0.888,npi_registry,SLC-1d0631ecd167b77e
+SLC,"Granger Medical Clinic, Pc",Urgent Care / Medical,2965 W 3500 S,West Valley City,UT,84119,40.697631,-112.007429,1,3,0.888,npi_registry,SLC-30728ee94e78f9e6
+SLC,Granger Medical Clinic Pc,Urgent Care / Medical,2965 W. 3500 S.,West Valley City,UT,84119,40.691968,-111.995621,1,3,0.888,npi_registry,SLC-3038a01b7da2a69c
+SLC,"Affordable Dentures & Implants - West Valley City Ii, P.C.",Dental,2981 S 5600 W UNIT 3,West Valley City,UT,84120,40.685271,-112.002296,2,3,0.87,npi_registry,SLC-1b0241a88ff25fcb
+SLC,Tooth Doctor - Wvc Pllc,Dental,3060 S REDWOOD RD,West Valley City,UT,84119,40.694716,-112.001926,2,3,0.888,npi_registry,SLC-6e1debccad7ee908
+SLC,"Devin L. Davidson, Dmd Pllc",Dental,3280 W 3500 S,West Valley City,UT,84119,40.684769,-112.003202,1,2,0.888,npi_registry,SLC-afe869e9ca08c61
+SLC,Dental — West Valley City,Dental,3280 W 3500 S STE 2,West Valley City,UT,84119,40.690432,-111.998567,1,2,0.888,npi_registry,SLC-f5c29aebf04e3865
+SLC,Dental — West Valley City,Dental,3280 WEST 3500 SOUTH,West Valley City,UT,84119,40.69928,-112.00478,1,2,0.888,npi_registry,SLC-259ae2e3aa285b65
+SLC,"West 56Th Dental Associates, Inc",Dental,3444 S 5600 W,West Valley City,UT,84120,40.697301,-112.008344,2,3,0.87,npi_registry,SLC-f28d9bf8859446ca
+SLC,Nka Holdings Pllc,Dental,3451 S 5600 W,West Valley City,UT,84120,40.688338,-111.996162,2,3,0.87,npi_registry,SLC-91ddbbc95b5e1d
+SLC,Weekend Dental West Valley City Llc,Dental,3454 S 4800 W,West Valley City,UT,84120,40.685411,-111.995862,3,5,0.87,npi_registry,SLC-72e993a3cad91a51
+SLC,Dental — West Valley City,Dental,3521 MARKET ST,West Valley City,UT,84119,40.685492,-112.007277,1,2,0.888,npi_registry,SLC-4d8e4c6a3dcb9106
+SLC,"Metrodora Clinic, Pllc",Urgent Care / Medical,3535 S MARKET ST,West Valley City,UT,84119,40.69034,-112.002961,1,3,0.888,npi_registry,SLC-b9f57bf2032dc745
+SLC,"Physicians Advanced Integrated Network, Llc",Urgent Care / Medical,3536 S 5600 W,West Valley City,UT,84120,40.698692,-111.996198,1,3,0.87,npi_registry,SLC-8d7f24949eeeaac6
+SLC,Dental — West Valley City,Dental,3540 S 4000 W,West Valley City,UT,84120,40.692406,-111.999035,3,5,0.87,npi_registry,SLC-b858e56df458cda2
+SLC,Dental — West Valley City,Dental,3540 S 4000 W STE 140,West Valley City,UT,84120,40.6887,-112.007285,1,2,0.87,npi_registry,SLC-caaeddbee16f6ee8
+SLC,Mackay Dental And Associates,Dental,3550 S 4800 W,West Valley City,UT,84120,40.689256,-111.993779,1,2,0.87,npi_registry,SLC-2aca2804df6a6523
+SLC,Dental — West Valley City,Dental,3550 S 4800 W STE J,West Valley City,UT,84120,40.698085,-111.994604,3,5,0.87,npi_registry,SLC-f8556ae224a02994
+SLC,Dental — West Valley City,Dental,3550 S 5600 W,West Valley City,UT,84120,40.688412,-112.003556,1,2,0.87,npi_registry,SLC-edece18f50e21508
+SLC,Dental — West Valley City,Dental,3601 SOUTH 2700 WEST,West Valley City,UT,84119,40.687153,-111.995228,1,2,0.888,npi_registry,SLC-26244a27dbc5ba00
+SLC,Genesis Dental Of Granger,Dental,3725 W 4100 S,West Valley City,UT,84120,40.688585,-112.001218,1,2,0.87,npi_registry,SLC-befcdb9332518534
+SLC,University Of Utah,Urgent Care / Medical,3730 W 4700 S,West Valley City,UT,84129,40.648545,-111.962621,1,3,0.938,npi_registry,SLC-f1e0da11412b9a8d
+SLC,Dental — West Valley City,Dental,4066 S 4000 W,West Valley City,UT,84120,40.689086,-112.000251,1,2,0.87,npi_registry,SLC-efaf9fd171327bb0
+SLC,Premise Health Of Utah Medical Pc,Urgent Care / Medical,4163 S 3200 W,West Valley City,UT,84119,40.698559,-112.00422,1,3,0.888,npi_registry,SLC-fc07eda3f2e99cda
+SLC,"Community Health Centers, Inc.",Dental,4535 S 5600 W,West Valley City,UT,84120,40.696212,-111.994682,2,3,0.87,npi_registry,SLC-552b9fe0a4c393a4
+SLC,Dental — West Valley City,Dental,4575 S 5600 W,West Valley City,UT,84120,40.691736,-112.004992,1,2,0.87,npi_registry,SLC-a5fd3a3eb32a906b
+SLC,Stonehaven Dental - West Valley Llc,Dental,4577 S 4000 W STE B,West Valley City,UT,84120,40.685667,-111.993863,1,2,0.87,npi_registry,SLC-b523230814ebab72
+SLC,Dental — West Valley City,Dental,5611 W PARKWAY BLVD,West Valley City,UT,84128,40.686238,-112.007501,1,2,0.936,npi_registry,SLC-75218d008662003c
+SLC,Dental — West Valley City,Dental,6608 KINGS ESTATE DR,West Valley City,UT,84128,40.696156,-111.998297,1,2,0.936,npi_registry,SLC-adc3ca6c2cd6df24

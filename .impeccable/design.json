@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T06:53:36.369362+00:00",
+  "title": "Design System: Daentra Pulse",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Mint",
+        "tonalRamp": [
+          "oklch(15% 0.035 176.8)",
+          "oklch(26% 0.062 176.8)",
+          "oklch(37% 0.082 176.8)",
+          "oklch(49% 0.100 176.8)",
+          "oklch(61% 0.100 176.8)",
+          "oklch(73% 0.084 176.8)",
+          "oklch(84% 0.063 176.8)",
+          "oklch(95% 0.028 176.8)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Charcoal ground",
+        "tonalRamp": [
+          "oklch(15% 0.005 248.6)",
+          "oklch(26% 0.008 248.6)",
+          "oklch(37% 0.011 248.6)",
+          "oklch(49% 0.013 248.6)",
+          "oklch(61% 0.013 248.6)",
+          "oklch(73% 0.011 248.6)",
+          "oklch(84% 0.008 248.6)",
+          "oklch(95% 0.004 248.6)"
+        ]
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Charcoal glass",
+        "tonalRamp": [
+          "oklch(15% 0.007 245.8)",
+          "oklch(26% 0.013 245.8)",
+          "oklch(37% 0.017 245.8)",
+          "oklch(49% 0.021 245.8)",
+          "oklch(61% 0.021 245.8)",
+          "oklch(73% 0.017 245.8)",
+          "oklch(84% 0.013 245.8)",
+          "oklch(95% 0.006 245.8)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Glass border",
+        "tonalRamp": [
+          "oklch(15% 0.011 233.7)",
+          "oklch(26% 0.019 233.7)",
+          "oklch(37% 0.025 233.7)",
+          "oklch(49% 0.030 233.7)",
+          "oklch(61% 0.030 233.7)",
+          "oklch(73% 0.025 233.7)",
+          "oklch(84% 0.019 233.7)",
+          "oklch(95% 0.008 233.7)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Primary text",
+        "tonalRamp": [
+          "oklch(15% 0.002 219.6)",
+          "oklch(26% 0.004 219.6)",
+          "oklch(37% 0.006 219.6)",
+          "oklch(49% 0.007 219.6)",
+          "oklch(61% 0.007 219.6)",
+          "oklch(73% 0.006 219.6)",
+          "oklch(84% 0.004 219.6)",
+          "oklch(95% 0.002 219.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "tonalRamp": [
+          "oklch(15% 0.008 237.8)",
+          "oklch(26% 0.015 237.8)",
+          "oklch(37% 0.020 237.8)",
+          "oklch(49% 0.024 237.8)",
+          "oklch(61% 0.024 237.8)",
+          "oklch(73% 0.020 237.8)",
+          "oklch(84% 0.015 237.8)",
+          "oklch(95% 0.007 237.8)"
+        ]
+      },
+      "input-surface": {
+        "role": "neutral",
+        "displayName": "Input surface",
+        "tonalRamp": [
+          "oklch(15% 0.008 243.7)",
+          "oklch(26% 0.015 243.7)",
+          "oklch(37% 0.019 243.7)",
+          "oklch(49% 0.023 243.7)",
+          "oklch(61% 0.023 243.7)",
+          "oklch(73% 0.020 243.7)",
+          "oklch(84% 0.015 243.7)",
+          "oklch(95% 0.007 243.7)"
+        ]
+      },
+      "button-surface": {
+        "role": "neutral",
+        "displayName": "Button surface",
+        "tonalRamp": [
+          "oklch(15% 0.008 241.3)",
+          "oklch(26% 0.015 241.3)",
+          "oklch(37% 0.020 241.3)",
+          "oklch(49% 0.024 241.3)",
+          "oklch(61% 0.024 241.3)",
+          "oklch(73% 0.020 241.3)",
+          "oklch(84% 0.015 241.3)",
+          "oklch(95% 0.007 241.3)"
+        ]
+      },
+      "chart-blue": {
+        "role": "secondary",
+        "displayName": "Chart blue",
+        "tonalRamp": [
+          "oklch(15% 0.026 267.7)",
+          "oklch(26% 0.046 267.7)",
+          "oklch(37% 0.061 267.7)",
+          "oklch(49% 0.075 267.7)",
+          "oklch(61% 0.075 267.7)",
+          "oklch(73% 0.063 267.7)",
+          "oklch(84% 0.047 267.7)",
+          "oklch(95% 0.021 267.7)"
+        ]
+      },
+      "chart-amber": {
+        "role": "tertiary",
+        "displayName": "Chart amber",
+        "tonalRamp": [
+          "oklch(15% 0.035 77.2)",
+          "oklch(26% 0.061 77.2)",
+          "oklch(37% 0.081 77.2)",
+          "oklch(49% 0.099 77.2)",
+          "oklch(61% 0.099 77.2)",
+          "oklch(73% 0.083 77.2)",
+          "oklch(84% 0.062 77.2)",
+          "oklch(95% 0.028 77.2)"
+        ]
+      },
+      "chart-red": {
+        "role": "tertiary",
+        "displayName": "Chart rose",
+        "tonalRamp": [
+          "oklch(15% 0.039 14.6)",
+          "oklch(26% 0.070 14.6)",
+          "oklch(37% 0.093 14.6)",
+          "oklch(49% 0.113 14.6)",
+          "oklch(61% 0.113 14.6)",
+          "oklch(73% 0.095 14.6)",
+          "oklch(84% 0.071 14.6)",
+          "oklch(95% 0.032 14.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Dashboard sans-serif",
+        "purpose": "Inter with system fallbacks for dashboard and tutorial text."
+      }
+    },
+    "motion": [
+      {
+        "name": "pointer-press",
+        "value": "140ms cubic-bezier(.23,1,.32,1)",
+        "purpose": "Fine-pointer button press feedback only; removed for keyboard focus and reduced motion."
+      },
+      {
+        "name": "tutorial-button",
+        "value": "140ms cubic-bezier(.23,1,.32,1)",
+        "purpose": "Background and border color feedback on tutorial controls."
+      },
+      {
+        "name": "target-cursor",
+        "value": "0.2s hover settle; 3s idle revolution",
+        "purpose": "Mint corner brackets frame actionable React tutorial and deployment-card controls for mouse input with motion enabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-layout",
+        "value": "1200px"
+      },
+      {
+        "name": "mobile",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Dashboard Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Native control with charcoal surface and mint focus.",
+      "html": "<button class=\"ds-button\">Refresh public inputs</button>",
+      "css": ".ds-button { background: #17232c; border: 1px solid rgba(165,185,200,.22); border-radius: 8px; min-height: 42px; color: #edf3f5; transition: transform 140ms cubic-bezier(.23,1,.32,1); } .ds-button:focus-visible { outline: 2px solid #79dcc5; outline-offset: 3px; transition: none; transform: none; } @media (hover: hover) and (pointer: fine) { .ds-button:hover:not(:disabled) { border-color: #79dcc5; } .ds-button:active:not(:focus-visible):not(:disabled) { transform: scale(.97); } } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active { transform: none; } } .ds-button:disabled { opacity: .5; }"
+    },
+    {
+      "name": "Primary Dashboard Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Mint-filled Streamlit primary action with a distinct focus indicator.",
+      "html": "<button class=\"ds-button ds-button-primary\">Use Google Trends exports</button>",
+      "css": ".ds-button { background: #17232c; border: 1px solid rgba(165,185,200,.22); border-radius: 8px; min-height: 42px; color: #edf3f5; transition: transform 140ms cubic-bezier(.23,1,.32,1); } .ds-button:focus-visible { outline: 2px solid #79dcc5; outline-offset: 3px; transition: none; transform: none; } @media (hover: hover) and (pointer: fine) { .ds-button:hover:not(:disabled) { border-color: #79dcc5; } .ds-button:active:not(:focus-visible):not(:disabled) { transform: scale(.97); } } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active { transform: none; } } .ds-button:disabled { opacity: .5; } .ds-button-primary { background: #79dcc5; border-color: #79dcc5; color: #10231e; }"
+    },
+    {
+      "name": "Dashboard Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Dark native text or select input with visible focus.",
+      "html": "<input class=\"ds-input\" aria-label=\"Find a clinic\" placeholder=\"Search clinic, city, or ZIP\">",
+      "css": ".ds-input { background: #141f28; border: 1px solid rgba(165,185,200,.2); border-radius: 8px; color: #edf3f5; caret-color: #79dcc5; } .ds-input::placeholder { color: #98aab7; } .ds-input:focus-visible { outline: 2px solid #79dcc5; outline-offset: 3px; } .ds-input:disabled { opacity: .5; } @media (max-width: 700px) { .ds-input { font-size: 16px; } }"
+    },
+    {
+      "name": "Dashboard Workspace Tabs",
+      "kind": "nav",
+      "description": "A slim panel switcher with a stationary mint selection underline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Dashboard workspace\"><button class=\"ds-tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Clinic targets</button><button class=\"ds-tab\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Signal &amp; capacity</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 1.3rem; border-bottom: 1px solid rgba(172,194,207,.13); } .ds-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: #a2b2bd; padding: .75rem .15rem; min-height: 46px; font-weight: 500; } .ds-tab[aria-selected=\"true\"] { color: #edf3f5; border-bottom-color: #79dcc5; } .ds-tab:focus-visible { outline: 2px solid #79dcc5; outline-offset: 3px; }"
+    },
+    {
+      "name": "Source Status",
+      "kind": "chip",
+      "description": "Inline source and status labels with a mint or amber dot.",
+      "html": "<div class=\"ds-source\"><span class=\"ds-source-dot\" aria-hidden=\"true\"></span>Google Trends \u00b7 stale cache</div>",
+      "css": ".ds-source { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: #a2b2bd; } .ds-source-dot { width: 6px; height: 6px; border-radius: 50%; background: #e9bd7a; flex-shrink: 0; }"
+    },
+    {
+      "name": "Section Glass Panel",
+      "kind": "card",
+      "refersTo": "section-card",
+      "description": "Restrained translucent surface for operational views.",
+      "html": "<section class=\"ds-card\"><h3>Market demand &amp; capacity</h3></section>",
+      "css": ".ds-card { background: rgba(18,27,35,.78); border: 1px solid rgba(172,194,207,.13); border-radius: 14px; padding: 1.25rem; color: #edf3f5; backdrop-filter: blur(12px); } @media (prefers-reduced-transparency: reduce) { .ds-card { background: #121b23; backdrop-filter: none; } } @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-card { background: #121b23; } }"
+    },
+    {
+      "name": "Deployment Brief",
+      "kind": "card",
+      "description": "The resting deployment card with a native expandable planning brief.",
+      "html": "<article class=\"ds-deployment\"><h4>Clinic deployment candidate</h4><p>Estimated operatories and planned GPUs</p><details class=\"ds-deployment-detail\"><summary>Deployment brief</summary><p>Review estimated capacity before planning a deployment.</p></details></article>",
+      "css": ".ds-deployment { padding: 16px; border: 1px solid rgba(172,194,207,.16); border-radius: 12px; background: rgba(18,27,35,.8); color: #edf3f5; } .ds-deployment h4 { margin: 0; font-size: 14px; font-weight: 550; line-height: 1.5; overflow-wrap: anywhere; } .ds-deployment p { color: #a2b2bd; font-size: 12px; line-height: 1.6; } .ds-deployment-detail { padding-top: 3px; border-top: 1px solid rgba(172,194,207,.13); } .ds-deployment-detail summary { display: flex; align-items: center; min-height: 44px; color: #bdece0; font-size: 12px; cursor: pointer; border-radius: 4px; } .ds-deployment-detail summary:focus-visible { outline: 2px solid #79dcc5; outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-deployment-detail summary:hover { color: #edf3f5; } } @media (prefers-reduced-transparency: reduce) { .ds-deployment { background: #121b23; } }"
+    },
+    {
+      "name": "Tutorial Chapter",
+      "kind": "nav",
+      "description": "A chapter navigation button with a mint current-state treatment.",
+      "html": "<button class=\"ds-chapter\" type=\"button\" aria-current=\"step\"><span>01</span> Data sources</button>",
+      "css": ".ds-chapter { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 52px; padding: 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; font: inherit; font-size: 13px; color: #edf3f5; cursor: pointer; text-align: left; transition: background-color 140ms cubic-bezier(.23,1,.32,1), border-color 140ms cubic-bezier(.23,1,.32,1); } .ds-chapter[aria-current] { border-color: rgba(121,220,197,.24); background: rgba(121,220,197,.08); color: #79dcc5; } .ds-chapter span { color: #a2b2bd; font-size: 11px; font-variant-numeric: tabular-nums; } .ds-chapter:focus-visible { outline: 2px solid #79dcc5; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-chapter { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "overview": "Charcoal glass, mint controls, and compact operational charts."
+  }
+}

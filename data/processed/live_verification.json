@@ -1,0 +1,95 @@
+{
+  "checked_at": "2026-12-04T03:34:44.177360+00:00",
+  "dashboard": {
+    "reachable": true,
+    "http_status": 200
+  },
+  "metros": {
+    "SF": {
+      "clinic_count": 529,
+      "clinic_sources": [
+        "npi_registry"
+      ],
+      "clinic_live": true,
+      "trend_days": 90,
+      "trend_sources": [
+        "synthetic_trends_unavailable"
+      ],
+      "trends_live": false,
+      "weather_sources": [
+        "nws_alerts"
+      ],
+      "weather_live": true,
+      "scenarios": {
+        "baseline": {
+          "valid": true,
+          "surge_multiplier": 1.336085557937622,
+          "dynamic_gpus": 1899,
+          "monthly_savings_usd": -376096.0
+        },
+        "inversion": {
+          "valid": true,
+          "surge_multiplier": 1.529254674911499,
+          "dynamic_gpus": 1921,
+          "monthly_savings_usd": -394565.0
+        },
+        "q4": {
+          "valid": true,
+          "surge_multiplier": 1.4631695747375488,
+          "dynamic_gpus": 1909,
+          "monthly_savings_usd": -384491.0
+        },
+        "storm": {
+          "valid": true,
+          "surge_multiplier": 1.379838228225708,
+          "dynamic_gpus": 1899,
+          "monthly_savings_usd": -376096.0
+        }
+      }
+    },
+    "SLC": {
+      "clinic_count": 480,
+      "clinic_sources": [
+        "npi_registry"
+      ],
+      "clinic_live": true,
+      "trend_days": 90,
+      "trend_sources": [
+        "synthetic_trends_unavailable"
+      ],
+      "trends_live": false,
+      "weather_sources": [
+        "nws_alerts"
+      ],
+      "weather_live": true,
+      "scenarios": {
+        "baseline": {
+          "valid": true,
+          "surge_multiplier": 1.250999927520752,
+          "dynamic_gpus": 1596,
+          "monthly_savings_usd": -197282.5
+        },
+        "inversion": {
+          "valid": true,
+          "surge_multiplier": 1.531290054321289,
+          "dynamic_gpus": 1785,
+          "monthly_savings_usd": -355948.0
+        },
+        "q4": {
+          "valid": true,
+          "surge_multiplier": 1.4181795120239258,
+          "dynamic_gpus": 1765,
+          "monthly_savings_usd": -339158.0
+        },
+        "storm": {
+          "valid": true,
+          "surge_multiplier": 1.3442645072937012,
+          "dynamic_gpus": 1758,
+          "monthly_savings_usd": -333281.5
+        }
+      }
+    }
+  },
+  "browser_visuals": "Manual inspection required for map tiles, neural graph and responsive layout",
+  "live_checks_passed": false
+}

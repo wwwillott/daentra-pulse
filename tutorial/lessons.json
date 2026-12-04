@@ -1,0 +1,104 @@
+[
+  {
+    "id": "sources",
+    "label": "Data sources",
+    "title": "Start with signals we can actually observe.",
+    "summary": "A clinic registry tells us where care is delivered. Search activity suggests changing demand. Weather and the calendar add context. These streams meet here, before any forecast is made.",
+    "takeaway": "Clinic records describe facilities. Search and weather signals describe a region. We do not collect patient records in this demo.",
+    "formula": "Public inputs → cached snapshots → daily observations",
+    "detail": "NPI queries cover configured cities and taxonomies, capped at 200 results per query. Google Trends uses two five-keyword clusters over 90 days. CSV imports, cached responses and deterministic synthetic fallbacks retain source labels. NWS alerts cover the state; the calendar is computed locally.",
+    "files": [
+      "src/ingest_clinics.py",
+      "src/ingest_trends.py",
+      "src/trends_csv.py"
+    ],
+    "schema": "trends",
+    "flow_label": "Sources",
+    "visual_title": "Collect public signals",
+    "visual_caption": "Clinic records show where care happens. Search and weather add daily context."
+  },
+  {
+    "id": "facilities",
+    "label": "Clinic records",
+    "title": "Turn provider records into a place to deploy.",
+    "summary": "Several providers may work at the same address. We group their records into a facility, count unique NPIs, and estimate its operatory capacity. That estimate sets the scale of a potential deployment.",
+    "takeaway": "More providers can imply a larger facility. Operatories and staffing pressure are proxies that a sales team would verify.",
+    "formula": "Dental operatories = max(2, round(unique providers × 1.6))",
+    "detail": "Facility key = normalized uppercase street + five-digit ZIP. Medical facilities use max(3, round(providers × 2.2)). ZIP centroids receive deterministic display jitter, so map pins are approximate. Shortage = clip(metro base + 0.2 × (1 − ZIP provider count / highest ZIP count), 0.25, 0.98). Counting organizations alongside individuals can overstate clinical capacity.",
+    "files": [
+      "src/ingest_clinics.py",
+      "data/processed/clinics.csv"
+    ],
+    "schema": "clinics",
+    "flow_label": "Clinics",
+    "visual_title": "Find the clinics",
+    "visual_caption": "Group providers at one address. Estimate the space they work in."
+  },
+  {
+    "id": "signals",
+    "label": "Demand signals",
+    "title": "Separate the weekly rhythm from a surprise.",
+    "summary": "A busy Monday is often routine. We compare recent search activity with its longer-term level, then use FFT to separate recurring cycles from unusual demand. The remaining gap becomes a model input.",
+    "takeaway": "A positive residual means interest is above the reconstructed rhythm. It is a search anomaly, not a measured increase in patient visits.",
+    "formula": "Velocity = MA₇ / (MA₃₀ + 0.00001)     ·     Residual = interest − FFT baseline",
+    "detail": "Each trailing 30-day window is linearly detrended, transformed with rFFT, and reconstructed from the three strongest non-DC bins with irFFT plus the trend. Only its endpoint is retained; future observations are never used. Acceleration = velocity today − velocity three days ago. Weekly power is the fraction of spectral power near 1/7 days⁻¹. A two-day weather rebound adds 0.65 × the lagged shock, clipped to 0–1. November–December sets the deductible flag.",
+    "files": [
+      "src/features.py"
+    ],
+    "schema": "features",
+    "flow_label": "Signals",
+    "visual_title": "Spot unusual demand",
+    "visual_caption": "Separate recurring patterns from unexpected search activity."
+  },
+  {
+    "id": "tensor",
+    "label": "Model inputs",
+    "title": "Give the model fourteen days of context.",
+    "summary": "Each day becomes a row of ten numbers. Fourteen rows form one input window. Scaling puts search, weather and calendar features on comparable numerical footing before the model reads them.",
+    "takeaway": "The input is a 1 × 14 × 10 tensor: one region, fourteen days, ten features. The model sees numbers in a fixed order.",
+    "formula": "Scaled feature = (value − training mean) / training standard deviation",
+    "detail": "Feature order is fixed in FEATURE_COLUMNS. Saved scaler statistics come from the synthetic training split, not the current metro. The heatmap shows these standardized values, with display colors clipped at ±3; the underlying values are unchanged. Select a cell to inspect its original and scaled values.",
+    "files": [
+      "src/features.py",
+      "src/model.py",
+      "models/surge_attention_gru.pt"
+    ],
+    "schema": "features",
+    "flow_label": "Inputs",
+    "visual_title": "Build the model input",
+    "visual_caption": "Fourteen days. Ten signals per day. One window of context."
+  },
+  {
+    "id": "attention",
+    "label": "Forecast",
+    "title": "Remember the sequence. Weigh the days.",
+    "summary": "Two recurrent layers read the daily feature rows in order. Attention combines their hidden states, giving some days more weight. A small output network turns that context into one regional 72-hour demand multiplier.",
+    "takeaway": "The bars show the current model’s attention weights. Attention describes model behavior; it does not establish why real demand changes.",
+    "formula": "aₜ = softmax(score(hₜ))     ·     context = Σ aₜhₜ     ·     surge = 0.75 + 1.50 × sigmoid(output)",
+    "detail": "GRU: 10 inputs, 32 hidden units, two layers. Hidden states have shape 1×14×32; attention is 1×14 and sums to one. The weighted context has 32 values, followed by Linear(32,16), ReLU, Linear(16,1). Output is bounded from 0.75× to 2.25×. The checkpoint is trained on semi-synthetic targets; it has not been validated against observed clinic demand. Displayed connections are schematic.",
+    "files": [
+      "src/model.py"
+    ],
+    "schema": "features",
+    "flow_label": "Forecast",
+    "visual_title": "Estimate the next 72 hours",
+    "visual_caption": "The model weighs recent days and predicts a regional demand multiplier."
+  },
+  {
+    "id": "allocation",
+    "label": "Decisions & savings",
+    "title": "Turn a forecast into a capacity proposal.",
+    "summary": "The regional multiplier informs two decisions: which clinics to prioritize and how much inference capacity to plan. Try changing the assumptions below. GPU units are rounded up separately for every clinic.",
+    "takeaway": "This playground changes one illustrative facility only. It does not rerun the neural network or provision GPUs. Negative savings are possible when capacity exceeds the static baseline.",
+    "formula": "Dynamic GPUs = ceil(O × 0.5 × (1 + α × max(0, surge − 1)) + γ)",
+    "detail": "Priority = 100 × (w₁×surge + w₂×ln(O+1) + w₃×shortage) / (w₁×2.25 + w₂×ln(max cohort O + 1) + w₃×0.98), clipped to 0–100; zero weights yield zero. Static GPUs = ceil(O×0.5×1.85). Monthly savings = (static − dynamic) × 730 × $1.15. Headroom = 100×(dynamic − O×0.5×surge)/(O×0.5×surge). These are planning assumptions, not a guaranteed SLA or observed bill reduction. The dashboard sums rounded facility allocations; its 14-day curve is an illustrative scenario projection beyond the 72-hour model horizon.",
+    "files": [
+      "src/allocator.py",
+      "src/config.py"
+    ],
+    "schema": "clinics",
+    "flow_label": "Capacity",
+    "visual_title": "Plan the capacity",
+    "visual_caption": "Apply the forecast to a selected clinic to plan GPUs and estimate savings."
+  }
+]

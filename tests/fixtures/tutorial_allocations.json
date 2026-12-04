@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Baseline",
+    "example": {
+      "operatories": 8,
+      "shortage": 0.65,
+      "max_operatories": 12,
+      "w1": 1,
+      "w2": 1,
+      "w3": 1,
+      "alpha": 1,
+      "gamma": 1,
+      "surge": 1
+    },
+    "expected": {
+      "score": 66.38927003533792,
+      "dynamic": 5,
+      "static": 8,
+      "savings": 2518.5,
+      "headroom": 25.0
+    }
+  },
+  {
+    "name": "Zero weights",
+    "example": {
+      "operatories": 8,
+      "shortage": 0.65,
+      "max_operatories": 12,
+      "w1": 0,
+      "w2": 0,
+      "w3": 0,
+      "alpha": 0.25,
+      "gamma": 0,
+      "surge": 0.75
+    },
+    "expected": {
+      "score": 0.0,
+      "dynamic": 4,
+      "static": 8,
+      "savings": 3358.0,
+      "headroom": 33.333333333333336
+    }
+  },
+  {
+    "name": "Peak surge, strong response",
+    "example": {
+      "operatories": 12,
+      "shortage": 0.98,
+      "max_operatories": 12,
+      "w1": 2.5,
+      "w2": 2.5,
+      "w3": 2.5,
+      "alpha": 2.5,
+      "gamma": 5,
+      "surge": 2.25
+    },
+    "expected": {
+      "score": 100.0,
+      "dynamic": 30,
+      "static": 12,
+      "savings": -15111.0,
+      "headroom": 122.22222222222223
+    }
+  },
+  {
+    "name": "Fractional reserve",
+    "example": {
+      "operatories": 7,
+      "shortage": 0.77,
+      "max_operatories": 18,
+      "w1": 0.4,
+      "w2": 1.2,
+      "w3": 1.7,
+      "alpha": 0.75,
+      "gamma": 0.3,
+      "surge": 1.2
+    },
+    "expected": {
+      "score": 70.24266788880145,
+      "dynamic": 5,
+      "static": 7,
+      "savings": 1679.0,
+      "headroom": 19.047619047619044
+    }
+  },
+  {
+    "name": "Zero operatories",
+    "example": {
+      "operatories": 0,
+      "shortage": 0.6,
+      "max_operatories": 1,
+      "w1": 0,
+      "w2": 1,
+      "w3": 1,
+      "alpha": 1,
+      "gamma": 0.5,
+      "surge": 1.4
+    },
+    "expected": {
+      "score": 35.860563073668175,
+      "dynamic": 1,
+      "static": 0,
+      "savings": -839.5,
+      "headroom": 0
+    }
+  },
+  {
+    "name": "Headroom below zero",
+    "example": {
+      "operatories": 25,
+      "shortage": 0.9,
+      "max_operatories": 60,
+      "w1": 1.3,
+      "w2": 0.55,
+      "w3": 2.1,
+      "alpha": 0.25,
+      "gamma": 0,
+      "surge": 2
+    },
+    "expected": {
+      "score": 86.71962862484483,
+      "dynamic": 16,
+      "static": 24,
+      "savings": 6716.0,
+      "headroom": -36.0
+    }
+  }
+]

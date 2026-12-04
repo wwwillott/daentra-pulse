@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+models/*.lock
+node_modules/
+frontend/deployment-cards/.test/
+.impeccable/review/
+

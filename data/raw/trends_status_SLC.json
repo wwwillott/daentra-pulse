@@ -1,0 +1,10 @@
+{
+  "metro": "SLC",
+  "checked_at": "2026-12-04T03:54:58.030085+00:00",
+  "ok": false,
+  "stage": "interest_over_time",
+  "cluster": "dental",
+  "error_type": "TooManyRequestsError",
+  "error": "The request failed: Google returned a response with code 429",
+  "http_status": 429
+}

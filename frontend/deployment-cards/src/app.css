@@ -1,0 +1,32 @@
+:root { color-scheme: dark; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #edf3f5; background: transparent; }
+* { box-sizing: border-box; }
+body { margin: 0; background: transparent; }
+.deployment-stack { display: grid; gap: 10px; padding: 3px; }
+.deployment-card { border-radius: 12px; padding: 16px; }
+.card-heading { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; gap: 8px; align-items: start; }
+.rank { color: #a2b2bd; font-size: 11px; padding-top: 4px; font-variant-numeric: tabular-nums; }
+h4 { font-weight: 550; font-size: 14px; line-height: 1.5; letter-spacing: -.015em; margin: 0; overflow-wrap: anywhere; }
+.score { text-align: right; font-variant-numeric: tabular-nums; color: #79dcc5; font-size: 17px; line-height: 1.3; }
+.score small { display: block; font-size: 10px; color: #a2b2bd; margin-top: 3px; }
+.score-high { color: #ee9199; }
+.score-review { color: #e9bd7a; }
+.clinic-context { color: #a2b2bd; font-size: 12px; line-height: 1.6; margin: 10px 0; overflow-wrap: anywhere; }
+.clinic-numbers { display: flex; gap: 28px; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.clinic-numbers dt { color: #a2b2bd; font-size: 11px; line-height: 1.6; }
+.clinic-numbers dd { color: #edf3f5; margin: 2px 0 0; font-size: 17px; font-weight: 500; }
+.deployment-detail { border-top: 1px solid rgba(172,194,207,.13); padding-top: 3px; }
+.deployment-detail summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; color: #bdece0; font-size: 12px; cursor: pointer; list-style: none; border-radius: 4px; }
+.deployment-detail summary::-webkit-details-marker { display: none; }
+.deployment-detail summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; flex-shrink: 0; }
+.deployment-detail[open] summary svg { transform: rotate(180deg); }
+.deployment-detail summary:focus-visible { outline: 2px solid #79dcc5; outline-offset: 3px; }
+.deployment-detail p { color: #c6d1d8; font-size: 12px; line-height: 1.7; margin: 4px 0 8px; overflow-wrap: anywhere; }
+.empty-state { margin: 0; padding: 12px 0; color: #a2b2bd; line-height: 1.6; font-size: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+::selection { background: rgba(121,220,197,.25); }
+@media (hover: hover) and (pointer: fine) { .deployment-detail summary:hover { color: #edf3f5; } }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .spotlight-card__light, .spotlight-card__grain, .spotlight-card__edge { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) { .deployment-card { background: #121b23; } }
+@media (max-width: 310px) { .deployment-card { padding: 12px; } .clinic-numbers { gap: 20px; } }
