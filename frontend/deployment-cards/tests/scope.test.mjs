@@ -328,6 +328,7 @@ test('crystalized 3D globe renders only on gpu tab and opens deck.gl clinic map 
   assert.match(overviewHtml, /ghost-fibers-container/);
   assert.match(overviewHtml, /SAVINGS · \$/);
   assert.match(overviewHtml, /SAVINGS \/ MO/);
+  assert.match(overviewHtml, /class="seg-btn is-active">MED</);
 
   const savingsHtml = renderToStaticMarkup(
     React.createElement(OscilloscopeApp, { payload, initialStage: 'savings' })
@@ -346,7 +347,7 @@ test('crystalized 3D globe renders only on gpu tab and opens deck.gl clinic map 
   );
   assert.match(mapHtml, /scope-map-view/);
   assert.match(mapHtml, /map-deck-canvas/);
-  assert.match(mapHtml, /2 FACILITIES/);
+  assert.match(mapHtml, /1 FACILITIES/);
   assert.match(mapHtml, /&lt;script&gt;Urgent&lt;\/script&gt;/);
   assert.doesNotMatch(mapHtml, /<script>/);
   assert.doesNotMatch(mapHtml, /NaN|Infinity|undefined/);

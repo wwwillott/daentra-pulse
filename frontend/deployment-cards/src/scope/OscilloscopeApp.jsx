@@ -33,7 +33,7 @@ export default function OscilloscopeApp({
   initialMapOpen = false,
 }) {
   const [scenario, setScenario] = useState('baseline');
-  const [specialty, setSpecialty] = useState('All');
+  const [specialty, setSpecialty] = useState('Urgent Care / Medical');
   const [mapOpen, setMapOpen] = useState(Boolean(initialMapOpen));
   const [guideStep, setGuideStep] = useState(() =>
     Number.isInteger(initialGuideStep) && initialGuideStep >= 0 && initialGuideStep < GUIDE_STEPS.length
