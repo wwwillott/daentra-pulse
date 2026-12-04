@@ -46,7 +46,7 @@ export default function OscilloscopeApp({
   const [activeFeatureId, setActiveFeatureId] = useState(initialGuide ? initialGuide.featureId : null);
   const [activeNeuralTarget, setActiveNeuralTarget] = useState(initialGuide ? initialGuide.neuralTarget : null);
   const [hoveredId, setHoveredId] = useState(null);
-  const [params, setParams] = useState({ w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 });
+  const [params, setParams] = useState({ w1: 1, w2: 1, w3: 1, alpha: 0.8, gamma: 0.1 });
   const [reducedMotion, setReducedMotion] = useState(false);
   const eventSeqRef = useRef(0);
 
