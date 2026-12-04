@@ -23,10 +23,90 @@ export const SOURCE_DESCRIPTIONS = {
     'CMS NPI Registry dental and urgent-care practices grouped by address to estimate operatories and staffing pressure. Feeds the capacity bus directly into per-clinic GPU allocation for mounted camera charting.',
 };
 
+export const STAGE_DESCRIPTIONS = {
+  sources:
+    'Four public and regional input feeds—Google Trends, calendar harmonics, NWS weather alerts, and CMS NPI clinic registries—normalized daily into the forecasting and capacity pipeline.',
+  features:
+    'Ten causal daily features computed from trailing windows: dental/medical velocity and 3-day acceleration, 30-day FFT spectral baseline residuals, 7-day cyclical harmonics, Q4 deductible flag, and lagged weather shock.',
+  neural:
+    'A two-layer 32-unit GRU reads the trailing 14×10 standardized feature tensor into recurrent memory, then temporal attention weights which recent days drive the surge forecast.',
+  surge:
+    'Bounded 72-hour regional demand multiplier (0.75×–2.25×) produced by the Attention-GRU. Values above 1.0× indicate elevated expected appointment volume relative to modeled baseline.',
+  gpu:
+    'Combines the 72-hour surge multiplier with per-clinic estimated operatories (0.5 GPU/operatory) to compare elastic Pulse GPU planning against 1.85× static peak provisioning.',
+};
+
+export const FEATURE_DESCRIPTIONS = {
+  'feat-0': {
+    code: 'D·VEL',
+    name: 'Dental velocity',
+    formula: 'MA7(dental) / MA30(dental)',
+    text: '7-day over 30-day dental search moving-average ratio measuring short-term dental demand momentum relative to the trailing monthly baseline.',
+  },
+  'feat-1': {
+    code: 'M·VEL',
+    name: 'Medical velocity',
+    formula: 'MA7(medical) / MA30(medical)',
+    text: '7-day over 30-day urgent-care medical search moving-average ratio tracking emerging respiratory or acute walk-in demand.',
+  },
+  'feat-2': {
+    code: 'D·ACC',
+    name: 'Dental acceleration',
+    formula: 'D·VEL(t) − D·VEL(t−3)',
+    text: '3-day rate of change in dental velocity; positive values signal an accelerating booking ramp before appointments saturate.',
+  },
+  'feat-3': {
+    code: 'M·ACC',
+    name: 'Medical acceleration',
+    formula: 'M·VEL(t) − M·VEL(t−3)',
+    text: '3-day rate of change in medical velocity; captures sudden inflection points in urgent-care search demand.',
+  },
+  'feat-4': {
+    code: 'FFT·Δ',
+    name: 'Spectral residual',
+    formula: 'raw_interest − top3_FFT_baseline',
+    text: 'Combined search interest minus the trailing 30-day top-3 Fourier harmonic baseline, isolating unusual non-cyclic demand spikes.',
+  },
+  'feat-5': {
+    code: 'WK·PWR',
+    name: 'Weekly harmonic power',
+    formula: 'P(1/7d) / ΣP',
+    text: 'Share of detrended 30-day spectral power concentrated near the 7-day cycle, measuring how strongly demand follows a normal weekly rhythm.',
+  },
+  'feat-6': {
+    code: 'SIN·7D',
+    name: 'Weekday sine',
+    formula: 'sin(2π · day_of_week / 7)',
+    text: 'Cyclical sine projection of the weekday index so the network reads weekly booking cadence continuously without a Sunday-to-Monday jump.',
+  },
+  'feat-7': {
+    code: 'COS·7D',
+    name: 'Weekday cosine',
+    formula: 'cos(2π · day_of_week / 7)',
+    text: 'Cyclical cosine projection paired with SIN·7D to encode each day of the week uniquely in 2D phase space.',
+  },
+  'feat-8': {
+    code: 'Q4·RSH',
+    name: 'Year-end benefit rush',
+    formula: '1.0 if month ∈ {11, 12} else 0.0',
+    text: 'Calendar gate active in November and December (and the Q4 scenario) capturing annual dental insurance deductible expiration surges.',
+  },
+  'feat-9': {
+    code: 'WX·SHK',
+    name: 'Weather pressure',
+    formula: 'clip(shock(t) + 0.65·shock(t−2), 0, 1)',
+    text: 'NWS weather alert severity combined with a 0.65× two-day lag to model storm cancellations followed by concentrated rescheduling waves.',
+  },
+};
+
 export default function StageDrawer({
   activeStage,
   activeSourceTab,
   onSelectSource,
+  activeFeatureId = null,
+  onSelectFeature,
+  activeNeuralTarget = null,
+  onSelectNeural,
   scenario,
   onSelectScenario,
   payload,
@@ -104,8 +184,15 @@ export default function StageDrawer({
   const savings = Number(metrics.monthly_cost_savings_usd ?? 0);
   const headroom = Number(metrics.sla_headroom_pct ?? 0);
   const maxAttention = Math.max(...(scenarioData?.attention_weights || [1]), 0.001);
+  const peakAttentionIdx = (scenarioData?.attention_weights || []).indexOf(maxAttention);
+  const peakAttentionDate = scenarioData?.dates?.[peakAttentionIdx] || (peakAttentionIdx >= 0 ? `T-${13 - peakAttentionIdx}` : '--');
   const hiddenActs = scenarioData?.hidden_activations || [];
+  const hiddenGroups = scenarioData?.hidden_groups || [];
   const maxHidden = Math.max(...hiddenActs.map(v => Math.abs(v)), 0.01);
+  const focusedFeature = activeFeatureId ? FEATURE_DESCRIPTIONS[activeFeatureId] : null;
+  const focusedFeatureMeta = activeFeatureId ? FEATURE_META.find(f => f.id === activeFeatureId) : null;
+  const focusedFeatureVal = focusedFeatureMeta ? Number(scenarioData?.latest_features?.[focusedFeatureMeta.index] ?? 0) : 0;
+  const focusedFeatureImp = focusedFeatureMeta ? Number(scenarioData?.input_importance?.[focusedFeatureMeta.index] ?? 0) * 100 : 0;
 
   return (
     <aside className="stage-drawer" aria-label={`${activeStage} inspector`}>
@@ -137,6 +224,7 @@ export default function StageDrawer({
 
       {activeStage === 'sources' && (
         <div className="drawer-body">
+          <p className="stage-sub-explainer">{STAGE_DESCRIPTIONS.sources}</p>
           <div className="sub-tabs" role="tablist" aria-label="Data source channels">
             {[
               { id: 'trends', label: 'TRENDS', color: CHANNELS.dental },
@@ -320,6 +408,31 @@ export default function StageDrawer({
 
       {activeStage === 'features' && (
         <div className="drawer-body">
+          {focusedFeature ? (
+            <div className="focus-explainer">
+              <div className="focus-explainer-top">
+                <div className="focus-title-row">
+                  <strong style={{ color: CHANNELS[focusedFeatureMeta?.channel || 'dental'] }}>{focusedFeature.code}</strong>
+                  <span>{focusedFeature.name}</span>
+                  <code>{focusedFeature.formula}</code>
+                </div>
+                {onSelectFeature && (
+                  <button type="button" className="focus-reset-btn" onClick={() => onSelectFeature(null)}>
+                    ALL 10
+                  </button>
+                )}
+              </div>
+              <p className="source-explainer">{focusedFeature.text}</p>
+              <div className="telemetry-strip">
+                <div><span>LATEST VALUE</span><strong>{focusedFeatureVal.toFixed(3)}</strong></div>
+                <div><span>SENSITIVITY</span><strong>{`${focusedFeatureImp.toFixed(1)}%`}</strong></div>
+                <div><span>CHANNEL</span><strong>{(focusedFeatureMeta?.channel || 'dental').toUpperCase()}</strong></div>
+              </div>
+            </div>
+          ) : (
+            <p className="source-explainer">{STAGE_DESCRIPTIONS.features}</p>
+          )}
+
           <OscilloscopeTrace
             ariaLabel="FFT signal decomposition"
             xLabels={signals.dates || []}
@@ -333,17 +446,18 @@ export default function StageDrawer({
           <div className="tensor-block">
             <div className="tensor-head">
               <span>14D × 10 STANDARDIZED TENSOR</span>
-              <span>HOVER TO TRACE THREAD</span>
+              <span>CLICK FEATURE TO INSPECT</span>
             </div>
             <div className="tensor-col-labels">
               {FEATURE_META.map(f => (
                 <button
                   key={f.id}
                   type="button"
-                  className="tensor-col-btn"
+                  className={`tensor-col-btn${activeFeatureId === f.id ? ' is-active' : ''}`}
                   style={{ color: CHANNELS[f.channel] }}
                   onPointerEnter={() => onHover(f.id)}
                   onPointerLeave={() => onHover(null)}
+                  onClick={() => onSelectFeature && onSelectFeature(activeFeatureId === f.id ? null : f.id)}
                 >
                   {f.code.split('·')[0]}
                 </button>
@@ -375,6 +489,28 @@ export default function StageDrawer({
 
       {activeStage === 'neural' && (
         <div className="drawer-body">
+          <p className="source-explainer">{STAGE_DESCRIPTIONS.neural}</p>
+          {activeNeuralTarget && (
+            <div className="focus-explainer-top">
+              <div className="focus-title-row">
+                <strong style={{ color: CHANNELS.medical }}>
+                  {activeNeuralTarget === 'attn' ? 'ATTN·14D' : activeNeuralTarget.toUpperCase()}
+                </strong>
+                <span>
+                  {activeNeuralTarget === 'attn'
+                    ? `Peak attention ${(maxAttention * 100).toFixed(1)}% on ${peakAttentionDate}`
+                    : `Cluster mean activation ${Number(
+                        hiddenGroups[Number(activeNeuralTarget.split('-')[1] || 0)] ?? 0
+                      ).toFixed(3)}`}
+                </span>
+              </div>
+              {onSelectNeural && (
+                <button type="button" className="focus-reset-btn" onClick={() => onSelectNeural(null)}>
+                  ALL
+                </button>
+              )}
+            </div>
+          )}
           <div className="tensor-block">
             <div className="tensor-head">
               <span>32 GRU HIDDEN UNITS → 8 CLUSTERS</span>
@@ -461,6 +597,8 @@ export default function StageDrawer({
             </div>
           </ElectricBorder>
 
+          <p className="source-explainer">{STAGE_DESCRIPTIONS.surge}</p>
+
           <div className="scenario-compare">
             {SCENARIO_BUTTONS.map(sc => {
               const scVal = Number(payload?.scenarios?.[sc.id]?.surge_multiplier ?? 1.0);
@@ -511,6 +649,7 @@ export default function StageDrawer({
 
       {activeStage === 'gpu' && (
         <div className="drawer-body drawer-body--gpu">
+          <p className="source-explainer">{STAGE_DESCRIPTIONS.gpu}</p>
           <div className="telemetry-strip telemetry-strip--4">
             <div>
               <span>DYNAMIC</span>

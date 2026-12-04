@@ -4,7 +4,11 @@ import { readFile } from 'node:fs/promises';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import OscilloscopeApp from '../.test/scope/OscilloscopeApp.mjs';
-import StageDrawer, { SOURCE_DESCRIPTIONS } from '../.test/scope/StageDrawer.mjs';
+import StageDrawer, {
+  FEATURE_DESCRIPTIONS,
+  SOURCE_DESCRIPTIONS,
+  STAGE_DESCRIPTIONS,
+} from '../.test/scope/StageDrawer.mjs';
 import { allocateClient, filterClinicsBySpecialty } from '../src/scope/allocateClient.mjs';
 import { EDGES, getHighlightedSet, NODES } from '../src/scope/topology.mjs';
 
@@ -156,5 +160,60 @@ test('source drawer displays a text explanation for each data source', () => {
       })
     );
     assert.ok(html.includes(SOURCE_DESCRIPTIONS[tab]), `Expected description for ${tab}`);
+  }
+});
+
+test('board headers are clickable and drawer explains every stage and all 10 features', () => {
+  const payload = makePayload();
+  const overviewHtml = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload }));
+  for (const label of ['INPUTS', 'FEATURES · 10', 'GRU · ATTENTION', '72H SURGE', 'GPU BUS']) {
+    assert.match(overviewHtml, new RegExp(`aria-label="Explain ${label} stage"`));
+  }
+
+  const scenarioData = payload.scenarios.baseline;
+  const allocation = allocateClient(payload.clinics, scenarioData.surge_multiplier, {}, payload.meta.constants);
+  for (const stage of ['sources', 'features', 'neural', 'surge', 'gpu']) {
+    const html = renderToStaticMarkup(
+      React.createElement(StageDrawer, {
+        activeStage: stage,
+        activeSourceTab: 'trends',
+        onSelectSource: () => {},
+        scenario: 'baseline',
+        onSelectScenario: () => {},
+        payload,
+        scenarioData,
+        allocation,
+        params: { w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 },
+        onChangeParam: () => {},
+        onHover: () => {},
+        onRequestBackend: () => {},
+        onClose: () => {},
+      })
+    );
+    assert.ok(html.includes(STAGE_DESCRIPTIONS[stage]), `Expected stage description for ${stage}`);
+  }
+
+  for (let i = 0; i < 10; i += 1) {
+    const fid = `feat-${i}`;
+    const html = renderToStaticMarkup(
+      React.createElement(StageDrawer, {
+        activeStage: 'features',
+        activeSourceTab: 'trends',
+        onSelectSource: () => {},
+        activeFeatureId: fid,
+        onSelectFeature: () => {},
+        scenario: 'baseline',
+        onSelectScenario: () => {},
+        payload,
+        scenarioData,
+        allocation,
+        params: { w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 },
+        onChangeParam: () => {},
+        onHover: () => {},
+        onRequestBackend: () => {},
+        onClose: () => {},
+      })
+    );
+    assert.ok(html.includes(FEATURE_DESCRIPTIONS[fid].text), `Expected feature description for ${fid}`);
   }
 });

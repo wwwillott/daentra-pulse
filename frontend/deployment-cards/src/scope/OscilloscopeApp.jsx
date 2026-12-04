@@ -32,6 +32,8 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
   const [specialty, setSpecialty] = useState('All');
   const [activeStage, setActiveStage] = useState(null);
   const [activeSourceTab, setActiveSourceTab] = useState('trends');
+  const [activeFeatureId, setActiveFeatureId] = useState(null);
+  const [activeNeuralTarget, setActiveNeuralTarget] = useState(null);
   const [hoveredId, setHoveredId] = useState(null);
   const [params, setParams] = useState({ w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 });
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -100,12 +102,41 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
   );
 
   const handleSelectStage = stageId => {
-    setActiveStage(prev => (prev === stageId ? null : stageId));
+    setActiveStage(prev => {
+      if (prev === stageId) {
+        if (stageId === 'features' && activeFeatureId !== null) {
+          setActiveFeatureId(null);
+          return stageId;
+        }
+        if (stageId === 'neural' && activeNeuralTarget !== null) {
+          setActiveNeuralTarget(null);
+          return stageId;
+        }
+        return null;
+      }
+      setActiveFeatureId(null);
+      setActiveNeuralTarget(null);
+      return stageId;
+    });
   };
 
   const handleSelectSource = sourceTab => {
     setActiveSourceTab(sourceTab);
+    setActiveFeatureId(null);
+    setActiveNeuralTarget(null);
     setActiveStage('sources');
+  };
+
+  const handleSelectFeature = featureId => {
+    setActiveFeatureId(featureId);
+    setActiveNeuralTarget(null);
+    setActiveStage('features');
+  };
+
+  const handleSelectNeural = targetId => {
+    setActiveNeuralTarget(targetId);
+    setActiveFeatureId(null);
+    setActiveStage('neural');
   };
 
   const handleChangeParam = (key, value) => {
@@ -203,10 +234,14 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
                 allocation={allocation}
                 activeStage={activeStage}
                 activeSourceTab={activeSourceTab}
+                activeFeatureId={activeFeatureId}
+                activeNeuralTarget={activeNeuralTarget}
                 hoveredId={hoveredId}
                 onHover={setHoveredId}
                 onSelectStage={handleSelectStage}
                 onSelectSource={handleSelectSource}
+                onSelectFeature={handleSelectFeature}
+                onSelectNeural={handleSelectNeural}
                 reducedMotion={reducedMotion}
               />
             </div>
@@ -217,6 +252,10 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
               activeStage={activeStage}
               activeSourceTab={activeSourceTab}
               onSelectSource={setActiveSourceTab}
+              activeFeatureId={activeFeatureId}
+              onSelectFeature={setActiveFeatureId}
+              activeNeuralTarget={activeNeuralTarget}
+              onSelectNeural={setActiveNeuralTarget}
               scenario={scenario}
               onSelectScenario={setScenario}
               payload={payload}

@@ -302,6 +302,17 @@ html, body, #root {
   stroke-dasharray: 2 5;
 }
 
+.stage-header-btn {
+  cursor: pointer;
+  outline: none;
+}
+
+.stage-header-btn:hover .stage-header-text,
+.stage-header-btn:focus-visible .stage-header-text {
+  fill: var(--scope-dental);
+  opacity: 1;
+}
+
 .stage-header-text {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -637,6 +648,72 @@ html, body, #root {
   line-height: 1.55;
   color: #bad4ca;
   max-width: 68ch;
+}
+
+.stage-sub-explainer {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--scope-muted);
+  max-width: 68ch;
+}
+
+.focus-explainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.focus-explainer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.focus-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.focus-title-row span {
+  color: var(--scope-text);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.focus-title-row code {
+  color: var(--scope-muted);
+  font-size: 0.66rem;
+}
+
+.focus-reset-btn {
+  appearance: none;
+  border: 1px solid var(--scope-border);
+  background: transparent;
+  color: var(--scope-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.focus-reset-btn:hover {
+  border-color: var(--scope-dental);
+  color: var(--scope-dental);
+}
+
+.tensor-col-btn.is-active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Bare hairline telemetry strip (no cards!) */

@@ -51,10 +51,14 @@ export default function NeuralCanvas({
   allocation,
   activeStage,
   activeSourceTab,
+  activeFeatureId = null,
+  activeNeuralTarget = null,
   hoveredId,
   onHover,
   onSelectStage,
   onSelectSource,
+  onSelectFeature,
+  onSelectNeural,
   reducedMotion = false,
 }) {
   const importance = scenarioData?.input_importance || [];
@@ -152,24 +156,39 @@ export default function NeuralCanvas({
           ))}
         </g>
 
-        {/* Stage headers at top of graticule (ultra minimal) */}
-        <g className="stage-headers" aria-hidden="true">
+        {/* Clickable stage headers at top of graticule */}
+        <g className="stage-headers" aria-label="Pipeline stage headers">
           {[
-            { id: 'sources', x: 108, text: 'INPUTS' },
-            { id: 'features', x: 360, text: 'FEATURES · 10' },
-            { id: 'neural', x: 772, text: 'GRU · ATTENTION' },
-            { id: 'surge', x: 1075, text: '72H SURGE' },
-            { id: 'gpu', x: 1252, text: 'GPU BUS' },
+            { id: 'sources', x: 108, w: 96, text: 'INPUTS' },
+            { id: 'features', x: 360, w: 132, text: 'FEATURES · 10' },
+            { id: 'neural', x: 772, w: 152, text: 'GRU · ATTENTION' },
+            { id: 'surge', x: 1075, w: 112, text: '72H SURGE' },
+            { id: 'gpu', x: 1252, w: 96, text: 'GPU BUS' },
           ].map(h => (
-            <text
+            <g
               key={h.id}
-              x={h.x}
-              y={30}
-              textAnchor="middle"
-              className={`stage-header-text${isStageActive(h.id) ? ' is-active' : ''}`}
+              className={`scope-node stage-header-btn${isStageActive(h.id) ? ' is-active' : ''}`}
+              role="button"
+              tabIndex={0}
+              aria-label={`Explain ${h.text} stage`}
+              onClick={() => onSelectStage(h.id)}
+              onKeyDown={e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectStage(h.id);
+                }
+              }}
             >
-              {h.text}
-            </text>
+              <rect x={h.x - h.w / 2} y={12} width={h.w} height={26} rx={5} fill="transparent" />
+              <text
+                x={h.x}
+                y={30}
+                textAnchor="middle"
+                className={`stage-header-text${isStageActive(h.id) ? ' is-active' : ''}`}
+              >
+                {h.text}
+              </text>
+            </g>
           ))}
         </g>
 
@@ -220,24 +239,26 @@ export default function NeuralCanvas({
           const imp = (importance[node.featureIndex] || 0) / maxImportance;
           const r = 10 + imp * 7;
           const val = latestFeatures[node.featureIndex] ?? 0;
+          const selected = isStageActive('features') && (activeFeatureId === null || activeFeatureId === node.id);
+          const selectFeature = () => (onSelectFeature ? onSelectFeature(node.id) : onSelectStage('features'));
           return (
             <g
               key={node.id}
               transform={`translate(${node.x}, ${node.y})`}
-              className={`scope-node scope-node--feature${isStageActive('features') ? ' is-selected' : ''}`}
+              className={`scope-node scope-node--feature${selected ? ' is-selected' : ''}`}
               data-state={state}
               role="button"
               tabIndex={0}
-              aria-label={`${node.name} feature stage`}
+              aria-label={`Explain ${node.name} feature`}
               onPointerEnter={() => onHover(node.id)}
               onPointerLeave={() => onHover(null)}
               onFocus={() => onHover(node.id)}
               onBlur={() => onHover(null)}
-              onClick={() => onSelectStage('features')}
+              onClick={selectFeature}
               onKeyDown={e => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  onSelectStage('features');
+                  selectFeature();
                 }
               }}
             >
@@ -267,11 +288,13 @@ export default function NeuralCanvas({
           const norm = Math.abs(rawAct) / hiddenAbsMax;
           const color = rawAct >= 0 ? CHANNELS.dental : CHANNELS.medical;
           const r = 14 + norm * 6;
+          const selected = isStageActive('neural') && (activeNeuralTarget === null || activeNeuralTarget === node.id);
+          const selectGru = () => (onSelectNeural ? onSelectNeural(node.id) : onSelectStage('neural'));
           return (
             <g
               key={node.id}
               transform={`translate(${node.x}, ${node.y})`}
-              className={`scope-node scope-node--gru${isStageActive('neural') ? ' is-selected' : ''}`}
+              className={`scope-node scope-node--gru${selected ? ' is-selected' : ''}`}
               data-state={state}
               role="button"
               tabIndex={0}
@@ -280,11 +303,11 @@ export default function NeuralCanvas({
               onPointerLeave={() => onHover(null)}
               onFocus={() => onHover(node.id)}
               onBlur={() => onHover(null)}
-              onClick={() => onSelectStage('neural')}
+              onClick={selectGru}
               onKeyDown={e => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  onSelectStage('neural');
+                  selectGru();
                 }
               }}
             >
@@ -310,7 +333,9 @@ export default function NeuralCanvas({
         {/* Temporal Attention Collector */}
         <g
           transform={`translate(${attnNode.x}, ${attnNode.y})`}
-          className={`scope-node scope-node--attn${isStageActive('neural') ? ' is-selected' : ''}`}
+          className={`scope-node scope-node--attn${
+            isStageActive('neural') && (activeNeuralTarget === null || activeNeuralTarget === 'attn') ? ' is-selected' : ''
+          }`}
           data-state={nodeState(attnNode)}
           role="button"
           tabIndex={0}
@@ -319,11 +344,12 @@ export default function NeuralCanvas({
           onPointerLeave={() => onHover(null)}
           onFocus={() => onHover('attn')}
           onBlur={() => onHover(null)}
-          onClick={() => onSelectStage('neural')}
+          onClick={() => (onSelectNeural ? onSelectNeural('attn') : onSelectStage('neural'))}
           onKeyDown={e => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              onSelectStage('neural');
+              if (onSelectNeural) onSelectNeural('attn');
+              else onSelectStage('neural');
             }
           }}
         >
