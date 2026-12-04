@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import OscilloscopeApp from '../.test/scope/OscilloscopeApp.mjs';
 import StageDrawer, {
   FEATURE_DESCRIPTIONS,
+  SCENARIO_DESCRIPTIONS,
   SOURCE_DESCRIPTIONS,
   STAGE_DESCRIPTIONS,
 } from '../.test/scope/StageDrawer.mjs';
@@ -166,6 +167,7 @@ test('source drawer displays a text explanation for each data source', () => {
 test('board headers are clickable and drawer explains every stage and all 10 features', () => {
   const payload = makePayload();
   const overviewHtml = renderToStaticMarkup(React.createElement(OscilloscopeApp, { payload }));
+  assert.doesNotMatch(overviewHtml, /aria-label="Scenario"/);
   for (const label of ['INPUTS', 'FEATURES · 10', 'GRU · ATTENTION', '72H SURGE', 'GPU BUS']) {
     assert.match(overviewHtml, new RegExp(`aria-label="Explain ${label} stage"`));
   }
@@ -215,5 +217,26 @@ test('board headers are clickable and drawer explains every stage and all 10 fea
       })
     );
     assert.ok(html.includes(FEATURE_DESCRIPTIONS[fid].text), `Expected feature description for ${fid}`);
+  }
+
+  for (const sc of ['baseline', 'inversion', 'q4', 'storm']) {
+    const html = renderToStaticMarkup(
+      React.createElement(StageDrawer, {
+        activeStage: 'surge',
+        activeSourceTab: 'trends',
+        onSelectSource: () => {},
+        scenario: sc,
+        onSelectScenario: () => {},
+        payload,
+        scenarioData,
+        allocation,
+        params: { w1: 1, w2: 1, w3: 1, alpha: 1, gamma: 1 },
+        onChangeParam: () => {},
+        onHover: () => {},
+        onRequestBackend: () => {},
+        onClose: () => {},
+      })
+    );
+    assert.ok(html.includes(SCENARIO_DESCRIPTIONS[sc].text), `Expected scenario description for ${sc}`);
   }
 });

@@ -12,6 +12,25 @@ const SCENARIO_BUTTONS = [
   { id: 'storm', label: 'STORM' },
 ];
 
+export const SCENARIO_DESCRIPTIONS = {
+  baseline: {
+    title: 'Baseline',
+    text: 'Uses current search, calendar, and weather inputs with no injected demand shock.',
+  },
+  inversion: {
+    title: 'Winter Inversion',
+    text: 'Adds a 14-day ramp up to +35 medical search points and 0.70 weather pressure to simulate a respiratory surge.',
+  },
+  q4: {
+    title: 'Q4 Deductible Rush',
+    text: 'Adds a 14-day ramp up to +30 dental search points and activates the year-end benefit-expiration flag.',
+  },
+  storm: {
+    title: 'Storm Disruption',
+    text: 'Applies a 5-day weather shock and 0.60×→1.45× search wave to simulate storm cancellations followed by concentrated rescheduling.',
+  },
+};
+
 export const SOURCE_DESCRIPTIONS = {
   trends:
     'Regional 90-day search interest for dental emergency and urgent-care medical terms. Rolling 7-day/30-day velocity, 3-day acceleration, and FFT residuals feed the neural network to flag abnormal demand momentum.',
@@ -381,6 +400,12 @@ export default function StageDrawer({
                   </button>
                 ))}
               </div>
+              {SCENARIO_DESCRIPTIONS[scenario] && (
+                <div className="scenario-detail">
+                  <strong>{SCENARIO_DESCRIPTIONS[scenario].title}</strong>
+                  <p className="source-explainer">{SCENARIO_DESCRIPTIONS[scenario].text}</p>
+                </div>
+              )}
             </div>
           )}
 
@@ -626,6 +651,13 @@ export default function StageDrawer({
               );
             })}
           </div>
+
+          {SCENARIO_DESCRIPTIONS[scenario] && (
+            <div className="scenario-detail">
+              <strong>{SCENARIO_DESCRIPTIONS[scenario].title}</strong>
+              <p className="source-explainer">{SCENARIO_DESCRIPTIONS[scenario].text}</p>
+            </div>
+          )}
 
           <OscilloscopeTrace
             ariaLabel="14-day surge relaxation curve"

@@ -1134,6 +1134,21 @@ html, body, #root {
 .sc-code { color: var(--scope-muted); text-align: left; }
 .sc-val { text-align: right; font-variant-numeric: tabular-nums; }
 
+.scenario-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--scope-border);
+  padding-top: 10px;
+}
+
+.scenario-detail strong {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--scope-dental);
+}
+
 /* GPU Allocation controls & hairline clinic list */
 .param-grid {
   display: grid;

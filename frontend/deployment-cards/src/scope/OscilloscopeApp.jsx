@@ -14,13 +14,6 @@ const CAMERA_SHIFT_PCT = {
   gpu: -54,
 };
 
-const SCENARIOS = [
-  { id: 'baseline', label: 'BASE' },
-  { id: 'inversion', label: 'INV' },
-  { id: 'q4', label: 'Q4' },
-  { id: 'storm', label: 'STORM' },
-];
-
 const SPECIALTIES = [
   { id: 'All', label: 'ALL' },
   { id: 'Dental', label: 'DENT' },
@@ -181,19 +174,6 @@ export default function OscilloscopeApp({ payload, onBackendEvent }) {
                   }}
                 >
                   {m}
-                </button>
-              ))}
-            </div>
-
-            <div className="seg-group" role="group" aria-label="Scenario">
-              {SCENARIOS.map(sc => (
-                <button
-                  key={sc.id}
-                  type="button"
-                  className={`seg-btn${scenario === sc.id ? ' is-active' : ''}`}
-                  onClick={() => setScenario(sc.id)}
-                >
-                  {sc.label}
                 </button>
               ))}
             </div>
